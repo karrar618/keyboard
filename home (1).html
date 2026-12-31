@@ -1,0 +1,31 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;padding:16px;background:radial-gradient(circle at 50% 0,#5a0716,#0d0508 55%) fixed;min-height:100vh;color:#fff;font-family:sans-serif}
+header{text-align:center}header img{width:120px;filter:drop-shadow(0 0 22px #ff1f45)}h1{margin:8px 0 18px;direction:ltr}h1 b{color:#ff2448}
+section{background:#ffffff0f;border:1px solid #ff244844;border-radius:20px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:16px;color:#ff6b81}
+button,select,textarea{font:inherit;color:#fff;background:#24161b;border:1px solid #ffffff22;border-radius:14px;padding:12px}
+button.on,.go{background:linear-gradient(135deg,#ff2448,#9c0f2a)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px}input[type=range]{flex:1;accent-color:#ff2448}
+.c{width:42px;height:42px;border-radius:50%;padding:0;border:2px solid #fff8}
+</style>
+<header><img src="icon.png" alt=""><h1>Swift<b>Type</b></h1></header>
+<section><h2>التشغيل</h2><button class="go" onclick="App.enable()">1. فعّل الكيبورد</button><button class="go" onclick="App.pick()">2. اختر SwiftType</button><textarea placeholder="جرب هنا"></textarea></section>
+<section><h2>أماكن الأحرف العربية</h2><select id="layout"><option value="">الافتراضي</option><option value="alt">الشكل الثاني</option><option value="abc">أبجدي (أ ب ت)</option></select></section>
+<section><h2>اللغات مع العربي</h2><div class="g" id="langs"></div></section>
+<section><h2>المظهر</h2><div id="th" style="display:flex;flex-wrap:wrap;gap:8px"></div><label>صورة خلفية <input type="file" id="img" accept="image/*" style="width:60%"></label><button id="rm">إزالة الصورة</button></section>
+<section><h2>الإعدادات</h2><label>حجم الأزرار<input type="range" id="h" min="28" max="60"></label><label>زمن الضغط المطوّل<input type="range" id="delay" min="100" max="600" step="50"></label><div class="g" id="sw"></div></section>
+<script>
+const $=i=>document.getElementById(i),get=(n,d)=>localStorage.getItem(n)??d,set=(n,v)=>localStorage.setItem(n,v);
+function btn(p,t,on,fn){const b=document.createElement('button');b.textContent=t;b.className=on?'on':'';b.onclick=()=>fn(b);$(p).append(b);return b}
+let ls=JSON.parse(get('langs','["tr","en"]'));
+for(const [c,n] of [['tr','Türkçe'],['en','English'],['fr','Français'],['de','Deutsch'],['es','Español'],['ru','Русский'],['fa','فارسی'],['ckb','کوردی']])
+btn('langs',n,ls.includes(c),b=>{ls=ls.includes(c)?ls.filter(x=>x!==c):[...ls,c];b.className=ls.includes(c)?'on':'';set('langs',JSON.stringify(ls))});
+for(const t of [['#000','#3a3a3c','#161616','#fff'],['#220507','#8f1228','#4d0915','#fff'],['#08132e','#1f4fbf','#14306f','#fff'],['#07200f','#1f7a4f','#124a30','#fff'],['#160d2b','#6a41c2','#412878','#fff'],['#2a0f1b','#c2407a','#7a2850','#fff'],['#dfe2e8','#fff','#c3c8d2','#111']]){
+const b=btn('th','',0,()=>{set('theme',JSON.stringify(t));document.querySelectorAll('.c').forEach(x=>x.style.outline='');b.style.outline='3px solid #ff2448'});b.className='c';b.style.background=t[1]}
+for(const [n,t] of [['vib','الهزاز'],['snd','الصوت'],['fix','تشبيك العربي'],['rev','عكس الترتيب']]){const on=()=>get(n,'1')==='1',lab=()=>t+': '+(on()?'شغال':'طافي');btn('sw',lab(),on(),b=>{set(n,on()?'0':'1');b.textContent=lab();b.className=on()?'on':''})}
+for(const [n,d] of [['layout',''],['h','44'],['delay','250']]){$(n).value=get(n,d);$(n).onchange=()=>set(n,$(n).value)}
+$('img').onchange=()=>{const f=$('img').files[0];if(!f)return;const i=new Image();i.onload=()=>{const s=Math.min(1,900/i.width),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);try{set('bgimg',c.toDataURL('image/jpeg',.75));alert('تم')}catch(e){alert('الصورة كبيرة')}};i.src=URL.createObjectURL(f)};
+$('rm').onclick=()=>{localStorage.removeItem('bgimg');alert('تم')};
+</script>
