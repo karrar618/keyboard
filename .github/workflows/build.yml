@@ -15,7 +15,9 @@ jobs:
       - name: Create project
         run: |
           mkdir -p app/src/main/java/com/mykb app/src/main/res/xml app/src/main/assets
-          cp keyboard.html app/src/main/assets/
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
+          cp keyboard.html home.html icon.png app/src/main/assets/
+          cp icon.png app/src/main/res/mipmap-xxxhdpi/ic.png
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -32,7 +34,7 @@ jobs:
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.VIBRATE"/>
-            <application android:label="كيبوردي">
+            <application android:label="SwiftType" android:icon="@mipmap/ic" android:theme="@android:style/Theme.Material.NoActionBar">
               <activity android:name=".Main" android:exported="true">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
@@ -55,27 +57,34 @@ jobs:
           package com.mykb;
           import android.app.Activity;
           import android.content.Intent;
+          import android.net.Uri;
           import android.os.Bundle;
           import android.provider.Settings;
           import android.view.inputmethod.InputMethodManager;
-          import android.widget.*;
+          import android.webkit.*;
           public class Main extends Activity {
+            private ValueCallback<Uri[]> cb;
             protected void onCreate(Bundle b) {
               super.onCreate(b);
-              LinearLayout l = new LinearLayout(this);
-              l.setOrientation(LinearLayout.VERTICAL);
-              l.setPadding(40, 200, 40, 40);
-              Button a = new Button(this);
-              a.setText("1. فعّل الكيبورد");
-              a.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)));
-              Button c = new Button(this);
-              c.setText("2. اختر الكيبورد");
-              c.setOnClickListener(v -> ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker());
-              EditText e = new EditText(this);
-              e.setHint("جرب هنا");
-              l.addView(a); l.addView(c); l.addView(e);
-              setContentView(l);
+              WebView w = new WebView(this);
+              w.getSettings().setJavaScriptEnabled(true);
+              w.getSettings().setDomStorageEnabled(true);
+              w.addJavascriptInterface(this, "App");
+              w.setWebChromeClient(new WebChromeClient() {
+                public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> c, FileChooserParams p) {
+                  cb = c;
+                  startActivityForResult(p.createIntent(), 1);
+                  return true;
+                }
+              });
+              w.loadUrl("file:///android_asset/home.html");
+              setContentView(w);
             }
+            protected void onActivityResult(int q, int r, Intent d) {
+              if (cb != null) { cb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); cb = null; }
+            }
+            @JavascriptInterface public void enable() { startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)); }
+            @JavascriptInterface public void pick() { ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker(); }
           }
           EOF
           cat > app/src/main/java/com/mykb/Kb.java <<'EOF'
@@ -108,7 +117,7 @@ jobs:
             public boolean onEvaluateFullscreenMode() { return false; }
             public void onStartInputView(EditorInfo i, boolean r) {
               super.onStartInputView(i, r);
-              if (w != null) w.evaluateJavascript("window.onOpen&&onOpen()", null);
+              if (w != null && !r) w.reload();
             }
             @JavascriptInterface public void height(int dp) {
               w.post(() -> {
@@ -118,17 +127,20 @@ jobs:
               });
             }
             @JavascriptInterface public void del() { w.post(() -> sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)); }
-            @JavascriptInterface public void send(String s) {
+            @JavascriptInterface public void send() {
               w.post(() -> {
                 InputConnection c = getCurrentInputConnection();
                 EditorInfo i = getCurrentInputEditorInfo();
                 if (c == null || i == null) return;
-                if (!s.isEmpty()) c.commitText(s, 1);
+                c.finishComposingText();
                 int a = i.imeOptions & EditorInfo.IME_MASK_ACTION;
                 boolean no = (i.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) != 0;
                 if (!no && a != EditorInfo.IME_ACTION_NONE && a != EditorInfo.IME_ACTION_UNSPECIFIED) c.performEditorAction(a);
                 else sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER);
               });
+            }
+            @JavascriptInterface public void compose(String s) {
+              w.post(() -> { InputConnection c = getCurrentInputConnection(); if (c != null) c.setComposingText(s, 1); });
             }
             @JavascriptInterface public String clip() {
               ClipData d = ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).getPrimaryClip();
