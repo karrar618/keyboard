@@ -54,7 +54,7 @@ jobs:
               minSdk 26
               targetSdk 34
               versionCode ((System.currentTimeMillis() / 60000) as int)
-              versionName '2.7'
+              versionName '2.8'
             }
             signingConfigs {
               fixed {
@@ -198,7 +198,7 @@ jobs:
               });
             }
             @JavascriptInterface public void lang(String s) { getSharedPreferences("kb", MODE_PRIVATE).edit().putString("ui", "en".equals(s) ? "en" : "ar").apply(); }
-            @JavascriptInterface public String info() { return "SwiftType 2.7 \u00b7 Android " + android.os.Build.VERSION.RELEASE; }
+            @JavascriptInterface public String info() { return "SwiftType 2.8 \u00b7 Android " + android.os.Build.VERSION.RELEASE; }
             // صفحة التواصل فقط: لا يتصل إلا بخوادم Firebase
             @JavascriptInterface public void http(String id, String method, String url, String body) {
               new Thread(() -> {
@@ -266,7 +266,9 @@ jobs:
             }
             @SuppressWarnings("deprecation")
             private static boolean check(Context c, String p) {
-              if (p.matches("com\\.(supercell|roblox|mojang|garena|miHoYo|HoYoverse|activision|pubg|gameloft|igg|lilithgame|moonton|mobile\\.legends|dts|king|tencent\\.(ig|iglite|tmgp))(\\..*)?")) return true;
+              // ألعاب مؤكد إنها تعرض العربي صح بنفسها
+              if (p.startsWith("com.mobile.legends")) return false;
+              if (p.matches("com\\.(supercell|roblox|mojang|garena|miHoYo|HoYoverse|activision|pubg|gameloft|igg|lilithgame|moonton|dts|king|tencent\\.(ig|iglite|tmgp))(\\..*)?")) return true;
               PackageManager m = c.getPackageManager();
               try {
                 ApplicationInfo a = m.getApplicationInfo(p, 0);
@@ -685,4 +687,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk SwiftType.apk
-          gh release create "v2.7-${{ github.run_number }}" SwiftType.apk --latest --target "$GITHUB_SHA" --title "SwiftType 2.7" --notes "كيبورد عربي يشبّك الكلام داخل الألعاب. من صنع خيال."
+          gh release create "v2.8-${{ github.run_number }}" SwiftType.apk --latest --target "$GITHUB_SHA" --title "SwiftType 2.8" --notes "كيبورد عربي يشبّك الكلام داخل الألعاب. من صنع خيال."
