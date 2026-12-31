@@ -54,7 +54,7 @@ jobs:
               minSdk 26
               targetSdk 34
               versionCode ((System.currentTimeMillis() / 60000) as int)
-              versionName '2.8'
+              versionName '2.9'
             }
             signingConfigs {
               fixed {
@@ -71,6 +71,8 @@ jobs:
           }
           dependencies {
             implementation 'androidx.credentials:credentials:1.3.0'
+            // لازم لتسجيل Google قبل أندرويد 14، وبدونه ينهار التطبيق
+            implementation 'androidx.fragment:fragment:1.8.5'
             implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
             implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
           }
@@ -179,13 +181,13 @@ jobs:
                     new androidx.credentials.CredentialManagerCallback<androidx.credentials.GetCredentialResponse, androidx.credentials.exceptions.GetCredentialException>() {
                       public void onResult(androidx.credentials.GetCredentialResponse r) {
                         try { googleDone(com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.createFrom(r.getCredential().getData()).getIdToken(), ""); }
-                        catch (Exception e) { googleDone("", "bad"); }
+                        catch (Throwable e) { googleDone("", "bad"); }
                       }
                       public void onError(androidx.credentials.exceptions.GetCredentialException e) {
                         googleDone("", e instanceof androidx.credentials.exceptions.GetCredentialCancellationException ? "cancel" : e instanceof androidx.credentials.exceptions.NoCredentialException ? "none" : "bad");
                       }
                     });
-                } catch (Exception e) { googleDone("", "bad"); }
+                } catch (Throwable e) { googleDone("", "bad"); }
               });
             }
             private void googleDone(String token, String err) {
@@ -198,7 +200,7 @@ jobs:
               });
             }
             @JavascriptInterface public void lang(String s) { getSharedPreferences("kb", MODE_PRIVATE).edit().putString("ui", "en".equals(s) ? "en" : "ar").apply(); }
-            @JavascriptInterface public String info() { return "SwiftType 2.8 \u00b7 Android " + android.os.Build.VERSION.RELEASE; }
+            @JavascriptInterface public String info() { return "SwiftType 2.9 \u00b7 Android " + android.os.Build.VERSION.RELEASE; }
             // صفحة التواصل فقط: لا يتصل إلا بخوادم Firebase
             @JavascriptInterface public void http(String id, String method, String url, String body) {
               new Thread(() -> {
@@ -687,4 +689,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk SwiftType.apk
-          gh release create "v2.8-${{ github.run_number }}" SwiftType.apk --latest --target "$GITHUB_SHA" --title "SwiftType 2.8" --notes "كيبورد عربي يشبّك الكلام داخل الألعاب. من صنع خيال."
+          gh release create "v2.9-${{ github.run_number }}" SwiftType.apk --latest --target "$GITHUB_SHA" --title "SwiftType 2.9" --notes "كيبورد عربي يشبّك الكلام داخل الألعاب. من صنع خيال."
