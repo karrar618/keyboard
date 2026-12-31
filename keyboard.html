@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كيبورد عربي</title>
+<meta name="claude:search" content="كيبورد عربي على الشاشة للكتابة والنسخ. Arabic on-screen keyboard with numbers, shift variants and a copy button, styled like a phone keyboard.">
+<style>
+:root{box-sizing:border-box;--bg:#eef0f4;--key:#fff;--fn:#d5d9e2;--ink:#15171c;--hi:#2f6fed;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--key:#3a3a3c;--fn:#1c1c1e;--ink:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--key:#3a3a3c;--fn:#1c1c1e;--ink:#fff;color-scheme:dark}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{overflow-y:auto;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;gap:8px;padding:8px 4px;max-width:600px;margin:auto}
+textarea{flex:1;min-height:100px;font:22px/1.7 inherit;font-family:inherit;background:var(--fn);color:var(--ink);border:0;border-radius:16px;padding:14px;resize:none}
+.row{display:flex;gap:4px;direction:ltr}
+button{flex:1;min-width:0;height:var(--h,50px);border:0;border-radius:8px;background:var(--key);color:var(--ink);font-size:28px;font-family:inherit;touch-action:manipulation}
+button:active,.on{background:var(--hi);color:#fff}
+.fn{background:var(--fn);font-size:17px}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+:root:root{--bg:#000;--key:#3a3a3c;--fn:#161616;--ink:#fff;color-scheme:dark}
+#k button{border-radius:10px;position:relative}
+#k .row{gap:6px}
+#k button.send{background:var(--hi)}
+#k button[data-h]::after{content:attr(data-h);position:absolute;top:0;left:5px;font-size:13px;opacity:.6}
+.w{flex:1.5}.space{flex:5}
+html,body{height:auto}
+body{max-height:100vh}
+textarea{flex:none;min-height:0;height:52px}
+#p{display:none!important}
+</style>
+</head>
+<body>
+<textarea id="t" inputmode="none" placeholder="اكتب هنا" aria-label="النص"></textarea>
+<div id="p" dir="ltr" aria-label="شكل النص في اللعبة" style="unicode-bidi:bidi-override;text-align:right;min-height:40px;max-height:90px;overflow:auto;white-space:pre-wrap;font-size:20px;padding:6px 14px;border:1px dashed var(--hi);border-radius:12px"></div>
+
+<div class="row" dir="rtl"><button class="fn" id="cb" aria-label="الحافظة">📋</button><button class="fn" id="gear" aria-label="الإعدادات">⚙️</button><button class="fn" id="emo" aria-label="الإيموجي">😀</button></div>
+<div id="list" hidden style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;overflow:auto"></div>
+<div id="set" hidden style="display:flex;flex-direction:column;gap:12px;padding:8px">
+<label style="display:flex;gap:8px;align-items:center">حجم الكيبورد <input id="size" type="range" min="28" max="60" value="44" style="flex:1"></label>
+<label style="display:flex;gap:8px;align-items:center">سرعة الضغط المطول <input id="speed" type="range" min="100" max="600" step="50" style="flex:1;direction:ltr"><output id="ms"></output></label>
+<div class="row"><button class="fn" id="snd">الصوت</button></div>
+<div class="row"><button class="fn" id="vib">الهزاز</button></div>
+<div class="row"><button class="fn on" id="rev">عكس الترتيب: شغال</button></div>
+</div>
+<div id="k" style="display:flex;flex-direction:column;gap:6px"></div>
+<script>
+const t=document.getElementById('t'),k=document.getElementById('k');
+const base=['1234567890','ضصثقفغعهخحج','شسيبلاتنمكة','ذءرزظطؤودى⌫'];
+const alt={'ا':'أ','ى':'ئ','ل':'لا','ف':'إ','ق':'آ','ت':'ـ','ه':'÷','.':'؟','،':'!'};
+let shift=false;
+const F='ء1آ2أ2ؤ2إ2ئ4ا2ب4ة2ت4ث4ج4ح4خ4د2ذ2ر2ز2س4ش4ص4ض4ط4ظ4ع4غ4ف4ق4ك4ل4م4ن4ه4و2ى2ي4',G={'ـ':[0x640,4]},LA={'آ':0xFEF5,'أ':0xFEF7,'إ':0xFEF9,'ا':0xFEFB};
+for(let i=0,q=0xFE80;i<F.length;i+=2){G[F[i]]=[q,+F[i+1]];q+=+F[i+1]}
+function shape(s){const c=[...s.replace(/[\u064B-\u0652]/g,'')];let out='',prev=false;for(let i=0;i<c.length;i++){const ch=c[i],g=G[ch],n=G[c[i+1]];if(!g){out+=ch;prev=false;continue}if(ch==='ل'&&LA[c[i+1]]){out+=String.fromCharCode(LA[c[i+1]]+(prev?1:0));i++;prev=false;continue}const b=prev&&g[1]>1,f=g[1]===4&&!!n&&n[1]>1;out+=ch==='ـ'?ch:String.fromCharCode(g[0]+(b&&f?3:f?2:b?1:0));prev=f}return out}
+let rev=true;
+function convert(s){return s.split('\n').map(l=>{if(!fix||!/[\u0600-\u06FF]/.test(l))return l;const x=shape(l);if(!rev)return x;return [...x].reverse().join('').replace(/[A-Za-z0-9٠-٩]+([ .,:\/_-][A-Za-z0-9٠-٩]+)*/g,m=>[...m].reverse().join('')).replace(/[()]/g,m=>m==='('?')':'(')}).join('\n')}
+function show(){document.getElementById('p').textContent=convert(t.value)}
+t.addEventListener('input',show);
+document.getElementById('rev').onclick=e=>{rev=!rev;e.target.textContent='عكس الترتيب: '+(rev?'شغال':'طافي');e.target.classList.toggle('on',rev);show()};
+function type(s){t.setRangeText(s,t.selectionStart,t.selectionEnd,'end');t.focus();show()}
+function back(){if(!t.value){Android.del();return}let a=t.selectionStart,b=t.selectionEnd;if(a===b)a-=([...t.value.slice(0,a)].pop()||'').length;t.setRangeText('',a,b,'end');t.focus();show()}
+function key(row,label,fn,cls=''){const b=document.createElement('button');b.textContent=label;b.className=cls;hold(b,label,fn);row.append(b)}
+function draw(){
+  k.innerHTML='';
+  if(page>2)return drawExtra();
+  if(page)return drawSym();
+  const rows=base.map(r=>{const d=document.createElement('div');d.className='row';k.append(d);[...r].forEach(c=>{
+    if(c==='⌫')return key(d,'⌫',back,'fn w');
+    const v=shift&&alt[c]||c;key(d,v,()=>type(v))});return d});
+  const d=document.createElement('div');d.className='row';k.append(d);
+  key(d,'!#1',()=>{page=1;draw()},'fn w');
+  key(d,'🌐',()=>go(3),'fn');
+  const comma=shift?'!':'،',dot=shift?'؟':'.';
+  key(d,comma,()=>type(comma));
+  key(d,'العربية',()=>type(' '),'space');
+  key(d,dot,()=>type(dot));
+  key(d,'✥',()=>type('→'),'fn');
+  key(d,'➤',send,'fn w send');
+}
+var page=0;
+var pend=null,ac=null,snd=true;try{snd=localStorage.getItem('snd')!=='0'}catch(e){}
+function tick(){if(!snd)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=1100;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.03);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.03)}catch(e){}}
+const sb=document.getElementById('snd');
+function sndLabel(){sb.textContent='الصوت: '+(snd?'شغال':'طافي');sb.classList.toggle('on',snd)}
+sb.onclick=()=>{snd=!snd;store('snd',snd?'1':'0');sndLabel();tick()};
+sndLabel();
+function bubble(b,x){const r=b.getBoundingClientRect(),d=document.createElement('div');d.textContent=x;d.style.cssText='position:fixed;pointer-events:none;z-index:8;width:52px;height:62px;line-height:58px;text-align:center;font-size:34px;border-radius:14px;background:#4a4a4c;color:#fff;left:'+Math.max(2,Math.min(innerWidth-54,r.left+r.width/2-26))+'px;top:'+(r.top-58)+'px';document.body.append(d);setTimeout(()=>d.remove(),180)}
+function buzz(n){tick();if(vib&&navigator.vibrate)navigator.vibrate(n)}
+function closePop(){const x=document.getElementById('pop');if(x)x.remove()}
+function hold(b,label,fn){
+  if(label==='✥'){let tm,open=false,dir='',x=0,y=0,os={};b.style.touchAction='none';b.oncontextmenu=e=>e.preventDefault();
+    const end=()=>{clearTimeout(tm);open=false;Object.values(os).forEach(o=>o.remove());os={}};
+    const mark=d=>{dir=d;for(const a in os)os[a].style.background=a===d?'var(--hi)':'#333'};
+    b.onpointerdown=e=>{e.preventDefault();end();closePop();x=e.clientX;y=e.clientY;dir='';buzz(10);tm=setTimeout(()=>{open=true;buzz(40);const r=b.getBoundingClientRect(),cx=Math.max(78,Math.min(innerWidth-78,r.left+r.width/2)),cy=r.top-85;
+      for(const [a,dx,dy] of [['↑',0,-52],['↓',0,52],['←',-52,0],['→',52,0]]){os[a]=el('div','position:fixed;z-index:9;width:48px;height:48px;line-height:46px;text-align:center;font-size:28px;border-radius:12px;color:#fff;left:'+(cx+dx-24)+'px;top:'+(cy+dy-24)+'px',a,document.body)}mark('')},delay)};
+    b.onpointermove=e=>{if(!open)return;const dx=e.clientX-x,dy=e.clientY-y;if(Math.hypot(dx,dy)<18)return mark('');mark(Math.abs(dx)>Math.abs(dy)?(dx>0?'→':'←'):(dy>0?'↓':'↑'))};
+    b.onpointerup=()=>{const was=open,d=dir;end();if(!was)fn();else if(d)type(d)};b.onpointercancel=end;b.onclick=e=>{if(e.detail===0)fn()};return}
+  if(label==='⌫'){let a,r;const stop=()=>{clearTimeout(a);clearInterval(r)};b.style.touchAction='none';b.oncontextmenu=e=>e.preventDefault();b.onpointerdown=e=>{e.preventDefault();stop();buzz(20);back();a=setTimeout(()=>{r=setInterval(back,70)},350)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=e=>{if(e.detail===0)back()};return}
+  const M={'.':'؟!ّ','ى':'ئ','ك':'گک','ب':'پ','ج':'چ','ز':'ژ','ف':'ڤ','ا':'أإآء','ي':'ئىی','و':'ؤ','ه':'ة','ت':'ةـ'};
+  const a=label==='ل'?['لا','لأ','لإ','لآ']:[...(M[label]||'')];let timer,held=false;
+  b.oncontextmenu=e=>e.preventDefault();
+  let sel=null,opts=[],mine=null;
+  if(a.length)b.style.touchAction='none';
+  if(label==='ا')b.dataset.h='أ';if(label==='ى')b.dataset.h='ئ';
+  const mark=o=>{sel=o;opts.forEach(x=>x.classList.toggle('on',x===o))};
+  b.onpointerdown=e=>{e.preventDefault();closePop();if(b.closest('#k')&&!b.classList.contains('fn')&&!b.classList.contains('space'))bubble(b,label);held=false;sel=null;if(pend)pend();if(!a.length&&label!=='➤'&&b.closest('#k')){held=true;buzz(10);fn();return}if(a.length)pend=mine=()=>{pend=null;clearTimeout(timer);held=true;buzz(10);fn()};if(a.length)timer=setTimeout(()=>{pend=null;held=true;buzz(40);const p=document.createElement('div');p.id='pop';p.className='row';const r=b.getBoundingClientRect(),w=a.length*48;p.style.cssText='position:fixed;z-index:9;padding:6px;border-radius:12px;background:#222;box-shadow:0 2px 12px #0008;width:'+(w+12)+'px;top:'+Math.max(4,r.top-66)+'px;left:'+Math.max(4,Math.min(innerWidth-w-16,r.left+r.width/2-w/2-6))+'px';opts=a.map(x=>{const o=document.createElement('button');o.textContent=x;p.append(o);return o});document.body.append(p);mark(opts[0])},delay)};
+  b.onpointermove=e=>{if(!held||!sel)return;const at=o=>{const r=o.getBoundingClientRect();return Math.abs(e.clientX-(r.left+r.width/2))};mark(opts.reduce((m,o)=>at(o)<at(m)?o:m))};
+  b.onpointerup=()=>{clearTimeout(timer);if(mine&&pend===mine)mine();else if(held&&sel){type(sel.textContent);sel=null;closePop()}};
+  b.onpointercancel=()=>{clearTimeout(timer);pend=null;sel=null;closePop()};
+  b.onclick=e=>{if(held){held=false;return}if(label!=='➤'&&b.closest('#k')&&e.detail!==0)return;buzz(20);fn()};
+}
+for(const [x,n,len] of [['پ',0xFB56,4],['چ',0xFB7A,4],['ژ',0xFB8A,2],['ڤ',0xFB6A,4],['ک',0xFB8E,4],['گ',0xFB92,4],['ی',0xFBFC,4]])G[x]=[n,len];
+function drawExtra(){
+  const en=page===3;
+  const rows=en?['1234567890','qwertyuıopğü','asdfghjklşi','zxcvbnmöç']:['😀😂🤣😅😊😍😘😎','😉😜🤔😐😴😢😭😡','😱🥺😇🤩😏🙄🤗🤫','👍👎👏🙏💪🔥💔🎉'];
+  rows.forEach((r,i)=>{const d=document.createElement('div');d.className='row';k.append(d);
+    if(en&&i===3)key(d,'⇧',()=>{shift=!shift;draw()},'fn w'+(shift?' on':''));
+    [...r].forEach(x=>{const v=en&&shift?x.toLocaleUpperCase('tr'):x;key(d,v,()=>type(v))});
+    if(i===3)key(d,'⌫',back,'fn w')});
+  const d=document.createElement('div');d.className='row';k.append(d);
+  if(en){key(d,'!#1',()=>{page=1;draw()},'fn w');key(d,'🌐',()=>go(3),'fn');key(d,'،',()=>type('،'));}
+  else key(d,'أ ب ت',()=>{page=0;shift=false;draw()},'fn w');
+  key(d,en?'Türkçe':'␣',()=>type(' '),'space');if(en)key(d,'✥',()=>type('→'),'fn');key(d,'.',()=>type('.'));key(d,'➤',send,'fn w send');
+}
+function drawSym(){
+  const P=[['1234567890','+×÷=/_€£¥₩','!@#$%^&*()','-\'":;,؟'],['1234567890','`~\\|<>{}[]','°•○●□■♤♡◇♧','☆▪¤《》¡¿']][page-1];
+  P.forEach((r,i)=>{const d=document.createElement('div');d.className='row';k.append(d);
+    if(i===3)key(d,page+'/2',()=>{page=3-page;draw()},'fn w');
+    [...r].forEach(x=>key(d,x,x===','?()=>{page=0;draw()}:()=>type(x)));
+    if(i===3)key(d,'⌫',back,'fn w')});
+  const d=document.createElement('div');d.className='row';k.append(d);
+  key(d,'أ ب ت',()=>{page=0;draw()},'fn w');key(d,'،',()=>{page=0;draw()});key(d,'العربية',()=>type(' '),'space');key(d,'.',()=>type('.'));key(d,'➤',send,'fn w send');
+}
+let clips=[],h=44;
+try{clips=JSON.parse(localStorage.getItem('clips'))||[];h=+localStorage.getItem('h')||44}catch(e){}
+function store(n,v){try{localStorage.setItem(n,v)}catch(e){}}
+const list=document.getElementById('list'),size=document.getElementById('size');
+function resize(v){document.documentElement.style.setProperty('--h',v+'px');store('h',v)}
+size.value=h;resize(h);size.oninput=()=>resize(size.value);
+let pins=[],mode='';try{pins=JSON.parse(localStorage.getItem('pins'))||[]}catch(e){}
+function el(tag,css,txt,parent){const e=document.createElement(tag);e.style.cssText=css;if(txt)e.textContent=txt;parent.append(e);return e}
+function keep(){store('clips',JSON.stringify(clips));store('pins',JSON.stringify(pins));drawList()}
+function drawList(){list.innerHTML='';
+  const bar=el('div','display:flex;gap:6px;align-items:center;direction:ltr','',list);
+  const btn=(txt,fn,on)=>{const o=el('button','flex:0 0 48px;height:40px;font-size:20px',txt,bar);o.className=on?'on':'fn';o.onclick=fn};
+  btn('⌨',()=>{mode='';panel('list')});el('b','flex:1','Clipboard',bar);
+  btn('📌',()=>{mode=mode==='pin'?'':'pin';drawList()},mode==='pin');btn('🗑',()=>{mode=mode==='del'?'':'del';drawList()},mode==='del');
+  const grid=(items,pinned)=>{const g=el('div','display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;direction:rtl','',list);items.forEach(x=>{const o=el('button','height:110px;padding:8px;font-size:15px;overflow:hidden;white-space:pre-wrap;word-break:break-word;border-radius:14px;background:#1c1c1e',x,g);o.dir='auto';o.onclick=()=>{if(mode==='del'){if(pinned)pins=pins.filter(y=>y!==x);else clips=clips.filter(y=>y!==x);keep()}else if(mode==='pin'){if(pinned){pins=pins.filter(y=>y!==x);clips=[x,...clips]}else{clips=clips.filter(y=>y!==x);pins=[x,...pins]}keep()}else type(x)}})};
+  if(!clips.length&&!pins.length)el('div','text-align:center;opacity:.6;padding:30px','الحافظة فاضية',list);
+  grid(clips,false);
+  if(pins.length){el('b','direction:ltr;opacity:.6','Pinned',list);grid(pins,true)}
+}
+function add(x){if(!x.trim())return;clips=[x,...clips.filter(y=>y!==x)].slice(0,20);store('clips',JSON.stringify(clips));drawList()}
+function save(){add(t.value)}
+for(const ev of ['copy','cut'])t.addEventListener(ev,()=>add(t.value.slice(t.selectionStart,t.selectionEnd)));
+function go(p){page=page===p?0:p;shift=false;list.hidden=true;document.getElementById('set').hidden=true;k.hidden=false;draw()}
+document.getElementById('emo').onclick=()=>go(4);
+document.getElementById('cb').onclick=()=>panel('list');
+document.getElementById('gear').onclick=()=>panel('set');
+function panel(n){const el=document.getElementById(n),open=el.hidden;if(open&&n==='list'&&!k.hidden)list.style.height=k.offsetHeight+'px';list.hidden=true;document.getElementById('set').hidden=true;el.hidden=!open;k.hidden=open}
+var vib=true;try{vib=localStorage.getItem('vib')!=='0'}catch(e){}
+const vb=document.getElementById('vib');
+function vibLabel(){vb.textContent='الهزاز: '+(vib?'شغال':'طافي');vb.classList.toggle('on',vib)}
+vb.onclick=()=>{vib=!vib;store('vib',vib?'1':'0');vibLabel();if(vib&&navigator.vibrate)navigator.vibrate(40)};
+vibLabel();
+var delay=250;try{delay=+localStorage.getItem('delay')||250}catch(e){}
+const sp=document.getElementById('speed'),ms=document.getElementById('ms');
+function speed(){sp.value=700-delay;ms.textContent=(delay/1000)+' ث'}
+sp.oninput=()=>{delay=700-sp.value;store('delay',delay);speed()};
+speed();
+drawList();
+function send(){const x=t.value;if(x)add(x);Android.send(x?convert(x):'');t.value='';show()}
+function onOpen(){const x=Android.clip();let last='';try{last=localStorage.getItem('last')}catch(e){}if(x&&x!==last){add(x);store('last',x)}}
+let fix=true;try{fix=localStorage.getItem('fix')!=='0'}catch(e){}
+const fb=document.createElement('button');document.getElementById('set').append(fb);fb.style.flex='none';
+function fixLabel(){fb.textContent='تعديل العربي للألعاب: '+(fix?'شغال':'طافي');fb.className=fix?'on':'fn'}
+fb.onclick=()=>{fix=!fix;store('fix',fix?'1':'0');fixLabel()};fixLabel();
+new ResizeObserver(()=>Android.height(Math.ceil(document.body.getBoundingClientRect().height))).observe(document.body);
+draw();
+const c=document.getElementById('p');
+c.onclick=async()=>{save();try{await navigator.clipboard.writeText(convert(t.value));c.style.background='var(--hi)';setTimeout(()=>c.style.background='',400)}catch(e){getSelection().selectAllChildren(c)}};
+
+</script>
+</body>
+</html>
