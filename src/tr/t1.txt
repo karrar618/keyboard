@@ -1,0 +1,135 @@
+@5 دقايق
+5 minutes|5 dakika|٥ خولەک|۵ دقیقه|5 minutes|5 Minuten|5 minutos|5 минут|5 menit
+6 characters or more|6 karakter veya fazlası|٦ پیت یان زیاتر|۶ نویسه یا بیشتر|6 caractères ou plus|6 Zeichen oder mehr|6 caracteres o más|6 символов или больше|6 karakter atau lebih
+Animated RGB|Hareketli RGB|RGB ی جووڵاو|RGB متحرک|RGB animé|Animiertes RGB|RGB animado|Живой RGB|RGB bergerak
+{n} reports|{n} şikayet|{n} سکاڵا|{n} گزارش|{n} signalements|{n} Meldungen|{n} denuncias|Жалоб: {n}|{n} laporan
+{n} s|{n} sn|{n} چ|{n} ث|{n} s|{n} s|{n} s|{n} с|{n} dtk
+{n} ready to claim|{n} ödül hazır|{n} ئامادەی وەرگرتنە|{n} آمادهٔ دریافت|{n} à récupérer|{n} abholbereit|{n} listas para reclamar|Готово к получению: {n}|{n} siap diklaim
+{n}m|{n} dk|{n} خ|{n} دقیقه|{n} min|{n} Min.|{n} min|{n} мин|{n} mnt
+{n}h|{n} sa|{n} ک|{n} ساعت|{n} h|{n} Std.|{n} h|{n} ч|{n} jam
+{n} online|{n} çevrimiçi|{n} لێرەن|{n} آنلاین|{n} en ligne|{n} online|{n} en línea|Онлайн: {n}|{n} online
+{n} online now|Şu an {n} çevrimiçi|{n} ئێستا لێرەن|{n} نفر آنلاین|{n} en ligne maintenant|{n} jetzt online|{n} en línea ahora|Сейчас онлайн: {n}|{n} sedang online
+{n}d|{n} gün|{n} ڕ|{n} روز|{n} j|{n} T|{n} d|{n} дн|{n} hr
+@آخر 12 سكرين، وتقدر تثبّت اللي تبيه
+The last 12 screenshots. Pin the ones you want|Son 12 ekran görüntüsü. İstediğini sabitle|دوایین ١٢ سکرین شۆت، دەتوانیت جێگیریان بکەیت|۱۲ اسکرین‌شات آخر؛ هر کدام را خواستی سنجاق کن|Les 12 dernières captures. Épingle celles que tu veux|Die letzten 12 Screenshots. Pinne an, was du brauchst|Las últimas 12 capturas. Fija las que quieras|Последние 12 скриншотов. Нужные можно закрепить|12 tangkapan layar terakhir. Sematkan yang kamu mau
+Last 7 days|Son 7 gün|٧ ڕۆژی ڕابردوو|۷ روز گذشته|7 derniers jours|Letzte 7 Tage|Últimos 7 días|Последние 7 дней|7 hari terakhir
+The last thing you copied shows above the keys, and disappears by itself if you don't paste it. It stays in the clipboard.|Son kopyaladığın şey tuşların üstünde görünür, yapıştırmazsan kendiliğinden kaybolur. Panoda kalır.|دوا شت کە کۆپیت کردووە لەسەر دوگمەکان دەردەکەوێت، و ئەگەر نەیلکێنیت خۆی نامێنێت. لە کلیپبۆرد دەمێنێتەوە.|آخرین چیزی که کپی کردی بالای دکمه‌ها می‌آید و اگر نچسبانی خودش می‌رود. در کلیپ‌بورد می‌ماند.|Ta dernière copie s'affiche au-dessus des touches et disparaît seule si tu ne la colles pas. Elle reste dans le presse-papiers.|Zuletzt Kopiertes erscheint über den Tasten und verschwindet von selbst, wenn du es nicht einfügst. In der Zwischenablage bleibt es.|Lo último que copiaste aparece sobre las teclas y desaparece solo si no lo pegas. Se queda en el portapapeles.|Последнее скопированное появляется над клавишами и само исчезает, если не вставить. В буфере оно остаётся.|Salinan terakhir muncul di atas tombol dan hilang sendiri jika tidak ditempel. Tetap ada di papan klip.
+Last copy above the keys|Son kopya tuşların üstünde|دوا کۆپی لەسەر دوگمەکان|آخرین کپی بالای دکمه‌ها|Dernière copie au-dessus des touches|Letzte Kopie über den Tasten|Última copia sobre las teclas|Последняя копия над клавишами|Salinan terakhir di atas tombol
+Typewriter|Daktilo|تایپڕایتەر|ماشین تحریر|Machine à écrire|Schreibmaschine|Máquina de escribir|Печатная машинка|Mesin tik
+Shadow wings|Gölge kanatları|باڵی سێبەر|بال‌های سایه|Ailes d'ombre|Schattenflügel|Alas de sombra|Крылья тени|Sayap bayangan
+Green|Yeşil|سەوز|سبز|Vert|Grün|Verde|Зелёный|Hijau
+Tools|Araçlar|ئامرازەکان|ابزارها|Outils|Werkzeuge|Herramientas|Инструменты|Alat
+Send report|Şikayeti gönder|سکاڵاکە بنێرە|ارسال گزارش|Envoyer le signalement|Meldung senden|Enviar denuncia|Отправить жалобу|Kirim laporan
+Share the app with friends|Uygulamayı arkadaşlarına gönder|ئەپەکە بۆ هاوڕێکانت بنێرە|برنامه را برای دوستانت بفرست|Partager l'appli avec tes amis|App an Freunde schicken|Comparte la app con tus amigos|Поделиться приложением с друзьями|Bagikan aplikasi ke teman
+@أرسل التطبيق لصديق
+Send the app to a friend|Uygulamayı bir arkadaşına gönder|ئەپەکە بۆ هاوڕێیەک بنێرە|برنامه را برای یک دوست بفرست|Envoie l'appli à un ami|Schick die App einem Freund|Envía la app a un amigo|Отправь приложение другу|Kirim aplikasi ke teman
+Send the link|Bağlantıyı gönder|بەستەرەکە بنێرە|ارسال لینک|Envoyer le lien|Link senden|Enviar el enlace|Отправить ссылку|Kirim tautan
+Send the link again|Bağlantıyı tekrar gönder|بەستەرەکە دووبارە بنێرەوە|ارسال دوبارهٔ لینک|Renvoyer le lien|Link erneut senden|Enviar el enlace otra vez|Отправить ссылку ещё раз|Kirim tautan lagi
+Send the cause to the developer so he can fix it|Düzeltmesi için nedeni geliştiriciye gönder|هۆکارەکە بۆ گەشەپێدەر بنێرە تا چاکی بکات|علت را برای توسعه‌دهنده بفرست تا درستش کند|Envoie la cause au développeur pour qu'il corrige|Schick dem Entwickler die Ursache, damit er es behebt|Envía la causa al desarrollador para que lo arregle|Отправь причину разработчику, чтобы он исправил|Kirim penyebabnya ke pengembang agar diperbaiki
+Send confirmation link|Onay bağlantısı gönder|بەستەری دڵنیابوونەوە بنێرە|ارسال لینک تأیید|Envoyer le lien de confirmation|Bestätigungslink senden|Enviar enlace de confirmación|Отправить ссылку для подтверждения|Kirim tautan konfirmasi
+Report a problem|Sorun bildir|کێشەیەک بنێرە|ارسال مشکل|Signaler un problème|Problem melden|Informar de un problema|Сообщить о проблеме|Laporkan masalah
+We sent a link to|Şu adrese bağlantı gönderdik|بەستەرێکمان نارد بۆ|لینکی فرستادیم به|Nous avons envoyé un lien à|Wir haben einen Link gesendet an|Enviamos un enlace a|Мы отправили ссылку на|Kami mengirim tautan ke
+We sent a link to {e}. Open it, then sign in here again with the new email. Check Spam if you can't find it.|{e} adresine bağlantı gönderdik. Aç, sonra buraya yeni e-postanla tekrar gir. Bulamazsan Spam'e bak.|بەستەرێکمان نارد بۆ {e}. بیکەرەوە، پاشان لێرە بە ئیمەیڵە نوێیەکە بچۆ ژوورەوە. ئەگەر نەتدۆزییەوە سەیری Spam بکە.|لینکی به {e} فرستادیم. بازش کن و بعد اینجا با ایمیل جدید دوباره وارد شو. اگر پیدا نکردی Spam را ببین.|Nous avons envoyé un lien à {e}. Ouvre-le, puis reconnecte-toi ici avec le nouvel e-mail. Regarde dans les Spam si besoin.|Wir haben einen Link an {e} gesendet. Öffne ihn und melde dich hier mit der neuen E-Mail wieder an. Schau auch im Spam nach.|Enviamos un enlace a {e}. Ábrelo y vuelve a entrar aquí con el nuevo correo. Mira en Spam si no lo ves.|Мы отправили ссылку на {e}. Открой её и войди здесь заново с новой почтой. Если письма нет, проверь Спам.|Kami mengirim tautan ke {e}. Buka, lalu masuk lagi di sini dengan email baru. Cek Spam kalau tidak ketemu.
+We sent a new link|Yeni bağlantı gönderdik|بەستەرێکی نوێمان نارد|لینک جدید فرستادیم|Nouveau lien envoyé|Neuer Link gesendet|Enviamos un enlace nuevo|Мы отправили новую ссылку|Tautan baru sudah dikirim
+Send it to the developer|Geliştiriciye gönder|بۆ گەشەپێدەر بنێرە|برای توسعه‌دهنده بفرست|Envoyer au développeur|An den Entwickler senden|Enviar al desarrollador|Отправить разработчику|Kirim ke pengembang
+Send to public chat|Genel sohbete gönder|بنێرە بۆ چاتی گشتی|ارسال به گفتگوی عمومی|Envoyer dans le chat public|In den öffentlichen Chat senden|Enviar al chat público|Отправить в общий чат|Kirim ke obrolan umum
+Send it to the developer with your phone model|Telefon modelinle birlikte geliştiriciye gönder|لەگەڵ جۆری مۆبایلەکەت بۆ گەشەپێدەر بنێرە|همراه با مدل گوشی برای توسعه‌دهنده بفرست|Envoie-le au développeur avec ton modèle de téléphone|Mit deinem Handymodell an den Entwickler senden|Envíalo al desarrollador con tu modelo de móvil|Отправить разработчику вместе с моделью телефона|Kirim ke pengembang beserta tipe ponselmu
+Arabic numerals ١٢٣|Arap rakamları ١٢٣|ژمارەی ١٢٣|ارقام ۱۲۳|Chiffres ١٢٣|Ziffern ١٢٣|Números ١٢٣|Цифры ١٢٣|Angka ١٢٣
+Blue|Mavi|شین|آبی|Bleu|Blau|Azul|Синий|Biru
+@أسرع الناس كتابة
+The fastest typists|En hızlı yazanlar|خێراترین نووسەرەکان|سریع‌ترین‌ها در تایپ|Les plus rapides au clavier|Die schnellsten Tipper|Los más rápidos escribiendo|Самые быстрые|Pengetik tercepat
+The fastest typists per minute. Take the speed test and add your name.|Dakikada en hızlı yazanlar. Hız testini yap ve adını ekle.|خێراترین نووسەرەکان لە خولەکێکدا. تاقیکردنەوەی خێرایی بکە و ناوت تۆمار بکە.|سریع‌ترین تایپیست‌ها در دقیقه. تست سرعت بده و اسمت را ثبت کن.|Les plus rapides à la minute. Fais le test de vitesse et ajoute ton nom.|Die Schnellsten pro Minute. Mach den Speedtest und trag dich ein.|Los más rápidos por minuto. Haz la prueba de velocidad y añade tu nombre.|Самые быстрые за минуту. Пройди тест скорости и запиши своё имя.|Pengetik tercepat per menit. Ikuti tes kecepatan dan masukkan namamu.
+Arrows|Oklar|تیرەکان|فلش‌ها|Flèches|Pfeile|Flechas|Стрелки|Panah
+Black|Siyah|ڕەش|سیاه|Noir|Schwarz|Negro|Чёрный|Hitam
+Shapes|Şekiller|شێوەکان|شکل‌ها|Formes|Formen|Formas|Фигуры|Bentuk
+Styles for your in-game name|Oyundaki adın için stiller|شێواز بۆ ناوەکەت لە یاری|طرح برای اسمت در بازی|Des styles pour ton pseudo en jeu|Stile für deinen Spielnamen|Estilos para tu nombre en el juego|Стили для ника в игре|Gaya untuk nama game-mu
+Styles for your gamer name|Oyuncu adın için stiller|شێواز بۆ ناوەکەت لە یارییەکان|طرح برای اسمت در بازی‌ها|Des styles pour ton pseudo|Stile für deinen Gamer-Namen|Estilos para tu nombre de jugador|Стили для твоего ника|Gaya untuk nama gamer-mu
+Add your friends' names and game words so they show up in suggestions. Tap any word you don't want to delete it.|Arkadaşlarının adlarını ve oyun kelimelerini ekle, önerilerde çıksın. İstemediğin kelimeye dokun, silinsin.|ناوی هاوڕێکانت و وشەی یارییەکانت زیاد بکە تا لە پێشنیارەکان دەربکەون. دەست لە هەر وشەیەک بدە کە ناتەوێت تا بسڕێتەوە.|اسم دوستان و کلمات بازی‌هایت را اضافه کن تا در پیشنهادها بیایند. روی هر کلمه‌ای که نمی‌خواهی بزن تا حذف شود.|Ajoute les noms de tes amis et tes mots de jeu pour les voir dans les suggestions. Touche un mot pour le supprimer.|Füge Namen von Freunden und Spielwörter hinzu, damit sie vorgeschlagen werden. Tippe auf ein Wort, um es zu löschen.|Añade nombres de amigos y palabras de tus juegos para que salgan en las sugerencias. Toca una palabra para borrarla.|Добавь имена друзей и игровые слова, чтобы они были в подсказках. Нажми на слово, чтобы удалить его.|Tambahkan nama teman dan kata-kata game agar muncul di saran. Ketuk kata yang tidak kamu mau untuk menghapusnya.
+Add the first one above|İlkini yukarıdan ekle|یەکەمیان لە سەرەوە زیاد بکە|اولی را از بالا اضافه کن|Ajoute la première ci-dessus|Füge oben die erste hinzu|Añade la primera arriba|Добавь первую выше|Tambahkan yang pertama di atas
+Add your email so you can recover the account if you forget the password.|E-postanı ekle, şifreni unutursan hesabını geri al.|ئیمەیڵەکەت زیاد بکە تا ئەگەر وشەی نهێنیت لەبیرچوو هەژمارەکەت بگەڕێنیتەوە.|ایمیلت را اضافه کن تا اگر رمز را فراموش کردی حساب را برگردانی.|Ajoute ton e-mail pour récupérer le compte si tu oublies le mot de passe.|Füge deine E-Mail hinzu, um das Konto bei vergessenem Passwort wiederherzustellen.|Añade tu correo para recuperar la cuenta si olvidas la contraseña.|Добавь почту, чтобы восстановить аккаунт, если забудешь пароль.|Tambahkan emailmu agar akun bisa dipulihkan jika lupa kata sandi.
+Add a quick phrase|Hazır bir cümle ekle|ڕستەیەکی ئامادە زیاد بکە|یک عبارت آماده اضافه کن|Ajoute une phrase rapide|Schnellsatz hinzufügen|Añade una frase rápida|Добавь быструю фразу|Tambahkan frasa cepat
+Add a language|Dil ekle|زمان زیاد بکە|افزودن زبان|Ajouter une langue|Sprache hinzufügen|Añadir un idioma|Добавить язык|Tambah bahasa
+Add to phrases|Cümlelere ekle|زیاد بکە بۆ ڕستەکان|افزودن به عبارت‌ها|Ajouter aux phrases|Zu Sätzen hinzufügen|Añadir a frases|Добавить в фразы|Tambahkan ke frasa
+Add it|Ekle|زیادی بکە|اضافه کن|Ajouter|Hinzufügen|Añadir|Добавить|Tambahkan
+@أعلام
+Flags|Bayraklar|ئاڵاکان|پرچم‌ها|Drapeaux|Flaggen|Banderas|Флаги|Bendera
+Objects|Nesneler|شتومەک|اشیا|Objets|Objekte|Objetos|Предметы|Benda
+Covers|Kapaklar|بەرگەکان|کاورها|Bannières|Titelbilder|Portadas|Обложки|Sampul
+Your best: {n}|En iyin: {n}|باشترینت: {n}|بهترین رکوردت: {n}|Ton record : {n}|Dein Rekord: {n}|Tu récord: {n}|Твой рекорд: {n}|Rekormu: {n}
+Typing normally here|Burada normal yazıyor|لێرە بە ئاسایی دەنووسێت|اینجا عادی می‌نویسد|Écriture normale ici|Schreibt hier normal|Escribe normal aquí|Здесь обычный режим|Mengetik biasa di sini
+Typing in game mode here|Burada oyun modunda yazıyor|لێرە بە شێوازی یاری دەنووسێت|اینجا به حالت بازی می‌نویسد|Écriture en mode jeu ici|Schreibt hier im Spielmodus|Escribe en modo juego aquí|Здесь игровой режим|Mengetik mode game di sini
+Your top words|En çok yazdıkların|زۆرترین وشەکانت|پرتکرارترین کلمه‌هایت|Tes mots favoris|Deine häufigsten Wörter|Tus palabras más usadas|Твои частые слова|Kata teratasmu
+Best day|En iyi gün|باشترین ڕۆژ|بهترین روز|Meilleur jour|Bester Tag|Mejor día|Лучший день|Hari terbaik
+Food and drink|Yiyecek ve içecek|خواردن و خواردنەوە|خوراکی و نوشیدنی|Nourriture et boissons|Essen und Trinken|Comida y bebida|Еда и напитки|Makanan dan minuman
+Confirm your email|E-postanı onayla|ئیمەیڵەکەت پشتڕاست بکەرەوە|ایمیلت را تأیید کن|Confirme ton e-mail|E-Mail bestätigen|Confirma tu correo|Подтверди почту|Konfirmasi emailmu
+Confirm your email first to talk here|Burada konuşmak için önce e-postanı onayla|سەرەتا ئیمەیڵەکەت پشتڕاست بکەرەوە تا لێرە قسە بکەیت|برای حرف زدن اول ایمیلت را تأیید کن|Confirme d'abord ton e-mail pour parler ici|Bestätige zuerst deine E-Mail, um hier zu schreiben|Confirma antes tu correo para hablar aquí|Сначала подтверди почту, чтобы писать здесь|Konfirmasi emailmu dulu untuk bicara di sini
+Confirm your email to talk|Konuşmak için e-postanı onayla|ئیمەیڵەکەت پشتڕاست بکەرەوە تا قسە بکەیت|برای حرف زدن ایمیلت را تأیید کن|Confirme ton e-mail pour parler|E-Mail bestätigen, um zu schreiben|Confirma tu correo para hablar|Подтверди почту, чтобы писать|Konfirmasi email untuk bicara
+Confirm your email to message him|Ona yazmak için e-postanı onayla|ئیمەیڵەکەت پشتڕاست بکەرەوە تا نامەی بۆ بنێریت|برای پیام دادن ایمیلت را تأیید کن|Confirme ton e-mail pour lui écrire|E-Mail bestätigen, um ihm zu schreiben|Confirma tu correo para escribirle|Подтверди почту, чтобы написать ему|Konfirmasi email untuk mengiriminya pesan
+Confirm|Onayla|پشتڕاستی بکەرەوە|تأیید کن|Confirmer|Bestätigen|Confirmar|Подтвердить|Konfirmasi
+Name colors|İsim renkleri|ڕەنگی ناو|رنگ‌های اسم|Couleurs du nom|Namensfarben|Colores del nombre|Цвета имени|Warna nama
+Colors moving under the keys|Tuşların altında hareket eden renkler|ڕەنگ کە لەژێر دوگمەکان دەجووڵێن|رنگ‌هایی که زیر دکمه‌ها حرکت می‌کنند|Des couleurs qui bougent sous les touches|Farben, die sich unter den Tasten bewegen|Colores que se mueven bajo las teclas|Цвета движутся под клавишами|Warna bergerak di bawah tombol
+Colors move under the keys, like gaming keyboards.|Oyuncu klavyeleri gibi renkler tuşların altında akar.|ڕەنگەکان لەژێر دوگمەکان دەجووڵێن وەک کیبۆردی یاری.|رنگ‌ها زیر دکمه‌ها حرکت می‌کنند، مثل کیبوردهای گیمینگ.|Des couleurs bougent sous les touches, comme sur un clavier gamer.|Farben bewegen sich unter den Tasten wie bei Gaming-Tastaturen.|Los colores se mueven bajo las teclas, como en los teclados gamer.|Цвета движутся под клавишами, как на игровых клавиатурах.|Warna bergerak di bawah tombol seperti keyboard gaming.
+Yesterday|Dün|دوێنێ|دیروز|Hier|Gestern|Ayer|Вчера|Kemarin
+I'm the developer|Geliştirici benim|من گەشەپێدەرم|من توسعه‌دهنده هستم|Je suis le développeur|Ich bin der Entwickler|Soy el desarrollador|Я разработчик|Saya pengembangnya
+You|Sen|تۆ|تو|Toi|Du|Tú|Ты|Kamu
+Welcome|Hoş geldin|بەخێربێیت|خوش آمدی|Bienvenue|Willkommen|Bienvenido|Добро пожаловать|Selamat datang
+Welcome, {n}|Hoş geldin {n}|بەخێربێیت {n}|خوش آمدی {n}|Bienvenue, {n}|Willkommen, {n}|Bienvenido, {n}|Добро пожаловать, {n}|Selamat datang, {n}
+or|veya|یان|یا|ou|oder|o|или|atau
+@أول حرف كبير
+Auto-capitalize|Otomatik büyük harf|پیتی گەورەی خۆکار|حرف اول بزرگ|Majuscule automatique|Automatische Großschreibung|Mayúscula automática|Автозаглавные|Huruf besar otomatis
+First public chat message|Genel sohbette ilk mesaj|یەکەم نامە لە چاتی گشتی|اولین پیام در گفتگوی عمومی|Premier message dans le chat public|Erste Nachricht im öffentlichen Chat|Primer mensaje en el chat público|Первое сообщение в общем чате|Pesan pertama di obrolan umum
+days in a row|gün üst üste|ڕۆژ لەسەر یەک|روز پشت سر هم|jours d'affilée|Tage in Folge|días seguidos|дней подряд|hari berturut-turut
+My stats|İstatistiklerim|ئامارەکانم|آمار من|Mes stats|Meine Statistik|Mis estadísticas|Моя статистика|Statistikku
+Hide|Gizle|شاردنەوە|پنهان کردن|Masquer|Ausblenden|Ocultar|Скрыть|Sembunyikan
+Manage chat|Sohbeti yönet|بەڕێوەبردنی چات|مدیریت گفتگو|Gérer le chat|Chat verwalten|Gestionar el chat|Управление чатом|Kelola obrolan
+Send|Gönder|ناردن|ارسال|Envoyer|Senden|Enviar|Отправить|Kirim
+Send now|Hemen gönder|ناردنی ڕاستەوخۆ|ارسال مستقیم|Envoyer directement|Direkt senden|Enviar ya|Отправить сразу|Kirim langsung
+Remove|Kaldır|لابردن|برداشتن|Retirer|Entfernen|Quitar|Убрать|Hapus
+Remove photo|Fotoğrafı kaldır|وێنەکە لابە|حذف عکس|Retirer la photo|Foto entfernen|Quitar la foto|Убрать фото|Hapus foto
+Remove background photo|Arka plan fotoğrafını kaldır|وێنەی پاشبنەما لابە|حذف عکس پس‌زمینه|Retirer la photo de fond|Hintergrundfoto entfernen|Quitar la foto de fondo|Убрать фото фона|Hapus foto latar
+New message alerts|Yeni mesaj bildirimleri|ئاگاداری نامەی نوێ|اعلان پیام‌های جدید|Alertes de nouveaux messages|Hinweis bei neuen Nachrichten|Avisos de mensajes nuevos|Уведомлять о новых сообщениях|Notifikasi pesan baru
+Alert when the developer replies|Geliştirici yanıtlayınca bildir|ئاگاداری کاتێک گەشەپێدەر وەڵام دەداتەوە|اعلان وقتی توسعه‌دهنده جواب می‌دهد|Alerte quand le développeur répond|Hinweis, wenn der Entwickler antwortet|Avisar cuando responda el desarrollador|Уведомить об ответе разработчика|Beri tahu saat pengembang membalas
+Lighting|Işıklar|ڕووناکی|نورپردازی|Lumières|Beleuchtung|Luces|Подсветка|Lampu
+Lighting and fonts|Işıklar ve yazı tipleri|ڕووناکی و فۆنتەکان|نورپردازی و فونت‌ها|Lumières et polices|Beleuchtung und Schriften|Luces y fuentes|Подсветка и шрифты|Lampu dan font
+Add|Ekle|زیادکردن|افزودن|Ajouter|Hinzufügen|Añadir|Добавить|Tambah
+Add or edit phrases|Cümle ekle veya düzenle|زیادکردن و دەستکاریی ڕستەکان|افزودن و ویرایش عبارت‌ها|Ajouter ou modifier des phrases|Sätze hinzufügen oder bearbeiten|Añadir o editar frases|Добавить или изменить фразы|Tambah atau ubah frasa
+Frames|Çerçeveler|چوارچێوەکان|قاب‌ها|Cadres|Rahmen|Marcos|Рамки|Bingkai
+Frames for your photo, with points|Fotoğrafın için puanla çerçeveler|چوارچێوە بۆ وێنەکەت بە خاڵ|قاب برای عکست با امتیاز|Des cadres pour ta photo avec des points|Rahmen für dein Foto mit Punkten|Marcos para tu foto con puntos|Рамки для фото за очки|Bingkai untuk fotomu dengan poin
+Frames, colors and covers|Çerçeveler, renkler ve kapaklar|چوارچێوە و ڕەنگ و بەرگ|قاب، رنگ و کاور|Cadres, couleurs et bannières|Rahmen, Farben und Titelbilder|Marcos, colores y portadas|Рамки, цвета и обложки|Bingkai, warna, dan sampul
+Show password|Şifreyi göster|پیشاندانی وشەی نهێنی|نمایش رمز|Afficher le mot de passe|Passwort anzeigen|Mostrar contraseña|Показать пароль|Tampilkan kata sandi
+@إعدادات سريعة
+Quick settings|Hızlı ayarlar|ڕێکخستنی خێرا|تنظیمات سریع|Réglages rapides|Schnelleinstellungen|Ajustes rápidos|Быстрые настройки|Pengaturan cepat
+Close|Kapat|داخستن|بستن|Fermer|Schließen|Cerrar|Закрыть|Tutup
+Cancel|İptal|هەڵوەشاندنەوە|لغو|Annuler|Abbrechen|Cancelar|Отмена|Batal
+Unpin|Sabitlemeyi kaldır|لابردنی جێگیرکردن|برداشتن سنجاق|Détacher|Lösen|Desfijar|Открепить|Lepas sematan
+Unmute|Sesini aç|لابردنی بێدەنگکردن|لغو بی‌صدا|Réactiver|Stummschaltung aufheben|Dejar de silenciar|Вернуть|Bunyikan
+Letters, numbers and _|Harf, rakam ve _|پیتی ئینگلیزی و ژمارە و _|حروف انگلیسی، عدد و _|Lettres, chiffres et _|Buchstaben, Zahlen und _|Letras, números y _|Латиница, цифры и _|Huruf, angka, dan _
+Emoji|Emoji|ئیمۆجی|ایموجی|Emoji|Emoji|Emoji|Эмодзи|Emoji
+All-new emoji|Yepyeni emoji paneli|ئیمۆجی تەواو نوێ|ایموجی کاملاً جدید|Emoji tout neufs|Ganz neue Emojis|Emojis totalmente nuevos|Совсем новые эмодзи|Emoji serba baru
+Emoji with words|Kelimeyle emoji|ئیمۆجی لەگەڵ وشە|ایموجی همراه کلمه|Emoji avec les mots|Emojis zum Wort|Emojis con palabras|Эмодзи к словам|Emoji bersama kata
+Your current email: {e}|Şu anki e-postan: {e}|ئیمەیڵی ئێستات: {e}|ایمیل فعلی تو: {e}|Ton e-mail actuel : {e}|Deine aktuelle E-Mail: {e}|Tu correo actual: {e}|Твоя текущая почта: {e}|Email saat ini: {e}
+@ابحث بالاسم أو الكلام
+Search by name or text|İsim veya metinle ara|بە ناو یان دەق بگەڕێ|جستجو با اسم یا متن|Chercher par nom ou texte|Nach Name oder Text suchen|Buscar por nombre o texto|Поиск по имени или тексту|Cari nama atau teks
+Search games and apps|Oyun veya uygulama ara|بۆ یاری یان ئەپ بگەڕێ|جستجوی بازی یا برنامه|Chercher un jeu ou une appli|Spiel oder App suchen|Buscar juego o app|Найти игру или приложение|Cari game atau aplikasi
+Search languages|Dil ara|بۆ زمان بگەڕێ|جستجوی زبان|Chercher une langue|Sprache suchen|Buscar idioma|Найти язык|Cari bahasa
+Search: laugh, heart, fire…|Ara: gülmek, kalp, ateş…|بگەڕێ: heart, fire…|جستجو: heart, fire…|Cherche : heart, fire…|Suche: heart, fire…|Busca: heart, fire…|Поиск: heart, fire…|Cari: heart, fire…
+Start typing here and the timer starts by itself|Buraya yazmaya başla, süre kendiliğinden başlar|لێرە دەست بە نووسین بکە و کات خۆی دەست پێدەکات|اینجا شروع به نوشتن کن، زمان خودش شروع می‌شود|Commence à écrire ici, le chrono démarre tout seul|Tippe hier los, die Zeit startet von selbst|Empieza a escribir y el tiempo arranca solo|Начни печатать, и таймер запустится сам|Mulai mengetik di sini, waktu berjalan sendiri
+Respect everyone. No insults or hurtful words.|Herkese saygı göster. Hakaret ve kırıcı söz yok.|ڕێز لە هەمووان بگرە، بەبێ جنێو و قسەی ئازاردەر.|به همه احترام بگذار؛ بدون توهین و حرف آزاردهنده.|Respecte tout le monde. Pas d'insultes ni de mots blessants.|Respektiere alle. Keine Beleidigungen oder verletzenden Worte.|Respeta a todos. Sin insultos ni palabras hirientes.|Уважай всех. Без оскорблений и обидных слов.|Hormati semua orang. Tanpa hinaan atau kata menyakitkan.
+Delete forever|Kalıcı olarak sil|بە یەکجاری بیسڕەوە|حذف برای همیشه|Supprimer définitivement|Endgültig löschen|Eliminar para siempre|Удалить навсегда|Hapus selamanya
+Delete it|Sil|بیسڕەوە|حذفش کن|Supprimer|Löschen|Eliminar|Удалить|Hapus
+Ban|Engelle|قەدەغەی بکە|مسدودش کن|Bannir|Sperren|Bloquear|Заблокировать|Blokir
+@احفظ إعداداتك وانقلها لجوال ثاني
+Save your settings and move them to another phone|Ayarlarını kaydet ve başka telefona taşı|ڕێکخستنەکانت بپارێزە و بیگوازەوە بۆ مۆبایلێکی تر|تنظیماتت را ذخیره کن و به گوشی دیگر ببر|Sauvegarde tes réglages et passe-les sur un autre téléphone|Einstellungen sichern und auf ein anderes Handy übertragen|Guarda tus ajustes y pásalos a otro móvil|Сохрани настройки и перенеси на другой телефон|Simpan pengaturan dan pindahkan ke ponsel lain
+Save screenshots to the clipboard|Ekran görüntülerini panoya kaydet|سکرین شۆتەکان لە کلیپبۆرد پاشەکەوت بکە|ذخیرهٔ اسکرین‌شات‌ها در کلیپ‌بورد|Garder les captures dans le presse-papiers|Screenshots in der Zwischenablage sichern|Guardar capturas en el portapapeles|Сохранять скриншоты в буфер|Simpan tangkapan layar ke papan klip
+Speed test|Hız testi|تاقیکردنەوەی خێرایی|تست سرعت|Test de vitesse|Speedtest|Prueba de velocidad|Тест скорости|Tes kecepatan
+One speed test|Bir hız testi|یەک تاقیکردنەوەی خێرایی|یک تست سرعت|Un test de vitesse|Ein Speedtest|Una prueba de velocidad|Один тест скорости|Satu tes kecepatan
+Test your speed|Hızını test et|خێراییت تاقی بکەرەوە|سرعتت را امتحان کن|Teste ta vitesse|Teste dein Tempo|Prueba tu velocidad|Проверь скорость|Uji kecepatanmu
+Select SwiftType|SwiftType'ı seç|SwiftType هەڵبژێرە|SwiftType را انتخاب کن|Choisis SwiftType|SwiftType auswählen|Elige SwiftType|Выбери SwiftType|Pilih SwiftType
+Choose your name|Adını seç|ناوەکەت هەڵبژێرە|اسمت را انتخاب کن|Choisis ton nom|Wähle deinen Namen|Elige tu nombre|Выбери имя|Pilih namamu
+Choose the name people see|İnsanların göreceği adı seç|ئەو ناوە هەڵبژێرە کە خەڵک دەیبینن|اسمی را که مردم می‌بینند انتخاب کن|Choisis le nom que les gens voient|Wähle den Namen, den alle sehen|Elige el nombre que verá la gente|Выбери имя, которое увидят люди|Pilih nama yang dilihat orang
+Pick a language, then press confirm. Keyboard languages have their own page.|Dili seç, sonra onayla. Klavye dilleri ayrı bir sayfada.|زمان هەڵبژێرە، پاشان دڵنیابوونەوە دابگرە. زمانەکانی کیبۆرد لاپەڕەیەکی تریان هەیە.|زبان را انتخاب کن و بعد تأیید را بزن. زبان‌های کیبورد صفحهٔ جدا دارند.|Choisis la langue, puis confirme. Les langues du clavier ont leur propre page.|Wähle die Sprache und bestätige. Tastatursprachen haben eine eigene Seite.|Elige el idioma y pulsa confirmar. Los idiomas del teclado tienen su propia página.|Выбери язык и нажми «Подтвердить». Языки клавиатуры на отдельной странице.|Pilih bahasa, lalu tekan konfirmasi. Bahasa keyboard ada di halaman lain.
+Pick a theme, photo or lighting|Tema, fotoğraf veya ışık seç|ڕووکار یان وێنە یان ڕووناکی هەڵبژێرە|پوسته، عکس یا نور انتخاب کن|Choisis un thème, une photo ou des lumières|Wähle Design, Foto oder Beleuchtung|Elige un tema, foto o luces|Выбери тему, фото или подсветку|Pilih tema, foto, atau lampu
+Enter the chat|Sohbete gir|بچۆ ناو چات|ورود به گفتگو|Entrer dans le chat|Zum Chat|Entrar al chat|Войти в чат|Masuk obrolan
+Sign in the same way you signed up.|İlk kaydolduğun yolla gir.|بە هەمان ڕێگا بچۆ ژوورەوە کە یەکەم جار تۆمارت کرد.|با همان روشی که بار اول ثبت‌نام کردی وارد شو.|Connecte-toi comme lors de ton inscription.|Melde dich so an, wie du dich registriert hast.|Entra igual que cuando te registraste.|Войди тем же способом, каким регистрировался.|Masuk dengan cara yang sama saat mendaftar.
+Sign in first|Önce giriş yap|سەرەتا بچۆ ژوورەوە|اول وارد حسابت شو|Connecte-toi d'abord|Melde dich zuerst an|Inicia sesión primero|Сначала войди|Masuk dulu
+Join and chat with people|Gir ve insanlarla sohbet et|بەشداربە و لەگەڵ خەڵک قسە بکە|وارد شو و با مردم گپ بزن|Rejoins et discute avec les gens|Mach mit und chatte mit Leuten|Entra y charla con la gente|Заходи и общайся|Masuk dan ngobrol dengan orang-orang

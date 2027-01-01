@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwiftType - كيبورد عربي للألعاب</title>
+<meta name="description" content="كيبورد أندرويد يكتب العربي مشبّك وصحيح داخل الألعاب اللي ما تدعمه.">
+<meta property="og:title" content="SwiftType - كيبورد عربي للألعاب">
+<meta property="og:description" content="اكتب عربي مشبّك داخل أي لعبة. حمّله مجاناً لأندرويد.">
+<meta property="og:image" content="https://karrar618.github.io/keyboard/icon.png">
+<meta property="og:url" content="https://karrar618.github.io/keyboard/">
+<meta name="theme-color" content="#0d0a10">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="assets/f/ui.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"ST Sans";src:url(assets/f/ui.woff) format("woff"),url(assets/f/ui.ttf);font-weight:400 800;font-display:swap}
+@font-face{font-family:"ST Poster";src:url(assets/f/lal.ttf);font-display:swap}
+:root{--night:#0d0a10;--plate:#18131e;--plate2:#201a28;--key:#2f2839;--ink:#f7f4f9;--dim:#b8aec3;--red:#f0233f;--red2:#ff5169;--wine:#8f0c27;--gold:#ffc857;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}[hidden]{display:none!important}
+body{background:var(--night);color:var(--ink);font:17px/1.65 "ST Sans","Segoe UI",Roboto,Tahoma,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:radial-gradient(110% 620px at 50% -140px,#6d0f27,transparent 74%);padding-bottom:26px}
+.top{display:flex;align-items:center;gap:11px;padding:14px 0}.top img{width:42px;height:42px;border-radius:12px}.top b{flex:1;font:400 25px/1 "ST Poster",sans-serif;direction:ltr}.top b i{font-style:normal;color:var(--red2)}html[dir=rtl] .top b{text-align:right}
+.lg{display:flex;gap:4px;background:rgba(0,0,0,.28);border-radius:12px;padding:3px}.lg button{min-width:42px;height:36px;border-radius:9px;font-size:14.5px;color:var(--dim)}.lg .on{background:var(--key);color:#fff;font-weight:600}
+h1{font:400 clamp(38px,11.4vw,68px)/1.12 "ST Poster","ST Sans",sans-serif;text-wrap:balance}
+html[lang=tr] h1,html[lang=en] h1{font-size:clamp(33px,9.4vw,58px)}
+.sub{color:var(--dim);margin:10px 0 18px;max-width:30em}
+.warn{background:#33250a;color:#ffe2a0;border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:16px}
+/* ===== التجربة: كيبورد حقيقي، وزر الإدخال هو زر التحميل ===== */
+.box{background:var(--plate);border-radius:26px;padding:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 26px 60px rgba(0,0,0,.45)}
+.say{display:grid;gap:8px;margin-bottom:12px}.say div{border-radius:16px;padding:9px 15px 11px;background:var(--plate2);min-height:74px}.say small{display:block;font-size:13.5px;color:var(--dim)}
+.say p{font-size:25px;line-height:1.4;min-height:35px;overflow:hidden;white-space:nowrap}.say .no p{letter-spacing:.14em;color:#8d8299;direction:ltr;unicode-bidi:bidi-override;text-align:right}.say .ok{background:linear-gradient(140deg,#f42b48,#b5102f)}.say .ok small{color:#ffd5db}.say .ok p{direction:rtl;font-weight:600}
+html[dir=ltr] .say .no p,html[dir=ltr] .say .ok p{text-align:left}
+.cr::after{content:"";display:inline-block;width:2px;height:1.05em;background:currentColor;vertical-align:-.16em;margin:0 3px;animation:cr 1.1s steps(1) infinite}@keyframes cr{50%{opacity:0}}
+.kb{direction:ltr;display:grid;gap:7px;user-select:none;-webkit-user-select:none}.kb div{display:flex;gap:5px}
+.k{flex:1;height:46px;border-radius:10px;background:var(--key);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #0a070d;font-size:clamp(15px,4.6vw,20px);line-height:1;display:grid;place-items:center;transition:transform .06s,background .12s}
+.k svg{width:20px;height:20px}.k:active,.k.hit{transform:translateY(2px);background:#4a4058;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 0 #0a070d}.k.sp{font-size:14px;color:var(--dim)}.k.dl{flex:1.5}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:10px 18px;border-radius:16px;background:linear-gradient(#ff3d57,#dd1534);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 5px 0 var(--wine);color:#fff;text-decoration:none;font-weight:800;font-size:21px;line-height:1.3;margin-top:9px;margin-bottom:5px}
+.go:hover{filter:brightness(1.06)}.go:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 var(--wine)}.go svg{width:26px;height:26px;flex:none}
+.fr{text-align:center;color:var(--dim);font-size:14.5px;margin-top:12px}
+section{padding:34px 0}h2{font:400 33px/1.25 "ST Poster","ST Sans",sans-serif;margin-bottom:16px}
+/* ===== الصور ===== */
+.sh{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 14px;scrollbar-width:none}.sh::-webkit-scrollbar{display:none}
+.sh figure{flex:0 0 min(264px,70vw);scroll-snap-align:center}.sh img{width:100%;height:auto;aspect-ratio:390/780;object-fit:cover;object-position:top;display:block;border-radius:30px;box-shadow:0 0 0 5px #2a2333;background:var(--plate)}
+figcaption{padding:16px 6px 0;color:var(--dim);font-size:15.5px;line-height:1.55}figcaption b{display:block;color:var(--ink);font-size:18px}
+/* ===== القوائم ===== */
+.ls{display:grid;gap:2px;background:var(--plate);border-radius:24px;overflow:hidden}.ls>div{display:flex;gap:15px;padding:15px 16px;align-items:flex-start}.ls>div+div{border-top:1px solid rgba(255,255,255,.06)}
+.ls i{width:44px;height:44px;border-radius:13px;background:var(--key);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #0a070d;display:grid;place-items:center;flex:none;font-style:normal}.ls svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ls span{color:var(--dim);font-size:16px;line-height:1.55}.ls b{display:block;color:var(--ink);font-size:18px;line-height:1.45}
+.ls.n i{background:var(--red);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 var(--wine);font:400 23px/1 "ST Poster",sans-serif}
+.pv p{color:var(--dim);max-width:42em}.pv p+p{margin-top:10px}
+footer{padding:26px 18px 44px;text-align:center;color:var(--dim)}footer b{color:var(--red2)}footer a{color:var(--ink)}
+@media(max-width:859px){#how{margin-top:46px}.sub{font-size:16px;line-height:1.6;margin:8px 0 14px}.top{padding:10px 0}}
+@media(min-width:860px){.hero{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center;padding-top:26px}section{padding:52px 0}.sh{justify-content:center;flex-wrap:wrap;overflow:visible}.sh figure{flex:0 0 190px}.sh img{border-radius:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="top"><img src="icon.png" alt=""><b>Swift<i>Type</i></b><div class="lg" id="lg" role="group" aria-label="Language"></div></div>
+<div class="hero"><div><h1 data-t="h"></h1><p class="sub" data-t="p"></p><p class="warn" id="wn" hidden></p></div>
+<div><div class="box"><div class="say"><div class="no"><small data-t="no"></small><p id="no" lang="ar"></p></div><div class="ok"><small data-t="ok"></small><p><span id="ok" lang="ar"></span><span class="cr"></span></p></div></div>
+<div class="kb" id="kb"></div><a class="go" href="https://github.com/karrar618/keyboard/releases/latest/download/SwiftType.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.500 11l4.500 4.500L16.500 11M5 20h14"/></svg><span data-t="d"></span></a></div><p class="fr" data-t="s"></p></div></div></div></header>
+<section><div class="w"><h2 data-t="sh"></h2><div class="sh" id="sh" tabindex="0"></div></div></section>
+<section><div class="w two"><div><h2 data-t="fh"></h2><div class="ls" id="fs"></div></div><div id="how"><h2 data-t="ih"></h2><div class="ls n" id="is"></div></div></div></section>
+<section class="pv"><div class="w"><h2 data-t="ph"></h2><p data-t="p1"></p><p data-t="p2"></p></div></section>
+<footer><span data-t="by"></span> <b data-t="me"></b><br><a href="https://github.com/karrar618/keyboard">GitHub</a></footer>
+<script>
+const X={
+ar:{n:'ع',h:'اكتب عربي مشبّك داخل أي لعبة',p:'كيبورد أندرويد يصلّح العربي لحاله بالألعاب اللي ما تدعمه، ويكتب عادي بالواتساب والانستا. اضغط على الأزرار وشوف الفرق.',no:'اللعبة بدون SwiftType',ok:'اللعبة مع SwiftType',sp:'مسافة',d:'حمّل التطبيق',s:'مجاني، لأندرويد 8 أو أحدث، نسخة 3.0',sh:'من داخل التطبيق',
+g:[['الشات العام','سولف مع الكل وادخل على صفحاتهم.'],['إيموجي جديد','تكتب «ضحك» ويطلع لك، ومعه وجوه ورموز وزخرفة.'],['شكله على ذوقك','24 سمة وإضاءة تتحرك تحت الأزرار، وصورتك خلفية.'],['صفحتك','صورتك وإطارك وغلافك ونقاطك.'],['متجر الإطارات','سوّ المهام واجمع نقاط والبس إطار.']],
+fh:'وش يسوي لك',f:[['game','يعرف الألعاب لحاله','يشبّك العربي داخل اللعبة، ويكتب عادي بباقي التطبيقات.'],['clip','الحافظة والسكرين','آخر نسخة تطلع فوق الأزرار، والسكرين تلصقه بضغطة.'],['short','يكمّل كلماتك','اقتراحات وأنت تكتب، ويتعلم الكلمات اللي تستخدمها.'],['talk','عبارات بضغطة','«يلا نبدأ» أو أي جملة تحفظها، ترسلها وسط اللعب.'],['calc','حاسبة بالكيبورد','تكتب 25×4= ويطلع الجواب فوق.'],['globe','16 لغة مع العربي','والتطبيق نفسه بعشر لغات.']],
+ih:'كيف تثبّته',i:[['اضغط «حمّل التطبيق»','لو سألك المتصفح عن الملف، اختر تنزيل.'],['افتح الملف من التنزيلات','لو قال الجوال إن المصدر غير مسموح، افتح الإعدادات واسمح للمتصفح.'],['اضغط تثبيت','التطبيق من خارج متجر Google Play، فممكن يطلع لك تنبيه من Play Protect. كمّل فقط إذا وصلك الرابط من شخص تثق فيه.'],['افتح SwiftType واتبع الخطوتين','فعّل الكيبورد ثم اختره. أندرويد يطلع تنبيه مع أي كيبورد جديد.']],
+ph:'خصوصيتك',p1:'الكلام اللي تكتبه وكلماتك وحافظتك والسكرين شوتات تبقى بجوالك، والكيبورد ما يرسلها لأي مكان.',p2:'الحساب اختياري، وتحتاجه للشات العام والمتصدرين ومراسلة المطوّر. اسمك وصورتك ونبذتك ورسائلك بالشات العام يشوفها الكل، وإيميلك ما يطلع لأحد. وتقدر تحذف حسابك من التطبيق بأي وقت.',by:'من صنع',me:'خيال',ios:'هذا التطبيق لأندرويد فقط، وما يشتغل على الآيفون.',app:'لو التحميل ما بدأ، افتح الصفحة في Chrome: اضغط النقاط الثلاث ثم «فتح في المتصفح».'},
+en:{n:'EN',h:'Type proper Arabic in any game',p:'An Android keyboard that fixes Arabic by itself in games that don\'t support it, and types normally in every other app. Tap the keys and see the difference.',no:'The game without SwiftType',ok:'The game with SwiftType',sp:'space',d:'Download the app',s:'Free, Android 8 or newer, version 3.0',sh:'Inside the app',
+g:[['Public chat','Talk with everyone and visit their pages.'],['New emoji panel','Search by word, plus faces, symbols and fancy text.'],['Looks how you like','24 themes, moving lights under the keys, or your own photo.'],['Your page','Your photo, frame, cover and points.'],['Frame shop','Do tasks, collect points and wear a frame.']],
+fh:'What it does',f:[['game','Knows when you\'re in a game','Joins Arabic letters in games and types normally in other apps.'],['clip','Clipboard and screenshots','Your last copy shows above the keys, and screenshots paste in one tap.'],['short','Completes your words','Suggestions as you type, and it learns the words you use.'],['talk','Phrases in one tap','Save lines you use often and send them mid-game.'],['calc','A calculator in the keyboard','Type 25×4= and the answer shows above.'],['globe','16 languages besides Arabic','And the app itself speaks ten.']],
+ih:'How to install',i:[['Tap “Download the app”','If your browser asks about the file, choose download.'],['Open the file from Downloads','If your phone says the source isn\'t allowed, open settings and allow your browser.'],['Tap Install','This app isn\'t on Google Play, so Play Protect may show a warning. Continue only if you got this link from someone you trust.'],['Open SwiftType and follow two steps','Turn the keyboard on, then select it. Android shows a warning for every new keyboard.']],
+ph:'Your privacy',p1:'What you type, your words, your clipboard and your screenshots stay on your phone. The keyboard doesn\'t send them anywhere.',p2:'An account is optional. You need it for the public chat, the leaderboard and messaging the developer. Everyone can see your name, photo, bio and public chat messages. Your email isn\'t shown to anyone. You can delete your account in the app at any time.',by:'Made by',me:'Khayal',ios:'This app is for Android only. It doesn\'t work on iPhone.',app:'If the download doesn\'t start, open this page in Chrome: tap the three dots, then “Open in browser”.'},
+tr:{n:'TR',h:'Her oyunda düzgün Arapça yaz',p:'Arapçayı desteklemeyen oyunlarda yazıyı kendisi düzelten, diğer uygulamalarda normal yazan Android klavyesi. Tuşlara bas, farkı gör.',no:'SwiftType olmadan oyun',ok:'SwiftType ile oyun',sp:'boşluk',d:'Uygulamayı indir',s:'Ücretsiz, Android 8 ve üzeri, sürüm 3.0',sh:'Uygulamanın içinden',
+g:[['Genel sohbet','Herkesle konuş, sayfalarına gir.'],['Yeni emoji paneli','Kelimeyle ara; yüzler, semboller ve süslü yazılar da var.'],['Görünümü sana göre','24 tema, tuşların altında hareketli ışık veya kendi fotoğrafın.'],['Senin sayfan','Fotoğrafın, çerçeven, kapağın ve puanların.'],['Çerçeve mağazası','Görev yap, puan topla, çerçeve tak.']],
+fh:'Neler yapar',f:[['game','Oyunu kendisi tanır','Oyunlarda Arapça harfleri birleştirir, diğer uygulamalarda normal yazar.'],['clip','Pano ve ekran görüntüsü','Son kopyan tuşların üstünde çıkar, ekran görüntüsü tek dokunuşla yapışır.'],['short','Kelimelerini tamamlar','Yazarken öneri verir, kullandığın kelimeleri öğrenir.'],['talk','Tek dokunuşla cümle','Sık kullandığın cümleleri kaydet, oyunun ortasında gönder.'],['calc','Klavyede hesap makinesi','25×4= yaz, cevap üstte çıksın.'],['globe','Arapçanın yanında 16 dil','Uygulamanın kendisi de on dilde.']],
+ih:'Nasıl kurulur',i:[['“Uygulamayı indir”e dokun','Tarayıcı dosyayı sorarsa indirmeyi seç.'],['Dosyayı İndirilenler\'den aç','Telefon kaynağa izin verilmiyor derse ayarları açıp tarayıcına izin ver.'],['Yükle\'ye dokun','Uygulama Google Play dışında, bu yüzden Play Protect uyarı gösterebilir. Sadece bağlantıyı güvendiğin birinden aldıysan devam et.'],['SwiftType\'ı aç, iki adımı izle','Klavyeyi etkinleştir, sonra seç. Android her yeni klavye için uyarı gösterir.']],
+ph:'Gizliliğin',p1:'Yazdıkların, kelimelerin, panon ve ekran görüntülerin telefonunda kalır. Klavye bunları hiçbir yere göndermez.',p2:'Hesap isteğe bağlı. Genel sohbet, liderler ve geliştiriciye yazmak için gerekir. Adını, fotoğrafını, tanıtımını ve genel sohbet mesajlarını herkes görür; e-postanı kimse görmez. Hesabını uygulamadan istediğin zaman silebilirsin.',by:'Yapan:',me:'Khayal',ios:'Bu uygulama sadece Android için. iPhone\'da çalışmaz.',app:'İndirme başlamazsa bu sayfayı Chrome\'da aç: üç noktaya, sonra “Tarayıcıda aç”a dokun.'}};
+const IC={/*IC*/};
+const $=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},svg=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
+let L;try{L=localStorage.getItem('site')}catch(e){}if(!X[L]){const n=(navigator.language||'').slice(0,2);L=n==='en'||n==='tr'?n:'ar'}
+/* التجربة */
+let txt='',auto=0;const keyOf={};
+function show(){const t=[...txt];$('no').textContent=t.join('\u200c');$('ok').textContent=txt;for(const p of [$('no'),$('ok').parentNode])p.style.fontSize=t.length>16?'19px':''}
+function press(c){if(c==='⌫')txt=[...txt].slice(0,-1).join('');else if([...txt].length<24)txt+=c;show()}
+function hit(c){const k=keyOf[c];if(!k)return;k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),130)}
+['ضصثقفغعهخحج','شسيبلاتنمكة','ذءرزظطؤودى⌫'].forEach(r=>{const d=mk('div');[...r].forEach(c=>{const k=mk('button','k'+(c==='⌫'?' dl':''));k.type='button';if(c==='⌫'){k.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11v12H9l-6-6zM12 10l4 4M16 10l-4 4"/></svg>';k.setAttribute('aria-label','⌫')}else k.textContent=c;keyOf[c]=k;k.onclick=()=>{stop();press(c)};d.append(k)});$('kb').append(d)});
+{const d=mk('div'),k=mk('button','k sp');k.type='button';k.id='sp';keyOf[' ']=k;k.onclick=()=>{stop();press(' ')};d.append(k);$('kb').append(d)}
+const stop=()=>{if(auto){clearTimeout(auto);auto=0;txt='';show()}};
+/* يكتب لحاله لين تلمس الأزرار */
+const LINES=['السلام عليكم','يلا نبدأ','وين انتم'],ALT={'أ':'ا'};let li=0,ci=0;
+function play(){const l=[...LINES[li]];if(ci<l.length){const c=l[ci++];hit(ALT[c]||c);press(c);auto=setTimeout(play,150+Math.random()*90)}else auto=setTimeout(()=>{txt='';show();li=(li+1)%LINES.length;ci=0;auto=setTimeout(play,350)},2600)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){txt=LINES[0];show()}else auto=setTimeout(play,700);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto){clearTimeout(auto);auto=-1}else if(auto===-1)auto=setTimeout(play,400)});
+function draw(){const t=X[L],E=document.documentElement;E.lang=L;E.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('sp').textContent=t.sp;
+  $('lg').textContent='';for(const k in X){const b=mk('button',k===L?'on':'',X[k].n);b.type='button';b.setAttribute('aria-pressed',k===L);b.onclick=()=>{L=k;try{localStorage.setItem('site',k)}catch(e){}draw()};$('lg').append(b)}
+  $('sh').textContent='';t.g.forEach(([a,b],i)=>{const f=mk('figure'),m=mk('img'),c=mk('figcaption');m.src=`site/${L==='ar'?'ar':'en'}${i+1}.webp`;m.alt='';m.loading='lazy';m.width=390;m.height=780;c.append(mk('b','',a),b);f.append(m,c);$('sh').append(f)});
+  const row=(p,l,f)=>{p.textContent='';l.forEach((x,i)=>{const d=mk('div'),k=mk('i'),s=mk('span');const [a,b]=f(k,x,i);s.append(mk('b','',a),b);d.append(k,s);p.append(d)})};
+  row($('fs'),t.f,(k,x)=>{k.innerHTML=svg(x[0]);return x.slice(1)});row($('is'),t.i,(k,x,i)=>{k.textContent=i+1;return x});
+  const u=navigator.userAgent,m=/iPhone|iPad/.test(u)?t.ios:/Instagram|FBAN|FBAV|TikTok|musical_ly|Snapchat/.test(u)?t.app:'';$('wn').hidden=!m;$('wn').textContent=m}
+draw();
+</script>
+</body>
+</html>

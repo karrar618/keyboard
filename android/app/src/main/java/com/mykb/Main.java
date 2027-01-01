@@ -1,0 +1,267 @@
+package com.mykb;
+
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.provider.Settings;
+import android.view.Gravity;
+import android.view.View;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.TextView;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.NoCredentialException;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import java.util.Iterator;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+public class Main extends Activity {
+  private static final int FILE = 1, SHOTS = 2, NOTES = 3;
+  private static final int NIGHT = 0xFF0D0A10;
+  private ValueCallback<Uri[]> cb;
+  private WebView w;
+  private boolean ready;
+  private String go = "";
+
+  private static String q(String s) { return JSONObject.quote(s == null ? "" : s); }
+  private void js(String s) { runOnUiThread(() -> { if (w != null) w.evaluateJavascript(s, null); }); }
+
+  @Override protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    if (b == null) go = page(getIntent());
+    if (Web.old()) { oldPhone(); return; }
+    try { w = new WebView(this); } catch (Throwable e) { oldPhone(); return; }
+    w.setVerticalScrollBarEnabled(false);
+    w.setHorizontalScrollBarEnabled(false);
+    w.setBackgroundColor(NIGHT);
+    w.setOverScrollMode(View.OVER_SCROLL_NEVER);
+    w.getSettings().setJavaScriptEnabled(true);
+    w.getSettings().setDomStorageEnabled(true);
+    w.getSettings().setTextZoom(100);
+    w.getSettings().setMediaPlaybackRequiresUserGesture(false);
+    w.addJavascriptInterface(this, "App");
+    w.setWebViewClient(new WebViewClient() {
+      @Override public void onPageFinished(WebView v, String u) { ready = true; jump(); }
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+        String u = r.getUrl().toString();
+        if (u.startsWith("file:///android_asset/")) return false;
+        open(u);
+        return true;
+      }
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+        // بدون هذا يموت التطبيق كله ومعه الكيبورد
+        if (v == w) { w = null; ready = false; setContentView(new View(Main.this)); v.destroy(); if (!isFinishing()) recreate(); }
+        return true;
+      }
+    });
+    w.setWebChromeClient(new WebChromeClient() {
+      @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> c, FileChooserParams p) {
+        if (cb != null) cb.onReceiveValue(null);
+        cb = c;
+        try { startActivityForResult(p.createIntent(), FILE); }
+        catch (Exception e) { cb = null; return false; }
+        return true;
+      }
+    });
+    w.loadUrl("file:///android_asset/home.html");
+    FrameLayout f = new FrameLayout(this);
+    f.addView(w, new FrameLayout.LayoutParams(-1, -1));
+    f.addView(logo = logo(), new FrameLayout.LayoutParams(-1, -1));
+    f.postDelayed(this::shown, 4000);
+    setContentView(f);
+  }
+
+  // شعار التطبيق لين ترسم الصفحة نفسها أول مرة، بدل شاشة سودا فاضية
+  private View logo;
+  private View logo() {
+    ImageView i = new ImageView(this);
+    i.setImageResource(R.drawable.logo);
+    int s = Math.round(112 * getResources().getDisplayMetrics().density);
+    FrameLayout c = new FrameLayout(this);
+    c.setBackgroundColor(NIGHT);
+    c.addView(i, new FrameLayout.LayoutParams(s, s, Gravity.CENTER));
+    return c;
+  }
+  @JavascriptInterface public void shown() {
+    runOnUiThread(() -> {
+      View c = logo;
+      logo = null;
+      if (c != null) c.animate().alpha(0).setDuration(180).withEndAction(() -> { if (c.getParent() != null) ((ViewGroup) c.getParent()).removeView(c); });
+    });
+  }
+
+  private void oldPhone() {
+    TextView t = new TextView(this);
+    t.setBackgroundColor(NIGHT);
+    t.setTextColor(Color.WHITE);
+    t.setTextSize(18);
+    t.setGravity(Gravity.CENTER);
+    t.setPadding(60, 60, 60, 60);
+    t.setText(Web.text(this, "old", "جوالك يحتاج تحديث Android System WebView حتى يشتغل الكيبورد. اضغط هنا للتحديث"));
+    t.setOnClickListener(v -> Web.update(this));
+    setContentView(t);
+  }
+
+  private static String page(Intent i) { String s = i == null ? null : i.getStringExtra("go"); return s == null ? "" : s; }
+  private void jump() {
+    if (!ready || go.isEmpty()) return;
+    String g = go;
+    go = "";
+    js("window.openPage&&openPage(" + q(g) + ")");
+  }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); go = page(i); jump(); }
+
+  @Override protected void onDestroy() {
+    Net.unstreamAll();
+    if (w != null) { w.destroy(); w = null; }
+    super.onDestroy();
+  }
+  @Override protected void onStop() { super.onStop(); js("window.onAway&&onAway()"); }
+  @Override protected void onResume() { super.onResume(); js("window.onBack&&onBack()"); }
+  @SuppressWarnings("deprecation")
+  @Override public void onBackPressed() {
+    if (w == null) { finish(); return; }
+    w.evaluateJavascript("window.goBack?goBack():0", r -> { if (!"1".equals(r)) moveTaskToBack(true); });
+  }
+  @Override protected void onActivityResult(int code, int r, Intent d) {
+    super.onActivityResult(code, r, d);
+    if (code == FILE && cb != null) { cb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); cb = null; }
+  }
+  @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) {
+    super.onRequestPermissionsResult(code, p, r);
+    if (code == SHOTS) {
+      if (Shots.has(this, Shots.permission())) setShots(true);
+      js("window.onShots&&onShots(" + q(Shots.state(this)) + "," + (!shouldShowRequestPermissionRationale(Shots.permission())) + ")");
+    }
+    if (code == NOTES) js("window.onNotes&&onNotes(" + (r.length > 0 && r[0] == 0) + ")");
+  }
+
+  // ===== الكيبورد =====
+  /** 0 غير مفعّل، 1 مفعّل، 2 مختار */
+  @JavascriptInterface public int state() {
+    String d = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+    if (d != null && d.startsWith(getPackageName() + "/")) return 2;
+    try {
+      for (InputMethodInfo i : ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).getEnabledInputMethodList())
+        if (i.getPackageName().equals(getPackageName())) return 1;
+    } catch (Exception e) { }
+    return 0;
+  }
+  @JavascriptInterface public void enable() { runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)); } catch (Exception e) { startActivity(new Intent(Settings.ACTION_SETTINGS)); } }); }
+  @JavascriptInterface public void pick() { runOnUiThread(() -> ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker()); }
+  @JavascriptInterface public void loadApps() {
+    new Thread(() -> { String r = Games.list(this); js("onApps(" + r + ")"); }).start();
+  }
+
+  // ===== السكرين شوت =====
+  @JavascriptInterface public String shotsState() { return Shots.state(this); }
+  @JavascriptInterface public void shots(boolean on) {
+    runOnUiThread(() -> {
+      if (on && !Shots.has(this, Shots.permission())) {
+        requestPermissions(Build.VERSION.SDK_INT >= 34 ? new String[] {Shots.permission(), "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"} : new String[] {Shots.permission()}, SHOTS);
+        return;
+      }
+      setShots(on);
+      js("window.onShots&&onShots(" + q(Shots.state(this)) + ",false)");
+    });
+  }
+  private void setShots(boolean on) {
+    SharedPreferences.Editor e = Boot.prefs(this).edit().putBoolean("shots", on);
+    if (on) e.remove("shotLast");
+    e.apply();
+    if (Kb.live != null) Kb.live.syncShots();
+  }
+  /** صفحة أذونات التطبيق، لو رفض الإذن قبل. */
+  @JavascriptInterface public void appSettings() {
+    runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { } });
+  }
+
+  // ===== أدوات =====
+  @JavascriptInterface public void copy(String s) {
+    runOnUiThread(() -> ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("SwiftType", s)));
+  }
+  @JavascriptInterface public void share(String s) {
+    runOnUiThread(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s), null)); } catch (Exception e) { } });
+  }
+  @JavascriptInterface public void open(String u) {
+    if (u == null || !u.startsWith("https://")) return;
+    runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception e) { } });
+  }
+  @JavascriptInterface public void mail() {
+    runOnUiThread(() -> {
+      try { startActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_EMAIL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+      catch (Exception e) { open("https://mail.google.com"); }
+    });
+  }
+  /** لغة التطبيق ونصوص الجافا القليلة مترجمة. */
+  @JavascriptInterface public void lang(String ui, String texts) {
+    SharedPreferences.Editor e = Boot.prefs(this).edit().putString("ui", ui);
+    try {
+      JSONObject o = new JSONObject(texts);
+      for (Iterator<String> k = o.keys(); k.hasNext(); ) { String n = k.next(); e.putString("t_" + n, o.getString(n)); }
+    } catch (JSONException x) { }
+    e.apply();
+  }
+  @JavascriptInterface public String info() { return "SwiftType " + BuildConfig.VERSION_NAME + " \u00b7 Android " + Build.VERSION.RELEASE; }
+  @JavascriptInterface public String device() { return Build.MANUFACTURER + " " + Build.MODEL + " \u00b7 Android " + Build.VERSION.RELEASE + " (" + Build.VERSION.SDK_INT + ") \u00b7 WebView " + Web.version(); }
+  @JavascriptInterface public String crash() { return Boot.crash(this); }
+  @JavascriptInterface public void crashDone() { Boot.crashDone(this); }
+
+  // ===== الإنترنت: صفحة المجتمع والتحديثات فقط =====
+  @JavascriptInterface public void http(String id, String method, String url, String body) {
+    Net.http(this, method, url, body, (st, out) -> js("onHttp(" + q(id) + "," + st + "," + q(out) + ")"));
+  }
+  @JavascriptInterface public void stream(String id, String url) {
+    Net.stream(id, url, (type, data) -> js("onStream(" + q(id) + "," + q(type) + "," + q(data) + ")"));
+  }
+  @JavascriptInterface public void unstream(String id) { Net.unstream(id); }
+
+  // ===== إشعار الردود =====
+  @JavascriptInterface public boolean canNote() { return Build.VERSION.SDK_INT < 33 || Shots.has(this, "android.permission.POST_NOTIFICATIONS"); }
+  @JavascriptInterface public void askNote() { runOnUiThread(() -> { if (canNote()) js("window.onNotes&&onNotes(true)"); else requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, NOTES); }); }
+  /** json فاضي = وقف الفحص */
+  @JavascriptInterface public void note(String json) { Check.set(this, json); }
+
+  // ===== تسجيل الدخول عبر Google، يرجع الرمز للصفحة =====
+  @JavascriptInterface public void google(String client) {
+    runOnUiThread(() -> {
+      try {
+        GetCredentialRequest r = new GetCredentialRequest.Builder().addCredentialOption(new GetSignInWithGoogleOption.Builder(client).build()).build();
+        CredentialManager.create(this).getCredentialAsync(this, r, new CancellationSignal(), x -> runOnUiThread(x), new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+          @Override public void onResult(GetCredentialResponse a) {
+            try { googleDone(GoogleIdTokenCredential.createFrom(a.getCredential().getData()).getIdToken(), "", ""); }
+            catch (Throwable e) { googleDone("", "bad", String.valueOf(e)); }
+          }
+          @Override public void onError(GetCredentialException e) {
+            googleDone("", e instanceof GetCredentialCancellationException ? "cancel" : e instanceof NoCredentialException ? "none" : "bad", e.getClass().getSimpleName() + ": " + e.getMessage());
+          }
+        });
+      } catch (Throwable e) { googleDone("", "bad", String.valueOf(e)); }
+    });
+  }
+  private void googleDone(String token, String err, String why) { js("onGoogle(" + q(token) + "," + q(err) + "," + q(why) + ")"); }
+}

@@ -1,0 +1,5 @@
+<full-backup-content>
+  <!-- الصور ورموز الدخول تبقى في الجوال وما تنرفع مع النسخ الاحتياطي -->
+  <exclude domain="file" path="shots/"/>
+  <exclude domain="sharedpref" path="kb.xml"/>
+</full-backup-content>

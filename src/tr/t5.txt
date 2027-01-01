@@ -1,0 +1,151 @@
+@حساب وعملات
+Math and money|Matematik ve para|بیرکاری و دراو|ریاضی و پول|Maths et monnaies|Mathe und Währung|Cálculo y monedas|Математика и валюты|Matematika dan mata uang
+Your account has no email. Make sure you know your username and password.|Hesabının e-postası yok. Kullanıcı adını ve şifreni bildiğinden emin ol.|هەژمارەکەت ئیمەیڵی نییە. دڵنیابە ناوی بەکارهێنەر و وشەی نهێنیت لەبیرە.|حسابت ایمیل ندارد. مطمئن شو نام کاربری و رمزت را می‌دانی.|Ton compte n'a pas d'e-mail. Vérifie que tu connais ton nom d'utilisateur et ton mot de passe.|Dein Konto hat keine E-Mail. Stell sicher, dass du Benutzername und Passwort kennst.|Tu cuenta no tiene correo. Asegúrate de saber tu usuario y contraseña.|У аккаунта нет почты. Убедись, что помнишь имя и пароль.|Akunmu tanpa email. Pastikan kamu ingat nama pengguna dan kata sandi.
+Your SwiftType account|SwiftType hesabın|هەژماری SwiftType ـت|حساب SwiftType تو|Ton compte SwiftType|Dein SwiftType-Konto|Tu cuenta de SwiftType|Твой аккаунт SwiftType|Akun SwiftType-mu
+Your account uses Google and has no password. Set one to also sign in with your email: {e}|Hesabın Google ile açıldı, şifresi yok. Bir şifre koy, e-postanla da gir: {e}|هەژمارەکەت بە Google دروستکراوە و وشەی نهێنی نییە. دانەیەک دابنێ تا بە ئیمەیڵیش بچیتە ژوورەوە: {e}|حسابت با Google ساخته شده و رمز ندارد. یکی بگذار تا با ایمیل هم وارد شوی: {e}|Ton compte passe par Google, sans mot de passe. Crée-en un pour te connecter aussi par e-mail : {e}|Dein Konto läuft über Google und hat kein Passwort. Lege eins fest, um dich auch per E-Mail anzumelden: {e}|Tu cuenta usa Google y no tiene contraseña. Crea una para entrar también con tu correo: {e}|Аккаунт создан через Google, пароля нет. Задай его, чтобы входить и по почте: {e}|Akunmu dibuat lewat Google tanpa kata sandi. Buat satu agar bisa masuk dengan email juga: {e}
+My account|Hesabım|هەژمارم|حساب من|Compte|Mein Konto|Mi cuenta|Аккаунт|Akunku
+Today's check-in|Bugünkü giriş|ئامادەبوونی ئەمڕۆ|حضور امروز|Présence du jour|Heute dabei|Asistencia de hoy|Отметка за сегодня|Hadir hari ini
+Add a profile photo|Hesabına fotoğraf koy|وێنەیەک بۆ هەژمارەکەت دابنێ|برای حسابت عکس بگذار|Ajoute une photo de profil|Profilfoto hinzufügen|Pon una foto de perfil|Добавь фото профиля|Pasang foto profil
+Set one to sign in by email without Google|Google'sız e-postayla girmek için koy|دایبنێ تا بەبێ Google بە ئیمەیڵ بچیتە ژوورەوە|بگذارش تا بدون Google با ایمیل وارد شوی|Crée-le pour te connecter par e-mail sans Google|Festlegen, um dich ohne Google per E-Mail anzumelden|Créala para entrar con correo sin Google|Задай, чтобы входить по почте без Google|Buat agar bisa masuk dengan email tanpa Google
+Ban or unban|Engelle veya engeli kaldır|قەدەغەکردن یان لابردنی|مسدود یا رفع مسدودیت|Bannir ou débannir|Sperren oder entsperren|Bloquear o desbloquear|Заблокировать или разблокировать|Blokir atau buka blokir
+Ban from the community|Topluluktan engelle|لە کۆمەڵگا قەدەغەی بکە|مسدود کردن از انجمن|Bannir de la communauté|Aus der Community sperren|Bloquear en la comunidad|Заблокировать в сообществе|Blokir dari komunitas
+Save|Kaydet|پاشەکەوت|ذخیره|Enregistrer|Speichern|Guardar|Сохранить|Simpan
+Save photo|Fotoğrafı kaydet|وێنەکە پاشەکەوت بکە|ذخیرهٔ عکس|Enregistrer la photo|Foto speichern|Guardar foto|Сохранить фото|Simpan foto
+Nice|Güzel|جوانە|عالی|Super|Super|Genial|Круто|Mantap
+Hype and fights|Heyecan ve kavga|حەماسەت و شەڕ|هیجان و مبارزه|Énergie et combat|Action und Kampf|Emoción y pelea|Драйв и драка|Semangat dan tarung
+Get the official version from the website|Resmi sürümü siteden indir|وەشانی فەرمی لە ماڵپەڕەکە دابەزێنە|نسخهٔ رسمی را از سایت بگیر|Télécharge la version officielle depuis le site|Lade die offizielle Version von der Website|Descarga la versión oficial desde la web|Скачай официальную версию с сайта|Unduh versi resmi dari situs web
+Download it|İndir|دایبەزێنە|دانلودش کن|Télécharger|Herunterladen|Descargar|Скачать|Unduh
+Download it, your settings stay|İndir, ayarların kaybolmaz|دایبەزێنە، ڕێکخستنەکانت نافەوتێن|دانلودش کن، تنظیماتت می‌ماند|Télécharge-la, tes réglages restent|Lade sie, deine Einstellungen bleiben|Descárgala, tus ajustes se quedan|Скачай, настройки сохранятся|Unduh, pengaturanmu tetap aman
+Animals|Hayvanlar|ئاژەڵەکان|حیوانات|Animaux|Tiere|Animales|Животные|Hewan
+Animals and nature|Hayvanlar ve doğa|ئاژەڵ و سروشت|حیوانات و طبیعت|Animaux et nature|Tiere und Natur|Animales y naturaleza|Животные и природа|Hewan dan alam
+Suggestion bar|Öneri çubuğu|خانەی پێشنیار|نوار پیشنهاد|Barre de suggestions|Vorschlagsleiste|Barra de sugerencias|Строка подсказок|Bilah saran
+Take a screenshot as usual|Her zamanki gibi ekran görüntüsü al|بە ئاسایی سکرین شۆت بگرە|مثل همیشه اسکرین‌شات بگیر|Fais une capture comme d'habitude|Mach wie gewohnt einen Screenshot|Haz una captura como siempre|Сделай скриншот как обычно|Ambil tangkapan layar seperti biasa
+Sign out|Çıkış|دەرچوون|خروج|Déconnexion|Abmelden|Salir|Выйти|Keluar
+Wood|Ahşap|دار|چوب|Bois|Holz|Madera|Дерево|Kayu
+Key font|Tuş yazı tipi|فۆنتی دوگمەکان|فونت دکمه‌ها|Police des touches|Tastenschrift|Fuente de las teclas|Шрифт клавиш|Font tombol
+Phone font|Telefon yazı tipi|فۆنتی مۆبایل|فونت گوشی|Police du téléphone|Handyschrift|Fuente del móvil|Шрифт телефона|Font ponsel
+One step you do only once.|Sadece bir kez yapacağın tek adım.|یەک هەنگاو کە تەنها یەک جار دەیکەیت.|یک قدم که فقط یک بار انجام می‌دهی.|Une seule étape, une seule fois.|Ein Schritt, nur einmal nötig.|Un paso que haces una sola vez.|Один шаг, который делается один раз.|Satu langkah, cukup sekali.
+Two steps and you're set|İki adımda hazır|دوو هەنگاو و کار دەکات|دو قدم و آماده است|Deux étapes et c'est prêt|Zwei Schritte und fertig|Dos pasos y listo|Два шага, и готово|Dua langkah dan siap
+Light|Hafif|سووک|ملایم|Légère|Leicht|Suave|Слабая|Ringan
+@خلصت
+Solved|Çözüldü|تەواو بوو|حل شد|Résolu|Erledigt|Resuelto|Решено|Selesai
+Problem solved|Sorun çözüldü|کێشەکە چارەسەر بوو|مشکل حل شد|Problème résolu|Problem gelöst|Problema resuelto|Проблема решена|Masalah selesai
+Done, check it|Bitti, kontrol et|تەواوم کرد، بیپشکنە|تمام شد، بررسی کن|C'est fait, vérifie|Fertig, prüfen|Listo, compruébalo|Готово, проверь|Selesai, periksa
+Completed|Tamamlananlar|تەواوکراوەکان|انجام‌شده‌ها|Terminées|Erledigt|Completadas|Выполненные|Sudah selesai
+Let screenshots show here and paste them with one tap|Ekran görüntüleri burada çıksın, tek dokunuşla yapıştır|با سکرین شۆتەکان لێرە دەربکەون و بە یەک دەستلێدان بیانلکێنە|بگذار اسکرین‌شات‌ها اینجا بیایند و با یک لمس بچسبان|Affiche tes captures ici et colle-les en un geste|Screenshots hier anzeigen und mit einem Tipp einfügen|Muestra aquí tus capturas y pégalas con un toque|Пусть скриншоты появляются здесь и вставляются нажатием|Tampilkan tangkapan layar di sini dan tempel sekali ketuk
+Maybe later|Belki sonra|با دواتر|بماند برای بعد|Plus tard|Vielleicht später|Quizá luego|Может, позже|Nanti saja
+Keep it on. Turn it off only if a game shows text backwards|Açık kalsın. Sadece bir oyun yazıyı ters gösterirse kapat|با کارا بێت. تەنها ئەگەر یارییەک نووسینەکە پێچەوانە پیشان بدات بیکوژێنەوە|روشن بماند. فقط اگر بازی متن را برعکس نشان داد خاموشش کن|Laisse activé. Coupe-le seulement si un jeu affiche le texte à l'envers|Anlassen. Nur ausschalten, wenn ein Spiel den Text rückwärts zeigt|Déjalo activado. Apágalo solo si un juego muestra el texto al revés|Оставь включённым. Выключи, только если игра показывает текст наоборот|Biarkan aktif. Matikan hanya jika game menampilkan teks terbalik
+Leave it|Kalsın|وازی لێ بهێنە|بماند|Laisser|Lassen|Dejarlo|Оставить|Biarkan
+Options|Seçenekler|هەڵبژاردەکان|گزینه‌ها|Options|Optionen|Opciones|Параметры|Opsi
+Inside games|Oyunların içinde|لەناو یارییەکان|داخل بازی‌ها|Dans les jeux|In Spielen|Dentro de los juegos|В играх|Di dalam game
+Sign in|Giriş yap|چوونەژوورەوە|ورود|Se connecter|Anmelden|Entrar|Войти|Masuk
+Sign in or create an account|Giriş yap veya hesap aç|چوونەژوورەوە یان هەژماری نوێ|ورود یا حساب جدید|Se connecter ou créer un compte|Anmelden oder Konto erstellen|Entrar o crear cuenta|Войти или создать аккаунт|Masuk atau buat akun
+1 minute|1 dakika|١ خولەک|۱ دقیقه|1 minute|1 Minute|1 minuto|1 минута|1 menit
+2 minutes|2 dakika|٢ خولەک|۲ دقیقه|2 minutes|2 Minuten|2 minutos|2 минуты|2 menit
+Find any setting|Herhangi bir ayarı ara|بۆ هەر ڕێکخستنێک بگەڕێ|هر تنظیمی را پیدا کن|Chercher un réglage|Einstellung suchen|Busca cualquier ajuste|Найти настройку|Cari pengaturan apa saja
+Swirl|Girdap|گێژەنگ|چرخش|Tourbillon|Wirbel|Remolino|Вихрь|Pusaran
+App storage is full, try a smaller photo|Uygulama hafızası dolu, daha küçük fotoğraf dene|بیرگەی ئەپەکە پڕە، وێنەیەکی بچووکتر تاقی بکەرەوە|حافظهٔ برنامه پر است، عکس کوچک‌تری امتحان کن|Mémoire de l'appli pleine, essaie une photo plus petite|App-Speicher voll, versuch ein kleineres Foto|Memoria de la app llena, prueba una foto más pequeña|Память приложения заполнена, возьми фото поменьше|Memori aplikasi penuh, coba foto yang lebih kecil
+Gold|Altın|زێڕ|طلا|Or|Gold|Oro|Золото|Emas
+Black gold|Siyah altın|زێڕی ڕەش|طلای سیاه|Or noir|Schwarzgold|Oro negro|Чёрное золото|Emas hitam
+Golden|Altın sarısı|زێڕین|طلایی|Doré|Golden|Dorado|Золотой|Keemasan
+Message him|Ona yaz|نامەی بۆ بنێرە|به او پیام بده|Lui écrire|Schreib ihm|Escríbele|Написать ему|Kirim pesan
+Your settings are back|Ayarların geri geldi|ڕێکخستنەکانت گەڕانەوە|تنظیماتت برگشت|Tes réglages sont restaurés|Deine Einstellungen sind zurück|Tus ajustes han vuelto|Настройки восстановлены|Pengaturanmu kembali
+Settings reset|Ayarlar sıfırlandı|ڕێکخستنە بنەڕەتییەکان گەڕانەوە|تنظیمات اولیه برگشت|Réglages réinitialisés|Einstellungen zurückgesetzt|Ajustes restablecidos|Настройки сброшены|Pengaturan diatur ulang
+Back|Geri|گەڕانەوە|بازگشت|Retour|Zurück|Atrás|Назад|Kembali
+Restore my settings|Ayarlarımı geri yükle|ڕێکخستنەکانم بگەڕێنەوە|تنظیماتم را برگردان|Restaurer mes réglages|Meine Einstellungen wiederherstellen|Restaurar mis ajustes|Восстановить настройки|Pulihkan pengaturanku
+Reset all settings|Tüm ayarları sıfırla|هەموو ڕێکخستنەکان بگەڕێنەوە بۆ بنەڕەت|بازگرداندن همهٔ تنظیمات اولیه|Réinitialiser tous les réglages|Alle Einstellungen zurücksetzen|Restablecer todos los ajustes|Сбросить все настройки|Atur ulang semua pengaturan
+Reset|Sıfırla|بیگەڕێنەوە|برگردان|Réinitialiser|Zurücksetzen|Restablecer|Сбросить|Atur ulang
+Reopen|Yeniden aç|بیکەرەوە|دوباره باز کن|Rouvrir|Wieder öffnen|Reabrir|Открыть снова|Buka lagi
+Reply|Yanıtla|وەڵام|پاسخ|Répondre|Antworten|Responder|Ответить|Balas
+Khayal replied to you|Khayal sana yanıt verdi|خەیاڵ وەڵامی دایتەوە|خیال به تو جواب داد|Khayal t'a répondu|Khayal hat dir geantwortet|Khayal te respondió|Khayal ответил тебе|Khayal membalasmu
+@رسائل الناس
+Messages from users|Kullanıcı mesajları|نامەی خەڵک|پیام‌های مردم|Messages des utilisateurs|Nachrichten von Nutzern|Mensajes de usuarios|Сообщения людей|Pesan pengguna
+Messages people reported|İnsanların şikayet ettiği mesajlar|ئەو نامانەی خەڵک سکاڵایان لێ کردووە|پیام‌هایی که مردم گزارش کرده‌اند|Messages signalés|Gemeldete Nachrichten|Mensajes denunciados|Сообщения с жалобами|Pesan yang dilaporkan
+New messages|Yeni mesajlar|نامەی نوێ|پیام‌های جدید|Nouveaux messages|Neue Nachrichten|Mensajes nuevos|Новые сообщения|Pesan baru
+New message from a user|Bir kullanıcıdan yeni mesaj|نامەیەکی نوێ لە بەکارهێنەرێک|پیام جدید از یک کاربر|Nouveau message d'un utilisateur|Neue Nachricht von einem Nutzer|Mensaje nuevo de un usuario|Новое сообщение от пользователя|Pesan baru dari pengguna
+Pinned message above the chat|Sohbetin üstünde sabit mesaj|نامەی جێگیرکراو لە سەرووی چات|پیام سنجاق‌شده بالای گفتگو|Message épinglé en haut du chat|Angepinnte Nachricht über dem Chat|Mensaje fijado sobre el chat|Закреплённое сообщение над чатом|Pesan tersemat di atas obrolan
+Your message|Mesajın|نامەکەت|پیام تو|Ton message|Deine Nachricht|Tu mensaje|Твоё сообщение|Pesanmu
+Elegant|Zarif|ڕێکپۆش|ظریف|Élégante|Elegant|Elegante|Изящный|Anggun
+Ruqaa|Rıka|ڕوقعە|رقعه|Ruqaa|Ruqaa|Ruqaa|Рукаа|Ruqaa
+New record!|Yeni rekor!|ژمارەی پێوانەیی نوێ!|رکورد جدید!|Nouveau record !|Neuer Rekord!|¡Nuevo récord!|Новый рекорд!|Rekor baru!
+Gray|Gri|خۆڵەمێشی|خاکستری|Gris|Grau|Gris|Серый|Abu-abu
+One code holds your settings, phrases and words. Keep it and paste it when you change phones. The photo, clipboard and screenshots aren't included.|Tek kodda ayarların, cümlelerin ve kelimelerin. Sakla, telefon değişince yapıştır. Fotoğraf, pano ve ekran görüntüleri dahil değil.|یەک کۆد ڕێکخستن و ڕستە و وشەکانتی تێدایە. بیپارێزە و کە مۆبایلت گۆڕی بیلکێنە. وێنە و کلیپبۆرد و سکرین شۆتەکانی تێدا نییە.|یک کد شامل تنظیمات، عبارت‌ها و کلماتت است. نگهش دار و با عوض کردن گوشی بچسبان. عکس، کلیپ‌بورد و اسکرین‌شات‌ها در آن نیست.|Un code contient tes réglages, phrases et mots. Garde-le et colle-le en changeant de téléphone. Photo, presse-papiers et captures non inclus.|Ein Code enthält Einstellungen, Sätze und Wörter. Aufheben und auf dem neuen Handy einfügen. Foto, Zwischenablage und Screenshots sind nicht dabei.|Un código guarda tus ajustes, frases y palabras. Guárdalo y pégalo al cambiar de móvil. No incluye la foto, el portapapeles ni las capturas.|В одном коде настройки, фразы и слова. Сохрани его и вставь на новом телефоне. Фото, буфер и скриншоты не входят.|Satu kode berisi pengaturan, frasa, dan katamu. Simpan dan tempel saat ganti ponsel. Foto, papan klip, dan tangkapan layar tidak termasuk.
+Sand|Kum|لمی|شنی|Sable|Sand|Arena|Песочный|Pasir
+Symbols|Semboller|هێما|نمادها|Symboles|Symbole|Símbolos|Символы|Simbol
+Symbols for games|Oyun sembolleri|هێما بۆ یارییەکان|نمادهای بازی|Symboles pour les jeux|Symbole für Spiele|Símbolos para juegos|Символы для игр|Simbol untuk game
+Sports and activities|Spor ve oyunlar|وەرزش و یاری|ورزش و سرگرمی|Sports et activités|Sport und Aktivitäten|Deportes y juegos|Спорт и игры|Olahraga dan aktivitas
+Styles|Süslü|نەخش|تزئین|Styles|Stile|Estilos|Стили|Gaya
+Fancy names|Süslü isimler|نەخشاندنی ناو|تزئین اسم|Pseudos stylés|Stylische Namen|Nombres con estilo|Красивые ники|Nama bergaya
+The globe key switches between your languages in this order. Tap a language to see its keys.|Küre tuşu dillerin arasında bu sırayla geçer. Tuşlarını görmek için dile dokun.|دوگمەی گۆی زەوی بەم ڕیزبەندییە زمانەکانت دەگۆڕێت. دەست لە زمانێک بدە تا دوگمەکانی ببینیت.|دکمهٔ کره با همین ترتیب بین زبان‌ها جابه‌جا می‌کند. روی زبان بزن تا دکمه‌هایش را ببینی.|La touche globe change de langue dans cet ordre. Touche une langue pour voir ses touches.|Die Globustaste wechselt die Sprachen in dieser Reihenfolge. Sprache antippen, um die Tasten zu sehen.|La tecla del globo cambia de idioma en este orden. Toca un idioma para ver sus teclas.|Клавиша с глобусом переключает языки в этом порядке. Нажми на язык, чтобы увидеть клавиши.|Tombol globe berganti bahasa dengan urutan ini. Ketuk bahasa untuk melihat tombolnya.
+Sad and tired|Üzgün ve yorgun|خەفەتبار و ماندوو|غم و خستگی|Triste et fatigué|Traurig und müde|Triste y cansado|Грусть и усталость|Sedih dan lelah
+Sakura|Sakura|ساکورا|ساکورا|Sakura|Sakura|Sakura|Сакура|Sakura
+Cyber|Siber|سایبەر|سایبر|Cyber|Cyber|Ciber|Кибер|Siber
+@سجلت خروج
+Signed out|Çıkış yapıldı|چوویتە دەرەوە|خارج شدی|Déconnecté|Abgemeldet|Sesión cerrada|Ты вышел|Sudah keluar
+Add me to the leaderboard|Beni liderlere ekle|لەگەڵ پێشەنگەکان تۆمارم بکە|من را در برترین‌ها ثبت کن|M'ajouter au classement|In die Bestenliste eintragen|Ponme en la clasificación|Добавить меня к лидерам|Masukkan aku ke peringkat
+Your speed|Hızın|خێراییت|سرعت تو|Ta vitesse|Dein Tempo|Tu velocidad|Твоя скорость|Kecepatanmu
+One line people see on your page|İnsanların sayfanda gördüğü bir satır|دێڕێک کە خەڵک لە لاپەڕەکەت دەیبینن|یک خط که مردم در صفحه‌ات می‌بینند|Une ligne visible sur ta page|Eine Zeile, die alle auf deiner Seite sehen|Una línea que la gente ve en tu página|Строка, которую видят на твоей странице|Satu baris yang dilihat orang di halamanmu
+Travel and places|Seyahat ve yerler|گەشت و شوێن|سفر و مکان‌ها|Voyages et lieux|Reisen und Orte|Viajes y lugares|Путешествия и места|Perjalanan dan tempat
+Say hi to people|İnsanlara selam ver|سڵاو لە خەڵک بکە|به مردم سلام کن|Dis bonjour aux gens|Sag allen Hallo|Saluda a la gente|Поздоровайся с людьми|Sapa orang-orang
+Themes|Temalar|ڕووکارەکان|پوسته‌ها|Thèmes|Designs|Temas|Темы|Tema
+Sky|Gök mavisi|ئاسمانی|آسمانی|Ciel|Himmel|Cielo|Небесный|Langit
+Chat with everyone and visit their pages|Herkesle konuş, sayfalarına gir|لەگەڵ هەمووان قسە بکە و سەردانی لاپەڕەکانیان بکە|با همه گپ بزن و صفحه‌هایشان را ببین|Discute avec tout le monde et visite leurs pages|Chatte mit allen und besuche ihre Seiten|Habla con todos y visita sus páginas|Общайся со всеми и заходи на их страницы|Ngobrol dengan semua dan kunjungi halaman mereka
+Chat with people|İnsanlarla sohbet et|لەگەڵ خەڵک قسە بکە|با مردم گپ بزن|Discute avec les gens|Mit Leuten chatten|Charla con la gente|Общайся с людьми|Ngobrol dengan orang
+Chat with Khayal|Khayal ile konuş|لەگەڵ خەیاڵ قسە بکە|با خیال گپ بزن|Discute avec Khayal|Schreib mit Khayal|Habla con Khayal|Напиши Khayal|Ngobrol dengan Khayal
+Take the speed test|Hız testini yap|تاقیکردنەوەی خێرایی بکە|تست سرعت بده|Fais le test de vitesse|Mach den Speedtest|Haz la prueba de velocidad|Пройди тест скорости|Ikuti tes kecepatan
+Create account|Hesabı aç|هەژمارەکە دروست بکە|ساخت حساب|Créer le compte|Konto erstellen|Crear cuenta|Создать аккаунт|Buat akun
+Do the daily tasks and you'll get there fast.|Günlük görevleri yap, hızla ulaş.|ئەرکەکانی ڕۆژانە بکە و خێرا دەگەیت.|مأموریت‌های روزانه را انجام بده، زود می‌رسی.|Fais les missions du jour et tu y seras vite.|Mach die Tagesaufgaben, dann geht es schnell.|Haz las misiones diarias y llegarás rápido.|Выполняй ежедневные задания, и быстро накопишь.|Kerjakan tugas harian dan kamu cepat sampai.
+Create your account|Hesabını aç|هەژماری خۆت دروست بکە|حسابت را بساز|Crée ton compte|Erstelle dein Konto|Crea tu cuenta|Создай аккаунт|Buat akunmu
+Create an account to keep your points and frames and chat with people|Hesap aç, puanların ve çerçevelerin kalsın, insanlarla konuş|هەژمار دروست بکە تا خاڵ و چوارچێوەکانت پارێزراو بن و لەگەڵ خەڵک قسە بکەیت|حساب بساز تا امتیازها و قاب‌هایت بماند و با مردم گپ بزنی|Crée un compte pour garder tes points et cadres et discuter|Erstelle ein Konto, um Punkte und Rahmen zu behalten und zu chatten|Crea una cuenta para guardar tus puntos y marcos y charlar|Создай аккаунт, чтобы сохранить очки и рамки и общаться|Buat akun agar poin dan bingkaimu tersimpan dan bisa ngobrol
+Do tasks and wear a frame on your photo|Görev yap, fotoğrafına çerçeve tak|ئەرک بکە و چوارچێوە بخەرە سەر وێنەکەت|مأموریت انجام بده و قاب روی عکست بگذار|Fais des missions et mets un cadre sur ta photo|Erledige Aufgaben und trag einen Rahmen um dein Foto|Haz misiones y ponle un marco a tu foto|Выполняй задания и надень рамку на фото|Kerjakan tugas dan pasang bingkai di fotomu
+Do them and get points|Yap ve puan kazan|بیانکە و خاڵ وەربگرە|انجامشان بده و امتیاز بگیر|Fais-les et gagne des points|Erledigen und Punkte bekommen|Hazlas y gana puntos|Выполняй и получай очки|Kerjakan dan dapat poin
+@شارك سمة كيبورد
+Shared a keyboard theme|Klavye teması paylaştı|ڕووکارێکی کیبۆردی بڵاوکردەوە|یک پوستهٔ کیبورد فرستاد|A partagé un thème de clavier|Hat ein Tastaturdesign geteilt|Compartió un tema de teclado|Поделился темой клавиатуры|Membagikan tema keyboard
+Share your keyboard look|Klavye görünümünü paylaş|شێوەی کیبۆردەکەت بڵاوبکەرەوە|ظاهر کیبوردت را بفرست|Partage le look de ton clavier|Teile dein Tastaturdesign|Comparte el aspecto de tu teclado|Поделись видом клавиатуры|Bagikan tampilan keyboardmu
+Seen|Görüldü|بینی|دیده شد|Vu|Gesehen|Visto|Прочитано|Dilihat
+Sunrise|Gün doğumu|خۆرهەڵاتن|طلوع|Aurore|Sonnenaufgang|Amanecer|Рассвет|Fajar
+On|Açık|کارایە|روشن|Activé|An|Activado|Включено|Aktif
+It works! You're ready to type|Çalışıyor! Yazmaya hazırsın|کار دەکات! ئامادەیت بۆ نووسین|کار می‌کند! آمادهٔ نوشتنی|Ça marche ! Tu peux écrire|Läuft! Du kannst lostippen|¡Funciona! Ya puedes escribir|Работает! Можно печатать|Berhasil! Kamu siap mengetik
+Turn on the keyboard|Klavyeyi aç|کیبۆردەکە کارا بکە|کیبورد را روشن کن|Active le clavier|Tastatur einschalten|Activa el teclado|Включи клавиатуру|Nyalakan keyboard
+See something wrong? Hold the message and choose “Report”.|Yanlış bir şey mi gördün? Mesaja basılı tut, “Şikayet et”i seç.|شتێکی هەڵەت بینی؟ نامەکە ڕابگرە و «سکاڵا» هەڵبژێرە.|چیز بدی دیدی؟ پیام را نگه دار و «گزارش» را بزن.|Quelque chose cloche ? Reste appuyé sur le message et choisis « Signaler ».|Etwas stimmt nicht? Nachricht halten und „Melden“ wählen.|¿Ves algo mal? Mantén el mensaje y elige «Denunciar».|Увидел что-то плохое? Удерживай сообщение и выбери «Пожаловаться».|Lihat yang salah? Tahan pesannya dan pilih “Laporkan”.
+Aurora|Kutup ışığı|شەفەق|شفق|Aurore boréale|Polarlicht|Aurora|Сияние|Aurora
+Key style|Tuş stili|شێوەی دوگمەکان|شکل دکمه‌ها|Style des touches|Tastenform|Estilo de teclas|Стиль клавиш|Gaya tombol
+Keyboard look|Klavye görünümü|شێوەی کیبۆرد|ظاهر کیبورد|Look de clavier|Tastaturdesign|Aspecto de teclado|Вид клавиатуры|Tampilan keyboard
+Check your email|E-postana bak|سەیری ئیمەیڵەکەت بکە|ایمیلت را ببین|Regarde ta boîte mail|Schau in deine E-Mails|Mira tu correo|Проверь почту|Cek emailmu
+See the tasks|Görevlere bak|ئەرکەکان ببینە|مأموریت‌ها را ببین|Voir les missions|Aufgaben ansehen|Ver misiones|Смотреть задания|Lihat tugas
+Preview it|Önizle|بیبینە|ببینش|Aperçu|Ansehen|Verlo|Посмотреть|Lihat
+Slow down, wait two seconds|Yavaş, iki saniye bekle|لەسەرخۆ، دوو چرکە چاوەڕێ بکە|آرام‌تر، دو ثانیه صبر کن|Doucement, attends deux secondes|Langsam, warte zwei Sekunden|Más despacio, espera dos segundos|Не так быстро, подожди две секунды|Pelan-pelan, tunggu dua detik
+Remove the heart|Kalbi kaldır|دڵەکە لابە|قلب را بردار|Retirer le cœur|Herz entfernen|Quitar el corazón|Убрать сердечко|Hapus hati
+Take off|Çıkar|لایبە|بردار|Enlever|Ablegen|Quitar|Снять|Lepas
+Something went wrong, try again shortly|Bir şey ters gitti, birazdan dene|هەڵەیەک ڕوویدا، کەمێکی تر تاقی بکەرەوە|خطایی رخ داد، کمی بعد امتحان کن|Une erreur est survenue, réessaie bientôt|Etwas ist schiefgelaufen, versuch es gleich noch mal|Algo salió mal, prueba en un rato|Что-то пошло не так, попробуй чуть позже|Terjadi kesalahan, coba sebentar lagi
+Small|Küçük|بچووک|کوچک|Petit|Klein|Pequeño|Маленький|Kecil
+Number row|Sayı sırası|ڕیزی ژمارە|ردیف اعداد|Rangée de chiffres|Zahlenreihe|Fila de números|Ряд цифр|Baris angka
+Number row in Arabic or Persian digits|Sayı sırası Arap veya Fars rakamlarıyla|ڕیزی ژمارە بە عەرەبی یان فارسی|ردیف اعداد با رقم عربی یا فارسی|Rangée en chiffres arabes ou persans|Zahlenreihe mit arabischen oder persischen Ziffern|Fila con cifras árabes o persas|Ряд цифр арабскими или персидскими знаками|Baris angka Arab atau Persia
+His page|Sayfası|لاپەڕەکەی|صفحه‌اش|Sa page|Seine Seite|Su página|Его страница|Halamannya
+Key sound|Tuş sesi|دەنگی دوگمەکان|صدای دکمه‌ها|Son des touches|Tastenton|Sonido de teclas|Звук клавиш|Suara tombol
+Photo|Fotoğraf|وێنە|عکس|Photo|Foto|Foto|Фото|Foto
+Background photo|Arka plan fotoğrafı|وێنەی پاشبنەما|عکس پس‌زمینه|Photo de fond|Hintergrundfoto|Foto de fondo|Фото фона|Foto latar
+Off|Kapalı|کوژاوەیە|خاموش|Désactivé|Aus|Desactivado|Выключено|Nonaktif
+This way of signing in is turned off by the developer|Bu giriş yolu geliştirici tarafından kapatıldı|ئەم ڕێگەی چوونەژوورەوەیە لەلایەن گەشەپێدەرەوە داخراوە|این روش ورود را توسعه‌دهنده بسته|Cette méthode de connexion est désactivée|Diese Anmeldeart ist vom Entwickler deaktiviert|Esta forma de entrar está desactivada|Этот способ входа отключён разработчиком|Cara masuk ini dinonaktifkan pengembang
+@طفيت التخفي
+Incognito is off|Gizli mod kapandı|دۆخی شاراوە کوژایەوە|حالت ناشناس خاموش شد|Mode discret désactivé|Inkognito ist aus|Incógnito desactivado|Инкогнито выключен|Mode samaran mati
+Turn it off for more space|Kapat, yer kazan|بیکوژێنەوە و شوێن بەدەست بهێنە|خاموشش کن تا جا باز شود|Désactive-la pour gagner de la place|Ausschalten und Platz gewinnen|Apágala y gana espacio|Выключи, чтобы освободить место|Matikan untuk ruang lebih
+Turn it off for more space, especially in landscape|Kapat, özellikle yatayda yer kazan|بیکوژێنەوە و شوێن بەدەست بهێنە، بەتایبەت بە ئاسۆیی|خاموشش کن تا جا باز شود، مخصوصاً در حالت افقی|Désactive-la pour gagner de la place, surtout en paysage|Ausschalten und Platz gewinnen, vor allem im Querformat|Apágala y gana espacio, sobre todo en horizontal|Выключи, чтобы освободить место, особенно в горизонтальном режиме|Matikan untuk ruang lebih, terutama saat mendatar
+Quick phrases|Hazır cümleler|ڕستە ئامادەکان|عبارت‌های آماده|Phrases rapides|Schnellsätze|Frases rápidas|Быстрые фразы|Frasa cepat
+Your phrases, words and account aren't deleted.|Cümlelerin, kelimelerin ve hesabın silinmez.|ڕستە و وشە و هەژمارەکەت ناسڕێنەوە.|عبارت‌ها، کلمات و حسابت پاک نمی‌شود.|Tes phrases, mots et compte ne sont pas supprimés.|Sätze, Wörter und Konto bleiben erhalten.|Tus frases, palabras y cuenta no se borran.|Фразы, слова и аккаунт не удалятся.|Frasa, kata, dan akunmu tidak dihapus.
+Fixed. Send again and check|Düzeltildi. Tekrar gönder ve bak|چاکم کرد. دووبارە بنێرە و سەیری بکە|درستش کردم. دوباره بفرست و ببین|Corrigé. Renvoie et vérifie|Korrigiert. Noch mal senden und prüfen|Corregido. Envía otra vez y mira|Исправлено. Отправь ещё раз и проверь|Sudah diperbaiki. Kirim lagi dan cek
+Full width|Tam genişlik|پانی تەواو|عرض کامل|Pleine largeur|Volle Breite|Ancho completo|Во всю ширину|Lebar penuh
+So it stays a nice place for everyone|Herkes için güzel bir yer kalsın|تا بۆ هەمووان شوێنێکی خۆش بمێنێتەوە|تا برای همه جای خوبی بماند|Pour que ça reste agréable pour tous|Damit es für alle ein guter Ort bleibt|Para que siga siendo un buen lugar para todos|Чтобы всем было приятно|Agar tetap nyaman untuk semua
+Ten languages and a confirm button|On dil ve onay düğmesi|دە زمان و دوگمەی دڵنیابوونەوە|ده زبان و دکمهٔ تأیید|Dix langues et un bouton de confirmation|Zehn Sprachen und ein Bestätigen-Knopf|Diez idiomas y botón de confirmar|Десять языков и кнопка подтверждения|Sepuluh bahasa dan tombol konfirmasi
+Quick access|Kısayollar|خێرا|دسترسی سریع|Accès rapide|Schnellzugriff|Acceso rápido|Быстрый доступ|Akses cepat
+On you|Sende|لەبەرتە|روی توست|Sur toi|Trägst du|Lo llevas|Надето|Dipakai
+About the app|Uygulama hakkında|دەربارەی ئەپ|دربارهٔ برنامه|À propos|Über die App|Acerca de la app|О приложении|Tentang aplikasi
+You have the latest version|En son sürüm sende|دواترین وەشانت هەیە|آخرین نسخه را داری|Tu as la dernière version|Du hast die neueste Version|Tienes la última versión|У тебя последняя версия|Kamu punya versi terbaru
+Have an account?|Hesabın var mı?|هەژمارت هەیە؟|حساب داری؟|Tu as déjà un compte ?|Schon ein Konto?|¿Ya tienes cuenta?|Есть аккаунт?|Sudah punya akun?
+You have a background photo, so it shows instead of the theme color. You can remove it from “Photo”.|Arka plan fotoğrafın var, tema rengi yerine o görünür. “Fotoğraf”tan kaldırabilirsin.|وێنەیەکی پاشبنەمات هەیە و لە جیاتی ڕەنگی ڕووکار دەردەکەوێت. دەتوانیت لە «وێنە» لایبەیت.|عکس پس‌زمینه داری و به جای رنگ پوسته دیده می‌شود. از «عکس» می‌توانی برداری.|Tu as une photo de fond, elle remplace la couleur du thème. Retire-la depuis « Photo ».|Du hast ein Hintergrundfoto, es ersetzt die Designfarbe. Entfernen unter „Foto“.|Tienes una foto de fondo y sale en lugar del color. Puedes quitarla en «Foto».|У тебя фото фона, оно заменяет цвет темы. Убрать можно в разделе «Фото».|Kamu punya foto latar yang menggantikan warna tema. Hapus dari “Foto”.
+Got a problem?|Bir sorunun mu var?|کێشەیەکت هەیە؟|مشکلی داری؟|Un problème ?|Gibt es ein Problem?|¿Tienes un problema?|Есть проблема?|Ada masalah?
+I have an idea|Bir önerim var|پێشنیارێکم هەیە|یک پیشنهاد دارم|J'ai une idée|Ich habe eine Idee|Tengo una idea|Есть идея|Saya punya ide
+I have an account, sign in|Hesabım var, gir|هەژمارم هەیە، دەمەوێت بچمە ژوورەوە|حساب دارم، وارد شوم|J'ai un compte, me connecter|Ich habe ein Konto, anmelden|Tengo cuenta, entrar|У меня есть аккаунт, войти|Saya punya akun, masuk
+I have a code|Bir kodum var|کۆدێکم هەیە|یک کد دارم|J'ai un code|Ich habe einen Code|Tengo un código|У меня есть код|Saya punya kode
+I have a question|Bir sorum var|پرسیارێکم هەیە|یک سؤال دارم|J'ai une question|Ich habe eine Frage|Tengo una pregunta|Есть вопрос|Saya punya pertanyaan
+I have a problem|Bir sorunum var|کێشەیەکم هەیە|یک مشکل دارم|J'ai un problème|Ich habe ein Problem|Tengo un problema|Есть проблема|Saya punya masalah

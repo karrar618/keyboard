@@ -1,0 +1,7 @@
+android/app/key.p12
+android/app/src/main/assets/
+android/app/src/main/res/mipmap-xxxhdpi/
+android/.gradle/
+android/build/
+android/app/build/
+node_modules/

@@ -1,0 +1,4 @@
+<data-extraction-rules>
+  <cloud-backup><exclude domain="file" path="shots/"/><exclude domain="sharedpref" path="kb.xml"/></cloud-backup>
+  <device-transfer><exclude domain="file" path="shots/"/></device-transfer>
+</data-extraction-rules>

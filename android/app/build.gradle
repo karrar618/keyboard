@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+// testHost يُستخدم في الفحص الآلي فقط، ويبقى فاضي في النسخة اللي تنزل للناس
+def testHost = project.findProperty('testHost') ?: ''
+
+android {
+  namespace 'com.mykb'
+  compileSdk 35
+  defaultConfig {
+    applicationId 'com.mykb'
+    minSdk 26
+    targetSdk 34
+    versionCode ((System.currentTimeMillis() / 60000) as int)
+    versionName '3.0'
+    buildConfigField 'String', 'TEST_HOST', "\"${testHost}\""
+    manifestPlaceholders = [cleartext: testHost ? 'true' : 'false']
+  }
+  buildFeatures { buildConfig true }
+  signingConfigs {
+    fixed {
+      storeFile file('key.p12')
+      storeType 'PKCS12'
+      storePassword 'swifttype'
+      keyAlias 'swifttype'
+      keyPassword 'swifttype'
+    }
+  }
+  buildTypes { release { signingConfig signingConfigs.fixed; minifyEnabled false } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+  implementation 'androidx.credentials:credentials:1.3.0'
+  // لازم لتسجيل Google قبل أندرويد 14، وبدونه ينهار التطبيق
+  implementation 'androidx.fragment:fragment:1.8.5'
+  implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+  implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+}
