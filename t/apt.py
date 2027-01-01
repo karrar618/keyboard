@@ -12,7 +12,7 @@ class Phone:
         s.p.add_init_script(f'window.FBPORT={port};');s.p.add_init_script(path=R+'/t/app.js')
         if st:s.p.add_init_script('Object.assign(window.__app,'+json.dumps(st)+')')
         s.p.goto(f'http://127.0.0.1:{PORT}/icon.png')
-        base={'ui':'ar','ob':'x','skip':'1','seenV':'3.0'};base.update(ls or {})
+        base={'ui':'ar','ob':'x','skip':'1','seenV':json.load(open(R+'/version.json'))['v']};base.update(ls or {})
         s.p.evaluate('o=>{for(const k in o)if(o[k]!==null)localStorage.setItem(k,typeof o[k]==="string"?o[k]:JSON.stringify(o[k]))}',base)
         s.load()
     def load(s):

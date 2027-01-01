@@ -5,7 +5,7 @@ function langPick(v,done){let c=v;const t=h('h1',{dir:UIS[c][1]},PICK[c]),b=btn(
   for(const k in UIS)g.append(h('button',{'data-l':k,dir:UIS[k][1],lang:k,cls:k===c?'on':'',onclick:e=>{c=k;[...g.children].forEach(x=>x.classList.toggle('on',x.dataset.l===k));t.textContent=PICK[k];t.dir=UIS[k][1];b.lastChild.textContent=YES[k]}},h('i',{ar:'ع',ckb:'ک',fa:'ف',ru:'Я'}[k]||k.toUpperCase()),UIS[k][0]));
   return {t,g,b}}
 /* نصوص الجافا القليلة تنحفظ مترجمة مع اللغة */
-const JTX=()=>JSON.stringify({wait:T('لحظة، الكيبورد يفتح'),tap:T('اضغط هنا لتشغيل الكيبورد'),old:T('جوالك يحتاج تحديث Android System WebView حتى يشتغل الكيبورد. اضغط هنا للتحديث'),newmsg:T('رسالة جديدة من مستخدم'),reply:T('رد عليك خيال'),replies:T('الردود')});
+const JTX=()=>JSON.stringify({wait:T('لحظة، الكيبورد يفتح'),tap:T('اضغط هنا لتشغيل الكيبورد'),old:T('جوالك يحتاج تحديث Android System WebView حتى يشتغل الكيبورد. اضغط هنا للتحديث'),newmsg:T('رسالة جديدة من مستخدم'),reply:T('رد عليك خيال'),replies:T('الردود'),picked:T('اضغط خانة الكتابة وتلقى الترجمة بالكيبورد'),nopic:T('ما قدرت أفتح الصورة')});
 function setLang(v){const first=S.get('ui',null)===null;S.set('ui',v);
   if(first&&v!=='ar'&&S.get('langs',null)===null&&L[v]){S.put('langs',v==='en'?['en']:[v,'en']);S.set('lastLang',v);S.set('ar',v==='ckb'||v==='fa'?'1':'0')}
   if(v===UI){App.lang(v,JTX());return false}location.reload();return true}
@@ -31,20 +31,28 @@ function taskRow(x,after){const g=got(x),ok=!g&&x.done(),pr=x.prog&&!g?x.prog():
   if(ok)b.append(btn(T('استلم'),e=>{const n=claim(x);if(!n)return after();const r=e.currentTarget.getBoundingClientRect();rain(r.left+r.width/2,r.top);toast('+'+n+' '+T('نقطة'));after()},'sm gd'));else b.append(h('span.pr',{style:g?'opacity:.45':null},'+'+x.p,coin()));return b}
 /* نقاط تطير لفوق لما تستلم */
 function rain(x,y){if(calm)return;for(let i=0;i<9;i++){const c=coin();c.style.cssText=`position:fixed;left:${x-9}px;top:${y}px;font-size:${14+Math.random()*8}px;z-index:50;pointer-events:none`;document.body.append(c);c.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*190}px,${-90-Math.random()*150}px) rotate(${Math.random()*400}deg)`,opacity:1,offset:.6},{transform:`translate(${(Math.random()-.5)*210}px,${40+Math.random()*80}px)`,opacity:0}],{duration:900+Math.random()*350,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>c.remove()}}
-PAGE.home={r(m){const top=h('div.brand',h('img',{src:'icon.png',alt:''}),h('div.tx',h('h1','Swift',h('span','Type')),h('button.by',{onclick:()=>open_('maker')},T('من صنع')+' ',h('b.red',MN[0])))),slot=h('div'),body=h('div');m.append(top,slot,body);
+PAGE.home={r(m){const top=h('div.brand',h('img',{src:'icon.png',alt:''}),h('div.tx',h('h1','Swift',h('span','Type')),h('button.by',{onclick:()=>open_('maker')},T('من صنع')+' ',h('b.red',MN[0])))),slot=h('div'),body=h('div');m.append(top,h('button.find',{onclick:()=>open_('search')},ic('search'),h('span',T('دور على أي ميزة'))),slot,body);
   const tryIt=h('textarea.in',{rows:2,placeholder:T('اكتب هنا وشوف كيف يطلع'),'aria-label':T('جرّب الكتابة'),dir:'auto'});let tip_=Math.floor(Math.random()*TIPS.length);
   const draw=()=>{const s=App.state(),w=wordsDay();
     const old=top.querySelector('.pts');if(old)old.remove();top.append(pill());
-    clear(slot);if(s<2)slot.append(h('div.steps',...steps(s)));slot.append(...notices(draw));
+    clear(slot);if(s<2)slot.append(h('div.steps',...steps(s)));slot.append(...notices(draw));if(isOwner()&&LIVE)slot.append(crowdCard());
     clear(body).append(h('button.eq',{onclick:()=>open_('stats'),'aria-label':T('إحصائياتي')},h('div.n',h('b',{style:'--n:'+Math.floor(Math.min(innerWidth,600)*.6/Math.max(3,num(w).length))+'px'},num(w)),h('span',T('كلمة كتبتها اليوم'))),equalizer(5)),
       h('h2',T('جرّب الكتابة')),tryIt,
       h('h2',T('مهام اليوم'),h('button.lk.end',{onclick:()=>open_('tasks')},T('كل المهام'))),list(DAILY.map(x=>taskRow(x,draw))),
       h('h2',T('على السريع')),h('div.tiles',[['people','الشات العام','سولف مع الناس',()=>open_('chat')],['bolt','اختبار السرعة','كم كلمة بالدقيقة؟',()=>open_('speed')],['wand','زخرفة الأسماء','أشكال لاسمك باللعبة',()=>open_('decor')],['bag','متجر الإطارات','إطارات لصورتك بالنقاط',()=>open_('shop')]].map(([i,t,x,f])=>h('button.tile',{onclick:f},ki(i),h('span',h('b',T(t)),h('small',T(x)))))),
       h('button.ban',{style:'margin:18px 0 0;background:var(--plate);box-shadow:none',onclick:e=>{tip_=(tip_+1)%TIPS.length;e.currentTarget.querySelector('small').textContent=T(TIPS[tip_])}},ki('bulb'),tx(T('تعرف؟'),T(TIPS[tip_]))))};
   return {show:draw,wake:draw}}};
+/* للمالك: العدد بنظرة، ويتحدث كل ما فتحت الصفحة */
+let crowdT=0,crowdP=null;
+function crowdCard(){const line=()=>{const n=S.json('crowdN',null);return n?T('{n} مستخدم، و{m} متصل هسة',{n:num(n.t),m:num(n.o)}):T('كم واحد، ومين متصل هسة')};
+  const s=h('small',line()),c=h('button.ban',{cls:'m crowd',onclick:()=>open_('crowd')},ki('people','g'),h('span.tx',h('b',T('المستخدمين')),s),ic('go','fl'));
+  if(Date.now()-crowdT>6e4){crowdT=Date.now();crowdP=new Promise(r=>setTimeout(r,800)).then(crowd).catch(()=>{crowdT=0})}
+  if(crowdP)crowdP.then(()=>{s.textContent=line()}); /* الصفحة تنرسم أكثر من مرة، فكل بطاقة تحدّث نفسها */
+  return c}
 /* أشياء مهمة تطلع فوق: تحديث، مشكلة، خطوة ناقصة */
 function notices(again){const o=[],u=S.json('upd',null),B=(c,i,ic_,t,s,f,x)=>h('button.ban',{cls:c,onclick:f},ki(i,ic_),tx(t,s),x||ic('go','fl'));
   if(u&&newer(u.v))o.push(B('m','load','m',T('نزلت نسخة {v}',{v:u.v}),u.n&&(u.n[UI]||u.n.ar)||T('اضغط هنا وحمّلها، وإعداداتك ما تضيع'),()=>App.open(MAKER.site)));
+  if(isOwner()&&(RQ===0||RM===0))o.push(B('r','shield','r',T('قواعد Firebase تحتاج تحديث'),T('اضغط هنا، دقيقة وحدة'),()=>rulesSheet(1)));
   const c=App.crash();if(c)o.push(B('r','bug','r',T('التطبيق تعلّق أو طلع آخر مرة'),T('أرسل السبب للمطوّر حتى يصلحه'),()=>crashSheet(c,again)));
   if(ME&&!ME.u)o.push(B('','user','g',T('كمّل حسابك'),T('باقي تختار اسم المستخدم'),()=>open_('name')));
   else if(ME&&!ME.ok&&!isQuick()&&!isOwner())o.push(B('','mail','g',T('أكّد إيميلك'),T('افتح الرابط اللي أرسلناه لك وخذ 40 نقطة'),()=>open_('verify')));

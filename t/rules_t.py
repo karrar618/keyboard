@@ -35,6 +35,29 @@ t('حظر',True,'PUT','/b/'+B,'bad_1',ot);t('المحظور يعرف',True,'GET'
 time.sleep(1.7);t('قفل',True,'PUT','/cfg/lock',True,ot);t('الشات مقفول',False,'PATCH','/',say('l1',Q,'quick_1'),qt);t('المالك يتكلم والشات مقفول',True,'PATCH','/',say('l2',O,'خيال'),ot);t('فتح',True,'DELETE','/cfg/lock',tok=ot);t('المؤكدين بس',True,'PUT','/cfg/strict',True,ot);t('السريع ممنوع',False,'PATCH','/',say('s1',Q,'quick_1'),qt);t('المؤكد مسموح',True,'PATCH','/',say('s2',V,'ver_1'),vt)
 I=lambda u,k='k1',f='u':{f'm/{u}/{k}':{'f':f,'x':'عندي مشكلة','t':TS},f'i/{u}/l':'عندي مشكلة',f'i/{u}/lf':f,f'i/{u}/t':TS,f'i/{u}/s{f}':TS,**({f'i/{u}/v':'SwiftType 3.0',f'i/{u}/s':0} if f=='u' else {})}
 t('السريع ما يراسل بالصارم',False,'PATCH','/',I(Q),qt);t('شيل الصارم',True,'DELETE','/cfg/strict',tok=ot);t('السريع يراسل المطوّر',True,'PATCH','/',I(Q),qt);t('المؤكد يراسل',True,'PATCH','/',I(V),vt);t('ينتحل رد المالك',False,'PATCH','/',I(V,'k2','o'),vt);t('المالك يرد',True,'PATCH','/',I(V,'k3','o'),ot);t('يقرأ محادثته',True,'GET','/m/'+V,tok=vt,q='&orderBy=%22%24key%22&limitToLast=150');t('ما يقرأ غيرها',False,'GET','/m/'+V,tok=qt);t('شافها',True,'PATCH','/i/'+V,{'su':TS},vt);t('قلب على رد المالك',True,'PUT','/m/'+V+'/k3/h',1,vt);t('صندوق المالك',True,'GET','/i',tok=ot,q='&orderBy=%22t%22&limitToLast=200');t('ما يقرأ الصندوق',False,'GET','/i',tok=vt);t('المالك يعلّم محلولة',True,'PATCH','/i/'+V,{'s':1},ot);t('حذف المحادثة',True,'PATCH','/',{'m/'+V:None,'i/'+V:None},ot)
+# صور وفيديو المراسلة
+IMG='data:image/jpeg;base64,'+'A'*3000;VID='data:video/mp4;base64,'+'A'*3000;day=int(time.time()//86400)
+def MD(u,k,n=1,f='u',kind='i',data=IMG,d=day,mc=None):
+    b={f'm/{u}/{k}':{'f':f,'x':'📷','t':TS,'k':kind,'r':1.5,'s':1200},f'mm/{u}/{k}':data,f'i/{u}/l':'📷',f'i/{u}/lf':f,f'i/{u}/t':TS,f'i/{u}/s{f}':TS}
+    if f=='u':
+        b.update({f'i/{u}/v':'SwiftType 3.1',f'i/{u}/s':0})
+        if mc is not False:b[f'mc/{u}']={'d':d,'n':n,'t':TS,'id':mc or k}
+    return b
+t('صورة للمطوّر',True,'PATCH','/',MD(V,'p1'),vt);t('صورة ثانية',True,'PATCH','/',MD(V,'p2',2),vt)
+s,_=db('PATCH','/',MD(V,'p3',3),vt,'&print=silent');n+=1
+if s!=204:bad.append('صورة بدون رد');print('✗ صورة بدون رد',s)
+t('العداد ما يوقف',False,'PATCH','/',MD(V,'p4',3),vt);t('العداد ما يرجع',False,'PATCH','/',MD(V,'p4',1),vt);t('ما يرجع يوم',False,'PATCH','/',MD(V,'p4',1,d=day-1),vt);t('ما يقفز لبكرة',False,'PATCH','/',MD(V,'p4',1,d=day+2),vt)
+t('بدون عداد',False,'PATCH','/',MD(V,'p4',4,mc=False),vt);t('عداد لملف ثاني',False,'PATCH','/',MD(V,'p4',4,mc='p5'),vt)
+t('المستخدم ما يرسل فيديو',False,'PATCH','/',MD(V,'p4',4,kind='v',data=VID),vt);t('ولا يخبيه كصورة',False,'PATCH','/',MD(V,'p4',4,data=VID),vt)
+t('صورة كبيرة',False,'PATCH','/',MD(V,'p4',4,data=IMG+'A'*400000),vt);t('ما يغير صورة موجودة',False,'PUT','/mm/'+V+'/p1',IMG,vt);t('ملف بدون عداد',False,'PUT','/mm/'+V+'/p8',IMG,vt)
+t('ما يكتب لغيره',False,'PATCH','/',MD(V,'p4',4),qt);t('المحظور ما يرسل',False,'PATCH','/',MD(B,'p1'),bt);t('السريع يرسل',True,'PATCH','/',MD(Q,'q1'),qt)
+t('صاحبها يشوفها',True,'GET',f'/mm/{V}/p1',tok=vt);t('المطوّر يشوفها',True,'GET',f'/mm/{V}/p1',tok=ot);t('غيره ما يشوفها',False,'GET',f'/mm/{V}/p1',tok=qt);t('ولا القائمة',False,'GET','/mm',tok=vt);t('المطوّر يفحص القواعد',True,'GET',f'/mm/{O}',tok=ot,q='&shallow=true')
+t('فيديو المطوّر',True,'PATCH','/',MD(V,'o1',f='o',kind='v',data=VID),ot);t('صورة المطوّر',True,'PATCH','/',MD(V,'o2',f='o'),ot);t('فيديو كبير',False,'PATCH','/',MD(V,'o3',f='o',kind='v',data=VID+'A'*7500000),ot)
+t('ينتحل رد بفيديو',False,'PATCH','/',MD(V,'o4',f='o',kind='v',data=VID),vt);t('يقرأ فيديو المطوّر',True,'GET',f'/mm/{V}/o1',tok=vt)
+t('ما يمسح العداد',False,'DELETE',f'/mc/{V}',tok=vt);t('ولا يصفره',False,'PUT',f'/mc/{V}',{'d':day,'n':1,'t':TS,'id':'z'},vt)
+db('PUT','/mc/'+V,{'d':day,'n':20,'t':1,'id':'z'});t('حد اليوم',False,'PATCH','/',MD(V,'p6',21),vt)
+db('PUT','/mc/'+V,{'d':day-1,'n':20,'t':1,'id':'z'});t('يوم جديد',True,'PATCH','/',MD(V,'p6',1),vt)
+t('ما يمسح صور غيره',False,'DELETE',f'/mm/{V}',tok=qt);t('يمسح صوره',True,'DELETE',f'/mm/{V}',tok=vt);t('المطوّر يمسح صور غيره',True,'DELETE',f'/mm/{Q}',tok=ot)
 # النسخة القديمة 2.9 تبقى تشتغل
 t('إرسال النسخة القديمة',True,'PATCH','/',{f'm/{V}/old1':{'f':'u','x':'من 2.9','t':int(time.time()*1000)},f'i/{V}/l':'من 2.9',f'i/{V}/lf':'u',f'i/{V}/t':int(time.time()*1000),f'i/{V}/su':int(time.time()*1000),f'i/{V}/v':'SwiftType 2.9',f'i/{V}/s':0},vt)
 # بلاغات وتثبيت وحضور
@@ -46,8 +69,31 @@ t('سرعة',True,'PUT','/s/'+Q,{'w':61,'t':TS},qt);t('سرعة خيالية',Fa
 J=int(time.time()//86400);E=lambda **k:{'t':{},'o':{},'p':0,'j':J,**k}
 t('نقاط',True,'PUT','/e/'+Q,E(t={'on':True,'acc':True,'w1':True},p=60),qt);t('شراء',True,'PUT','/e/'+Q,E(t={'on':True,'acc':True,'w1':True},p=60,o={'neon':True}),qt);t('يلبسه',True,'PATCH','/u/'+Q,{'f':'neon','v':TS},qt);t('أكثر من رصيده',False,'PUT','/e/'+Q,E(t={'on':True,'acc':True,'w1':True},p=60,o={'neon':True,'ice':True}),qt);t('مهمة مخترعة',False,'PUT','/e/'+Q,E(t={'zzz':True},p=60),qt);t('نقاط خيالية',False,'PUT','/e/'+Q,E(p=99999),qt);t('غش باليوم',False,'PUT','/e/'+Q,E(p=100,j=J-400),qt);t('غش بيوم جديد',False,'PUT','/e/'+V,E(p=100,j=J-400),vt);t('نقاط غيره',False,'GET','/e/'+Q,tok=vt);t('يكتب نقاط غيره',False,'PUT','/e/'+Q,E(),vt);t('خلع',True,'PATCH','/u/'+Q,{'f':'','v':TS},qt);t('لون اسم بدون شراء',False,'PATCH','/u/'+Q,{'nc':'rgb','v':TS},qt);t('غلاف مجاني',True,'PATCH','/u/'+Q,{'c':'dawn','v':TS},qt);t('غلاف بدون شراء',False,'PATCH','/u/'+Q,{'c':'gold','v':TS},qt)
 t('نقاط بدون مهام',True,'PUT','/e/'+B,{'p':10,'j':J},bt)
+# أرقام صفحتي (3.1)
+N=lambda **k:{'n':1234,'w':57,'t':TS,**k}
+t('أرقامي',True,'PUT','/q/'+Q,N(),qt);t('أرقام غيري',False,'PUT','/q/'+V,N(),qt);t('سرعة خيالية بالأرقام',False,'PUT','/q/'+Q,N(w=900),qt);t('رقم سالب',False,'PUT','/q/'+Q,N(n=-1),qt);t('وقت مزور بالأرقام',False,'PUT','/q/'+Q,N(t=5),qt)
+t('حقل زيادة',False,'PUT','/q/'+Q,N(x='كلام'),qt);X,xt=up('nopage@x.com',ok=True);t('بدون صفحة عامة',False,'PUT','/q/'+X,N(),xt);t('غيري يقرأها',True,'GET','/q/'+Q,tok=vt);t('زائر ما يقرأ الأرقام',False,'GET','/q/'+Q,None,'x')
+# عدّ المستخدمين (3.1): الجوال المجهول ينعدّ بس، وما يقدر يسوي حساب ولا يكتب شي ثاني
+s,r=req('POST',A+'accounts:signUp?key=x',{'returnSecureToken':True});assert s==200,(s,r);G,gt=r['localId'],r['idToken']
+D_=lambda **k:{'c':TS,'s':TS,'v':'3.1',**k}
+t('المجهول ينعدّ',True,'PUT','/d/'+G,D_(),gt);time.sleep(0.05);t('يجدد وجوده',True,'PATCH','/d/'+G,{'s':TS,'v':'3.1'},gt);t('يغير تاريخ أول مرة',False,'PATCH','/d/'+G,{'c':TS,'s':TS},gt);t('وقت وجود مزور',False,'PATCH','/d/'+G,{'s':5},gt);t('حقل زيادة بالعدّ',False,'PATCH','/d/'+G,{'s':TS,'x':'كلام'},gt);t('يكتب عدّ غيره',False,'PUT','/d/other1',D_(),gt)
+t('المستخدم العادي ينعدّ',True,'PUT','/d/'+V,D_(),vt)
+t('المجهول ما يقرأ العدد',False,'GET','/d',tok=gt,q='&shallow=true');t('المستخدم ما يقرأ العدد',False,'GET','/d',tok=vt,q='&shallow=true');t('المجهول ما يقرأ جهاز غيره',False,'GET','/d/'+V,tok=gt)
+t('المالك يعدّهم',True,'GET','/d',tok=ot,q='&shallow=true');r=t('المالك يشوف المتصلين',True,'GET','/d',tok=ot,q='&orderBy=%22s%22&startAt=1000');assert G in (r or {}) and V in r,r
+time.sleep(1.7)
+t('المجهول ما يحجز اسم',False,'PUT','/n/anon_1',G,gt);t('المجهول ما يسوي صفحة',False,'PATCH','/u/'+G,U('anon_1'),gt);t('المجهول ما يسوي ملف',False,'PUT','/p/'+G,{'u':'anon_1','n':'x','a':''},gt);t('المجهول ما يتكلم',False,'PATCH','/',say('an1',G,'anon_1'),gt);t('المجهول ما يحط حضور',False,'PUT','/o/'+G,TS,gt);t('المجهول ما يراسل المطوّر',False,'PATCH','/',I(G),gt);t('المجهول ما ياخذ نقاط',False,'PUT','/e/'+G,E(),gt);t('المجهول ما يبلّغ',False,'PUT','/r/s2/'+G,R,gt)
+t('حذف عدّي',True,'DELETE','/d/'+G,tok=gt)
+# المتابعة
+F=lambda a,b,v=TS:{f'fw/{a}/{b}':v,f'fr/{b}/{a}':v}
+t('متابعة',True,'PATCH','/',F(V,Q),vt);t('متابعة المطوّر',True,'PATCH','/',F(V,O),vt);t('المطوّر يتابع',True,'PATCH','/',F(O,V),ot)
+t('متابعة بدون المرآة',False,'PUT',f'/fw/{Q}/{V}',TS,qt);t('مرآة بدون المتابعة',False,'PUT',f'/fr/{V}/{Q}',TS,qt);t('متابعة باسم غيره',False,'PATCH','/',F(Q,V),vt);t('تتابع نفسك',False,'PATCH','/',F(V,V),vt)
+t('تتابع حساب بدون صفحة',False,'PATCH','/',F(V,X),vt);t('بدون صفحة ما يتابع',False,'PATCH','/',F(X,V),xt);t('وقت مزور بالمتابعة',False,'PATCH','/',F(Q,V,5),qt);t('المحظور ما يتابع',False,'PATCH','/',F(B,V),bt);t('المجهول ما يتابع',False,'PATCH','/',F(G,V),gt)
+r=t('يشوف متابعين غيره',True,'GET',f'/fr/{Q}',tok=vt,q='&shallow=true');assert V in (r or {}),r;r=t('يشوف منو يتابع غيره',True,'GET',f'/fw/{V}',tok=qt,q='&shallow=true');assert Q in (r or {}) and O in r,r
+t('ما تنسحب كل المتابعات',False,'GET','/fr',tok=qt);t('يشيل طرف واحد بس',False,'DELETE',f'/fw/{V}/{Q}',tok=vt);t('غريب ما يشيلها',False,'PATCH','/',F(V,Q,None),xt)
+t('المتابَع يشيل متابعه',True,'PATCH','/',F(V,Q,None),qt);t('إلغاء المتابعة',True,'PATCH','/',F(V,O,None),vt);t('إلغاء متابعة المطوّر',True,'PATCH','/',F(O,V,None),ot)
 # حذف الحساب
-for p in ('/m/','/i/','/u/','/e/','/s/','/o/','/gl/'):t('حذف '+p,p!='/gl/' or True,'DELETE',p+Q,tok=qt) if p!='/gl/' else None
+t('حذف ملفاته',True,'DELETE','/mm/'+Q,tok=qt)
+for p in ('/q/','/m/','/i/','/u/','/e/','/s/','/o/','/gl/'):t('حذف '+p,p!='/gl/' or True,'DELETE',p+Q,tok=qt) if p!='/gl/' else None
 t('حذف الاسم',True,'DELETE','/n/quick_1',tok=qt);t('حذف الملف',True,'DELETE','/p/'+Q,tok=qt)
 print('قواعد:',n,'فشل',len(bad))
 sys.exit(1 if bad else 0)

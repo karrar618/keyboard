@@ -40,7 +40,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public class Main extends Activity {
-  private static final int FILE = 1, SHOTS = 2, NOTES = 3;
+  private static final int FILE = 1, SHOTS = 2, NOTES = 3, VIDEO = 4;
   private static final int NIGHT = 0xFF0D0A10;
   private ValueCallback<Uri[]> cb;
   private WebView w;
@@ -150,6 +150,10 @@ public class Main extends Activity {
   @Override protected void onActivityResult(int code, int r, Intent d) {
     super.onActivityResult(code, r, d);
     if (code == FILE && cb != null) { cb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); cb = null; }
+    if (code == VIDEO) {
+      if (r == RESULT_OK && d != null && d.getData() != null) Vid.start(this, d.getData(), this::js);
+      else js("window.onVideo&&onVideo({st:'cancel'})");
+    }
   }
   @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) {
     super.onRequestPermissionsResult(code, p, r);
@@ -158,6 +162,19 @@ public class Main extends Activity {
       js("window.onShots&&onShots(" + q(Shots.state(this)) + "," + (!shouldShowRequestPermissionRationale(Shots.permission())) + ")");
     }
     if (code == NOTES) js("window.onNotes&&onNotes(" + (r.length > 0 && r[0] == 0) + ")");
+  }
+
+  // ===== فيديو المطوّر: يختاره وينضغط لو كبير =====
+  @JavascriptInterface public void pickVideo() {
+    runOnUiThread(() -> {
+      try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("video/*").addCategory(Intent.CATEGORY_OPENABLE), VIDEO); }
+      catch (Exception e) { js("window.onVideo&&onVideo({st:'err'})"); }
+    });
+  }
+  @JavascriptInterface public void cancelVideo() { runOnUiThread(Vid::stop); }
+  /** للفحص الآلي فقط: نفس طريق الملف المختار */
+  @JavascriptInterface public void testVideo(String path) {
+    if (!BuildConfig.TEST_HOST.isEmpty()) runOnUiThread(() -> Vid.start(this, Uri.fromFile(new java.io.File(path)), this::js));
   }
 
   // ===== الكيبورد =====
@@ -199,6 +216,14 @@ public class Main extends Activity {
   @JavascriptInterface public void appSettings() {
     runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { } });
   }
+
+  @JavascriptInterface public boolean weak() { return Boot.weak(this); }
+
+  // ===== الترجمة: اللغات المنزّلة =====
+  private void job(int id, String a, String b) { js("window.onJob&&onJob(" + id + "," + q(a) + "," + q(b) + ")"); }
+  @JavascriptInterface public void trModels(int id) { runOnUiThread(() -> Tr.models(s -> job(id, s, ""))); }
+  @JavascriptInterface public void trGet(int id, String lang) { runOnUiThread(() -> Tr.get(lang, e -> job(id, "", e))); }
+  @JavascriptInterface public void trDelete(int id, String lang) { runOnUiThread(() -> Tr.delete(lang, e -> job(id, "", e))); }
 
   // ===== أدوات =====
   @JavascriptInterface public void copy(String s) {

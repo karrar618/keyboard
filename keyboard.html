@@ -68,6 +68,65 @@ html[dir=ltr] #bar .fq{direction:ltr}
 #kb #res button{flex:0 0 46px;height:48px;font-size:29px;font-family:var(--ef)}
 #res p{flex:1;text-align:center;font-size:14px;color:var(--mut)}
 
+/* ===== ترتيب الأزرار بالسحب ===== */
+#bar .mv{opacity:1;box-shadow:inset 0 0 0 1.5px var(--line2);touch-action:none;cursor:grab}
+#kb .src,#bar .mv.src{opacity:.25}
+#kb .swp{background:var(--hi16);box-shadow:inset 0 0 0 2px var(--hi)}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#kb .mc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:68px;border-radius:14px;background:var(--fnx,var(--fn));font-size:11.5px;line-height:1.25;touch-action:none;text-align:center;padding:0 2px}
+#kb .mc svg{width:24px;height:24px}.mc span{pointer-events:none}
+#kb .mc.on{color:var(--hi)}
+/* مربعات الإعدادات السريعة */
+.mg.qs{padding-top:4px}#kb .qs .mc{touch-action:pan-y}#kb .qs .mc.act{background:var(--hi);color:var(--hiink)}#kb .qs .mc.dim{opacity:.4}.card.lines{margin-top:8px}.qs~.maker{margin-top:10px}
+.ghost{position:absolute;width:52px;height:52px;border-radius:14px;background:var(--pop);box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 0 0 1.5px var(--hi);display:grid;place-items:center;pointer-events:none;z-index:20}
+#kb .ghost svg{width:26px;height:26px}
+.dm{position:absolute;width:3px;border-radius:3px;background:var(--hi);z-index:19;pointer-events:none}
+.mhint{color:var(--mut);font-size:13px;line-height:1.65;margin:2px 6px 10px;text-align:center}
+#kb .lk{display:block;width:100%;padding:12px 0 4px;color:var(--mut);font-size:13px;text-align:center;text-decoration:underline}
+
+/* ===== الترجمة ===== */
+#trb{flex:none;height:var(--trh,78px);display:flex;flex-direction:column;gap:3px;padding:3px 8px 0;overflow:hidden}
+#trb .src{flex:1;min-height:0;overflow:hidden;background:var(--fnx,var(--fn));border-radius:11px;padding:3px 11px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+#trb .src u{display:inline-block;width:2px;height:1.15em;background:var(--hi);vertical-align:text-bottom;margin:0 1px;animation:blink 1s steps(2) infinite;text-decoration:none}
+#trb .ph{color:var(--mut)}
+#trb .out{flex:none;height:24px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;overflow:hidden;white-space:nowrap;padding:0 4px}
+#trb .pv,#trb .note{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#trb .note{color:var(--mut);font-size:12.5px}#trb .err{color:var(--ink)}
+#trb .gm{flex:none;font:normal 9.5px/1 Roboto,sans-serif;color:var(--mut);direction:ltr}
+#kb .dl{flex:none;padding:0 13px;height:24px;border-radius:8px;background:var(--hi);color:var(--hiink);font-size:13px}
+.land #trb .src{font-size:14.5px}
+.trh{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:100%}
+#kb .lg{flex:1;min-width:0;height:calc(var(--bar) - 10px);border-radius:11px;background:var(--fnx,var(--fn));font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+#kb .lg.dn,#kb .lg:active{background:var(--hi);color:var(--hiink)}
+.li.sel>b{color:var(--hi);font-weight:600}
+.have{flex:none;opacity:.55}
+.rxl{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+#kb .rxl svg{width:18px;height:18px;opacity:.6}
+.rxo{padding:9px 14px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--mut);max-height:84px;overflow-y:auto}
+.rxt{padding:11px 14px;font-size:18px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin-top:8px;user-select:text}
+.rxm{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;font-size:13.5px;line-height:1.6;margin-top:8px}
+#kb .rxm .dl{height:34px}
+#kb .pair{display:block;width:100%;text-align:start;padding:8px 12px;border-radius:12px;background:var(--fnx,var(--fn));margin-top:6px}
+.pair small{display:block;color:var(--mut);font-size:12.5px;line-height:1.5}.pair b{display:block;font-weight:500;font-size:15.5px;line-height:1.55}
+.rxb{display:flex;gap:8px;margin-top:8px}
+#kb .rxb button{flex:1;height:42px;border-radius:12px;background:var(--fnx,var(--fn));font-size:14.5px}
+#kb .rxb button.hi{background:var(--hi);color:var(--hiink)}
+#kb .gmk{display:block;width:100%;text-align:center;font:normal 11px/1.4 Roboto,sans-serif;color:var(--mut);margin-top:8px;direction:ltr}
+#bar .pst.trc{flex:none;gap:6px;padding:0 11px}
+
+/* ===== المايك ===== */
+.micp{display:flex;flex-direction:column;height:100%;gap:6px}
+.micw{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;overflow:hidden}
+#kb .micw .lg{flex:none;width:auto;height:28px;padding:0 14px;font-size:12.5px;font-weight:500}
+#kb .micb{width:66px;height:66px;flex:none;border-radius:50%;background:var(--hi);color:var(--hiink);display:grid;place-items:center;box-shadow:0 0 0 calc(var(--lv,0)*14px) var(--hi16);transition:box-shadow .09s}
+#kb .micb svg{width:30px;height:30px}
+#kb .micb.live{animation:micp 1.6s ease-in-out infinite}
+@keyframes micp{50%{transform:scale(1.06)}}
+.mst{font-size:13.5px;color:var(--mut);text-align:center;line-height:1.5}.mst.err{color:var(--ink)}
+.mpv{font-size:14px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.micr{display:flex;gap:6px;height:var(--k);flex:none;direction:ltr;padding-bottom:1px}
+#kb .micr .key{flex:1}#kb .micr .key.sp{flex:3;font-size:14px}
+
 /* ===== الأزرار ===== */
 #body{flex:1;min-height:0;position:relative;margin-top:var(--gap);margin-bottom:var(--kbpad)}
 #k{display:flex;flex-direction:column;gap:var(--gap);touch-action:none;position:absolute;inset:0;font-family:var(--kf);transition:opacity .12s}
@@ -130,11 +189,13 @@ html[dir=ltr] #panel{direction:ltr}
 #kb .clip div button.on{color:var(--hi);opacity:1}
 /* السكرينات */
 .sh{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;padding-bottom:2px}.sh::-webkit-scrollbar{display:none}
+.sh.big div{flex-basis:96px;height:150px}
 .sh div{position:relative;flex:0 0 74px;height:112px;border-radius:12px;overflow:hidden;background:var(--fn)}
 #kb .sh .im{width:100%;height:100%;display:block}.sh img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 #kb .sh .op{position:absolute;bottom:0;width:50%;height:30px;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff}
 #kb .sh .op svg{width:16px;height:16px}#kb .sh .op.on{color:var(--hi)}
 .sh .d{right:0}.sh .p{left:0}
+#kb .sh .op.t{top:0;bottom:auto;right:0;width:34px;height:28px;border-radius:0 0 0 10px}
 #kb .hintc{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:11px 14px;border-radius:14px;background:var(--hi16);font-size:14px;line-height:1.5}
 .hintc b{flex:1;font-weight:500}
 .empty{text-align:center;color:var(--mut);padding:26px 14px;line-height:1.7;font-size:14.5px}
@@ -187,11 +248,14 @@ html[dir=ltr] #rz .fr{direction:ltr}
 #rz .act{display:flex;gap:10px}
 #kb #rz .act button{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;background:var(--key);font-size:14.5px}#kb #rz .act .ok{background:var(--hi);color:var(--hiink)}
 @media (prefers-reduced-motion:reduce){#fx i{animation:none!important}}
+/* وضع الجوال الضعيف: بدون حركات */
+.lite #kb *,.lite #kb *::before,.lite #kb *::after{animation:none!important;transition:none!important}
+.lite .pst.tm::after{display:none}
 </style>
 <script>try{var u=localStorage.getItem('ui');if(u&&u!=='ar'&&/^[a-z]{2,3}$/.test(u))document.write('<script src="l/'+u+'.js"><\/script>')}catch(e){}</script>
 </head>
 <body>
-<div id="kb"><div id="fx" hidden></div><div id="in"><div id="bar"></div><div id="res" hidden></div><div id="body"><div id="k"></div><div id="panel" hidden></div></div></div><div id="side" hidden></div><div id="rz" hidden></div><div id="tip"></div><div id="toast" role="status"></div></div>
+<div id="kb"><div id="fx" hidden></div><div id="in"><div id="bar"></div><div id="res" hidden></div><div id="trb" hidden></div><div id="body"><div id="k"></div><div id="panel" hidden></div></div></div><div id="side" hidden></div><div id="rz" hidden></div><div id="tip"></div><div id="toast" role="status"></div></div>
 <script>
 /* قاموس أساسي مدمج، مرتب من الأكثر استخداماً. نسخة الأندرويد تضيف عليه قاموس كبير وقت البناء */
 const WORDS={ar:`في من على ما لا هذا يا أنا انت الله هو كل مع هل كان إلى الى عن هذه شو نعم أن إن ان اللي شكرا هي كيف وين ليش شنو لو بس اليوم الآن هنا بعد قبل شي كنت لم قد غير عند حتى أي اي أو او ثم إذا اذا لكن لأن عشان علشان مو مش ماذا لماذا متى أين اين كم انتم نحن احنا هم انتي انته أنت والله طيب تمام اوكي ايوه اي نعم لا مرحبا السلام عليكم وعليكم ورحمة وبركاته صباح الخير مساء النور هلا هلو اهلا وسهلا أهلا حياك حبيبي حبيب اخي أخي اختي أختي خوي صديقي صديق اصدقاء أصدقاء شباب ناس الناس حد احد أحد واحد واحدة ثاني ثالث اول أول آخر اخر مرة مره ثانية دقيقة ساعة يوم أيام اسبوع أسبوع شهر سنة سنين الساعة الوقت وقت دائما ابدا أبدا احيانا أحيانا بكرة بكرا غدا أمس امس الليلة الليل ليل صباحا مساء الصبح العصر المغرب هسة هسه الحين توه توني الان حالا بسرعة سريع بطيء شوي شوية قليل كثير كثيرا كتير وايد هواي جدا مرررة كلش أكثر اكثر أقل اقل أكبر أصغر كبير كبيرة صغير صغيرة طويل قصير جديد جديدة قديم قديمة جميل جميلة حلو حلوة أحلى احلى زين زينة ممتاز رائع روعة قوي قوية ضعيف سهل صعب صعبة مهم مهمة ممكن مستحيل اكيد أكيد يمكن ربما صح صحيح غلط خطأ مضبوط بالضبط أريد اريد أبي ابي ابغى أبغى بدي ودي تريد تبي يريد يبي نبي نريد أحب احب احبك أحبك تحب يحب نحب اكره أعرف اعرف تعرف يعرف نعرف ادري أدري تدري ماادري أفهم افهم فهمت تفهم أقول اقول قال قالت قلت يقول تقول قول قولي قالوا أروح اروح روح راح رايح رحت يروح نروح تعال تعالي تعالوا جاي جيت اجي أجي يجي نجي ادخل دخل دخلت يدخل ندخل اطلع طلع طلعت يطلع نطلع ارجع رجع رجعت يرجع ارجعوا وصل وصلت اوصل انتظر انتظرني استنى انتظروا لحظة وقف اوقف خلاص خلص خلصت يخلص بدأ ابدأ نبدأ يبدأ سوي اسوي سويت يسوي نسوي تسوي عمل اعمل يعمل تعمل نعمل فعل افعل شوف شفت اشوف يشوف تشوف نشوف انظر اسمع سمعت يسمع تسمع احكي حكى يحكي تكلم اتكلم يتكلم كلمني كلام كلمة كلمات اسأل سؤال أسئلة جواب جاوب رد ردي يرد اكتب كتب يكتب كتابة اقرأ قراءة افتح فتح يفتح مفتوح سكر اغلق مغلق شغل اشتغل يشتغل شغال شغلة خذ اخذ أخذ ياخذ أعطي اعطيني عطني أعطني هات جيب جيبلي حط حطيت احط يحط شيل اترك ترك خلي خليك خليني خلينا ساعد ساعدني ساعدوني مساعدة محتاج احتاج يحتاج لازم ضروري ممنوع مسموح اقدر أقدر تقدر يقدر نقدر قدرت حاول أحاول جرب جربت اجرب تجربة نجرب نام انام نوم نايم صاحي اصحى اكل آكل أكل اشرب ماء مي قهوة شاي خبز لحم دجاج رز غداء عشاء فطور جوعان عطشان تعبان مريض زعلان فرحان سعيد حزين خايف مبسوط ضحك ههه هههه هههههه لعبة اللعبة ألعاب العاب لعب العب ألعب يلعب نلعب تلعب لاعب لاعبين اللاعبين فريق الفريق فريقي قائد القائد كلان الكلان عشيرة تحالف سيرفر السيرفر روم الروم غرفة ماتش مباراة المباراة جولة الجولة بطولة فوز فزنا فزت خسرنا خسارة خسرت ربحنا ربح هجوم اهجم هاجم دفاع دافع عدو العدو أعداء اعداء ورا وراك وراي خلفك قدام قدامك أمامك فوق تحت يمين يسار شمال جنوب شرق غرب اركض امشي انزل نزل نزلت اصعد اطلق اقتل قتلت قتلني قتل مات مت موت يموت حي عايش سلاح السلاح أسلحة ذخيرة سيف درع قوس قنبلة قناص بيت البيت سيارة السيارة مكان المكان خريطة الخريطة منطقة المنطقة نقطة هدف الهدف مهمة المهمة مهمات زعيم وحش وحوش كنز ذهب الذهب فضة جواهر كوينز فلوس مال موارد خشب حجر حديد طعام مستوى المستوى لفل ليفل ترقية تطوير طور رتبة نقاط صندوق صناديق جائزة جوائز هدية هدايا حساب الحساب حسابي باسورد اسم الاسم اسمي اسمك رقم الرقم رقمي رقمك رابط الرابط صورة الصورة صور فيديو مقطع قناة القناة صوت الصوت مايك المايك سماعة نت النت انترنت بنق البنق لاق يقطع قطع علق يعلق تحديث التحديث نسخة النسخة ملف الملف ملفات برنامج البرنامج تطبيق التطبيق موقع الموقع صفحة جوال الجوال جهاز الجهاز كمبيوتر شاشة الشاشة كيبورد الكيبورد زر الزر ازرار لوحة المفاتيح مفتاح حرف الحرف حروف الحروف أحرف لغة اللغة عربي العربي العربية انجليزي الانجليزية تركي التركية اقتراح اقتراحات الاقتراحات اعدادات الإعدادات حجم الحجم لون اللون ألوان شكل الشكل خلفية الخلفية ايقونة الايقونات ميزة مزايا مشكلة المشكلة مشاكل المشاكل حل الحل تعديل التعديل اضافة إضافة حذف احذف أضيف أضف ارسل أرسل ارسلي أرسلت رسالة الرسالة رسائل دردشة شات خاص الخاص عام العام اضفني ضيفني طلب الطلب صداقة قبول اقبل رفض ارفض دعوة ادعوني انضم انضموا انضمام خروج دخول تسجيل اشتراك مشترك متابعة تابع تابعني بيع أبيع شراء اشتري اشتريت سعر السعر رخيص غالي مجانا مجاني دولار ليرة دينار ريال درهم جنيه الف ألف مية مئة مليون عشرة خمسة ثلاثة اربعة أربعة ستة سبعة ثمانية تسعة اثنين نص ربع كامل فقط أيضا ايضا كمان برضو كذلك مثل مثلا زي كأن يعني معناها قصدي أقصد تقصد لذلك بسبب بدون بين ضد حول خلال منذ حسب نفس نفسي نفسك بعض بعضنا جميع الجميع كلهم كلكم كلنا معي معك معاي معاك معه معها معنا معهم عندي عندك عنده عندها عندنا عندهم عندكم لي لك له لها لنا لهم لكم الي الك فيه فيها فيك فيني منه منها منك مني منهم عليه عليها عليك علي علينا عليهم عنه عنك عني إليه إليك بيه بيها به بها بك بي هذي هاي هاذا ذا ذي ذاك ذلك تلك هؤلاء هناك هنالك الذي التي الذين وانا وانت وأنت وهو وهي ولا ولكن وبعدين بعدين وش ايش إيش شلون شلونك شلونكم كيفك كيفكم كيف حالك الحال الحمد لله بخير وانتم إن شاء ماشاء ماشي يلا يله هيا سبحان استغفر استغفرك اللهم آمين امين يارب رب ربي ربنا يسلمو تسلم يسلم عفوا آسف اسف اعتذر معذرة سامحني لو سمحت فضلك رجاء أرجوك تفضل تفضلي مبروك مبارك ألف عيد العيد رمضان كريم سعيدة ميلاد عام سنة السنة القادم القادمة الجاي الجاية الماضي سلام سلامات وداعا باي مع السلامة تصبح تصبحون ليلة سعيدة العراق اليمن السعودية الكويت الإمارات قطر البحرين عمان الأردن سوريا لبنان فلسطين مصر ليبيا تونس الجزائر المغرب السودان تركيا إسطنبول بغداد البصرة الموصل صنعاء عدن الرياض جدة مكة دبي القاهرة دمشق بيروت العالم عالم العرب بلد دولة مدينة المدينة شارع طريق الطريق السوق المدرسة مدرسة الجامعة جامعة درس الدرس دروس امتحان الامتحان معلم أستاذ استاذ طالب كتاب الكتاب قلم عمل العمل الشغل وظيفة شركة مدير راتب أب أبي الاب أم أمي الأم أخ أخت ابن بنت ولد الولد أولاد بنات رجل امرأة عائلة أهلي اهلي زوج زوجة جار دكتور مستشفى علاج دواء حياة الحياة قلب قلبي روحي عمري عيوني حب الحب صبر الصبر أمل فكرة الفكرة رأي رأيك رايك خبر أخبار اخبارك أخبارك شيء الشيء أشياء اشياء أمر الأمر موضوع الموضوع سبب السبب طريقة الطريقة نوع معلومات المعلومات نظام النظام قانون حق الحق حقي حقك حقيقة الحقيقة كذب كذاب صدق صادق ثقة باب الباب نار ماي هواء شمس قمر نجمة بحر جبل سماء أرض الأرض مطر حر برد الجو الطقس صيف شتاء كلب قطة أسد ذئب حصان طير سمك شجرة ورد أبيض أسود أحمر أزرق أخضر أصفر ملك الملك ملكة أمير بطل البطل أبطال الأبطال أسطورة اسطورة نجم محترف المحترفين مبتدئ غبي ذكي مجنون هكر هكرز غش غشاش تهكير حظر باند بلاغ محظور تبديل بدل بديل اعلان إعلان مساعده الكل الشباب التيم تيم سكواد دبل سولو كلاسيك رانك الرانك سكن سكنات شدات ايفنت الايفنت مبروووك محمد أحمد احمد علي حسن حسين عمر خالد يوسف ابراهيم إبراهيم عبدالله عبد مصطفى كرار مهدي فاطمة مريم زينب سارة نور`,
@@ -203,7 +267,7 @@ const PAIRS={ar:'السلام>عليكم|وعليكم>السلام|عليكم>و
 'use strict';
 /* ===== مشترك بين صفحة الكيبورد وصفحة التطبيق ===== */
 if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-const VER='3.0';
+const VER='3.1';
 const MAKER={n:'خيال',r:'كرار',role:'OWNER',u:'https://github.com/karrar618',site:'https://karrar618.github.io/keyboard/'};
 const $=i=>document.getElementById(i),root=document.documentElement;
 const S={get(n,d){try{const v=localStorage.getItem(n);return v===null?d:v}catch(e){return d}},
@@ -227,6 +291,21 @@ const MN=/^(ar|fa|ckb)$/.test(UI)?[MAKER.n,MAKER.r]:['Khayal','Karrar'];
 /* ===== لغات الكتابة ===== */
 const L={tr:['Türkçe','qwertyuıopğü asdfghjklşi zxcvbnmöç'],en:['English','qwertyuiop asdfghjkl zxcvbnm'],fr:['Français','azertyuiop qsdfghjklm wxcvbnéèà'],de:['Deutsch','qwertzuiopü asdfghjklöä yxcvbnmß'],es:['Español','qwertyuiop asdfghjklñ zxcvbnm'],ru:['Русский','йцукенгшщзх фывапролджэ ячсмитьбю'],fa:['فارسی','ضصثقفغعهخحجچ شسیبلاتنمکگ ظطزرذدپوژ'],ckb:['کوردی','قوەرتیئحۆپ ئاسدفگهژکلڵ زخجچۆڤبنمێ'],az:['Azərbaycanca','qüertyuiopöğ asdfghjklıə zxcvbnmçş'],it:['Italiano','qwertyuiop asdfghjkl zxcvbnm'],pt:['Português','qwertyuiop asdfghjklç zxcvbnm'],id:['Indonesia','qwertyuiop asdfghjkl zxcvbnm'],nl:['Nederlands','qwertyuiop asdfghjkl zxcvbnm'],sv:['Svenska','qwertyuiopå asdfghjklöä zxcvbnm'],pl:['Polski','qwertyuiop asdfghjkl zxcvbnm'],uk:['Українська','йцукенгшщзхї фівапролджє ячсмитьбюґ']};
 const LN={ar:'العربية',tr:'التركية',en:'الإنجليزية',fr:'الفرنسية',de:'الألمانية',es:'الإسبانية',ru:'الروسية',fa:'الفارسية',ckb:'الكردية (سوراني)',az:'الأذرية',it:'الإيطالية',pt:'البرتغالية',id:'الإندونيسية',nl:'الهولندية',sv:'السويدية',pl:'البولندية',uk:'الأوكرانية'};
+/* لغات الترجمة (ML Kit من Google): الرمز ← اسم اللغة بلغتها */
+const TL={ar:'العربية',en:'English',tr:'Türkçe',fa:'فارسی',ur:'اردو',fr:'Français',de:'Deutsch',es:'Español',ru:'Русский',it:'Italiano',pt:'Português',id:'Indonesia',hi:'हिन्दी',bn:'বাংলা',zh:'中文',ja:'日本語',ko:'한국어',nl:'Nederlands',pl:'Polski',uk:'Українська',sv:'Svenska',he:'עברית',el:'Ελληνικά',th:'ไทย',vi:'Tiếng Việt',ms:'Melayu',tl:'Filipino',ta:'தமிழ்',te:'తెలుగు',mr:'मराठी',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',ka:'ქართული',sw:'Kiswahili',af:'Afrikaans',sq:'Shqip',be:'Беларуская',bg:'Български',ca:'Català',hr:'Hrvatski',cs:'Čeština',da:'Dansk',eo:'Esperanto',et:'Eesti',fi:'Suomi',gl:'Galego',ht:'Kreyòl ayisyen',hu:'Magyar',is:'Íslenska',ga:'Gaeilge',lv:'Latviešu',lt:'Lietuvių',mk:'Македонски',mt:'Malti',no:'Norsk',ro:'Română',sk:'Slovenčina',sl:'Slovenščina',cy:'Cymraeg'};
+let _dn=null,_dnl='';
+/* اسم اللغة بلغة التطبيق */
+function trName(c){if(_dnl!==UI){_dnl=UI;try{_dn=new Intl.DisplayNames(UI==='ar'?['ar']:[UI,'ar'],{type:'language'})}catch(e){_dn=null}}
+  let n='';try{n=_dn?_dn.of(c):''}catch(e){}return n&&n!==c?n:TL[c]||c}
+/* الجوال الضعيف: بدون حركات ولا إضاءة. تلقائي على حسب ذاكرة الجوال، والمستخدم يقدر يغيّره */
+const WEAK=(()=>{try{const a=self.App||self.Android;return !!(a&&a.weak&&a.weak())}catch(e){return false}})();
+const lite=()=>{const v=S.get('lite','');return v?v==='1':WEAK};
+/* لهجات المايك العربية */
+/* تطبيقات تعرض العربي صح بنفسها: ما ينقلب فيها الكلام مهما صار، حتى لو انضغط المفتاح بالغلط */
+const SOCIAL=/^(com\.instagram\.|com\.whatsapp(\.|$)|org\.telegram\.|org\.thunderdog\.challegram|com\.facebook\.(katana|lite|orca|mlite)$|com\.snapchat\.android$|com\.zhiliaoapp\.musically|com\.ss\.android\.ugc\.trill|com\.twitter\.android$|com\.discord$|com\.google\.android\.(youtube|gm|apps\.messaging|googlequicksearchbox)$|com\.samsung\.android\.messaging$|com\.android\.mms$|com\.viber\.voip$|org\.thoughtcrime\.securesms$|com\.imo\.android\.imoim|com\.reddit\.frontpage$|com\.linkedin\.android$)/;
+const ARS='IQ SA KW AE QA BH OM YE JO SY LB PS EG SD LY TN DZ MA'.split(' ').map(r=>'ar-'+r);
+const arTag=()=>{const s=S.get('sttAr','');return ARS.includes(s)?s:ARS.find(x=>(navigator.language||'').startsWith(x))||'ar-SA'};
+function sttName(tag){const [l,r]=tag.split('-');let n=l==='ckb'?'کوردی':trName(l);if(l==='ar'&&r){let c=r;try{c=new Intl.DisplayNames([UI==='ckb'?'ar':UI],{type:'region',style:'short'}).of(r)}catch(e){}n+=' ('+c.replace('المملكة العربية السعودية','السعودية').replace('الإمارات العربية المتحدة','الإمارات')+')'}return n}
 const AR={'':['ضصثقفغعهخحج','شسيبلاتنمكة','ذءرزظطؤودى⌫'],abc:['ابتثجحخدذرز','سشصضطظعغفقك','لمنهويةىءؤ⌫'],alt:['ضصثقفغعهخحج','شسيبلاتنمكط','ذءؤرىةوزظد⌫']};
 const CASELESS={fa:1,ckb:1};
 const PHR=[T('السلام عليكم'),T('هلا شباب'),T('يلا نبدأ'),T('انتظروني شوي'),T('وين انتم؟'),T('تعالوا عندي'),T('لعبة حلوة، شكرا'),T('أشوفكم بعدين')];
@@ -276,6 +355,7 @@ bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21.3h4"/>',
 lock:'<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5V17"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>',
 key:'<circle cx="8" cy="15.5" r="4.2"/><path d="m11 12.5 9-9M16.5 7l3 3M13.5 10l2 2"/>',
+play:'<path d="M8 5.5v13l10-6.5z"/>',
 cam:'<path d="M4 8.5h3l1.8-3h6.4l1.8 3h3a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V10A1.5 1.5 0 0 1 4 8.5z"/><circle cx="12" cy="13.8" r="3.5"/>',
 bag:'<path d="M5.2 8h13.6l1.2 11a1.5 1.5 0 0 1-1.5 1.6h-13A1.5 1.5 0 0 1 4 19zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>',
 tasks:'<path d="M11 6.5h9M11 12h9M11 17.5h9M4 6.5l1.3 1.3L7.6 5.3M4 12l1.3 1.3 2.3-2.5M4 17.5l1.3 1.3 2.3-2.5"/>',
@@ -286,6 +366,7 @@ stats:'<path d="M5 20v-7M12 20V5M19 20V10"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
 clip:'<rect x="5" y="4.5" width="14" height="16.5" rx="3"/><rect x="9" y="2.5" width="6" height="4" rx="1.5"/><path d="M9 11.5h6M9 15.5h4"/>',
 img:'<rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/>',
+pictr:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8.5 16.5 12 7.5l3.5 9M9.8 13.5h4.4"/>',
 shot:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8" y="8" width="8" height="8" rx="1.8"/>',
 game:'<path d="M7.5 7.5h9a5 5 0 0 1 5 5.3c-.2 3.4-1.3 5-2.7 5-1.8 0-2.3-2.7-4-2.7H9.2c-1.7 0-2.2 2.7-4 2.7-1.4 0-2.5-1.6-2.7-5a5 5 0 0 1 5-5.3zM8 10v3M6.5 11.5h3M15.5 10.5v.01M17.5 12.5v.01"/>',
 size:'<rect x="3" y="12" width="18" height="8.5" rx="2.5"/><path d="M12 9V3M9.5 5.2 12 2.7l2.5 2.5M7 16.2h10"/>',
@@ -322,7 +403,10 @@ copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V
 nowifi:'<path d="m3 3 18 18M8.5 15.5a5 5 0 0 1 7 0M5.5 12.3a9 9 0 0 1 3.3-2M18.5 12.3A9.2 9.2 0 0 0 13 9.6M2.5 8.8a14 14 0 0 1 3.6-2.3M21.5 8.8A13.8 13.8 0 0 0 10.5 5M12 19v.01"/>',
 phr:'<path d="M5 4.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="m12.8 7-3 4h4.4l-3 4"/>',
 talk:'<path d="M5 4.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2zM8 9h8M8 12.5h5"/>',
-x:'<path d="m7 7 10 10M17 7 7 17"/>',up:'<path d="m6 14.5 6-6 6 6"/>',dn:'<path d="m6 9.5 6 6 6-6"/>',
+x:'<path d="m7 7 10 10M17 7 7 17"/>',
+tr:'<path d="M3 5.5h10M8 3.5v2M11.5 5.5C10.5 10 7.5 13 3.5 14.5M5.5 9c1.3 2.4 3.3 4.1 6 5.3M12 20.5l4.5-10 4.5 10M13.7 17h5.6"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+dots:'<path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3"/>',stop:'<rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/>',up:'<path d="m6 14.5 6-6 6 6"/>',dn:'<path d="m6 9.5 6 6 6-6"/>',
 go:'<path d="m14.5 6-6 6 6 6"/>',back:'<path d="m9.5 6 6 6-6 6"/>',
 emoji:'<circle cx="12" cy="12" r="9"/><path d="M8.2 14.2a4.6 4.6 0 0 0 7.6 0M9 9.4v.6M15 9.4v.6"/>',
 tune:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',
@@ -356,14 +440,16 @@ function decorate(s){s=s.trim();if(!s)return [];const ar=/[\u0600-\u06ff]/.test(
 /* ===== صفحة الكيبورد ===== */
 const PV=/^#preview/.test(location.hash); /* معاينة داخل التطبيق: نفس الكيبورد بالضبط، بس ما يكتب */
 if(!window.Android)window.Android={};
-for(const k of 'height tint del compose commit finish recompose send cursor edit picker openApp shotPin shotDel shotPaste painted'.split(' '))if(!Android[k])Android[k]=()=>{};
+for(const k of 'height tint del compose commit finish recompose send cursor edit picker openApp shotPin shotDel shotPaste painted translate trGet trModels trEnd identify ocr copy gt micStart micDone micStop micAllow snap shotScan pickImage'.split(' '))if(!Android[k])Android[k]=()=>{};
 for(const k of ['clips','shots'])if(!Android[k])Android[k]=()=>'[]';
 if(!Android.clip)Android.clip=()=>'';
+if(!Android.shotsState)Android.shotsState=()=>'ask';
+if(!Android.pickedShot)Android.pickedShot=()=>'';
 function el(tag,cls,txt,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;if(parent)parent.append(e);return e}
 function script(src,cb){const s=document.createElement('script');s.src=src;s.onload=s.onerror=()=>{s.remove();if(cb)cb()};document.head.append(s)}
 
 const NUM='1234567890',ARN='١٢٣٤٥٦٧٨٩٠',FAN='۱۲۳۴۵۶۷۸۹۰';
-const ALTS={'ى':'ئ','ك':'گک','ب':'پ','ج':'چ','ز':'ژ','ف':'ڤ','ا':'أإآء','ي':'ئىی','و':'ؤ','ه':'ة','ت':'ةـ',a:'âàáäãåą',e:'éèêëę',i:'ıîíìï',o:'öôóòõø',u:'üûúù',s:'şßś',c:'çć',g:'ğ',n:'ñń',z:'żź',l:'ł',y:'ý','е':'ё','ь':'ъ'};
+const ALTS={'ى':'ئ','ك':'گک','ب':'پ','ج':'چ','ز':'ژ','ف':'ڤ','ا':'أإآء','ي':'ئىی','و':'ؤ','ه':'ة','ت':'ةـ',a:'âàáäãåą',e:'éèêëę',i:'ıîíìï',o:'öôóòõø',u:'üûúù',s:'şßś',c:'çć',g:'ğ',n:'ñń',z:'żź',l:'ł',y:'ý','е':'ё','ь':'ъ','"':'«»“”'};
 /* الأرقام: صغير فوق، صغير تحت، عربي */
 [...'0123456789'].forEach((n,i)=>ALTS[n]='⁰¹²³⁴⁵⁶⁷⁸⁹'[i]+'₀₁₂₃₄₅₆₇₈₉'[i]+'٠١٢٣٤٥٦٧٨٩'[i]);
 const DOT=['\u064E','\u064B','\u064F','\u064C','\u0652','\u0650','\u064D','\u0651','؟','،'];
@@ -380,8 +466,8 @@ function loadCfg(){
   const sz=(n,d)=>{const v=S.json(n,d)||d;return {k:+v.k||d.k,l:+v.l||0,r:+v.r||0}};
   const ov=own(S.json('apps',{}),app.pkg);
   let th=look?look.theme:S.json('theme',TH[0][1]);if(!goodTheme(th))th=TH[0][1];
-  cfg={fix:ov===undefined?app.game:!!ov,rev:on('rev'),snd:on('snd'),vib:on('vib'),sug:on('sug'),learn:on('learn'),emo:on('emo'),caps:on('caps'),calc:on('calc'),spc:on('spc'),inc:on('inc','0'),dig:on('dig','0'),
-    ar:on('ar'),chip:on('chip'),chipT:clamp(+S.get('chipT',120)||0,0,3600),delay:clamp(+S.get('delay',250)||250,100,600),layout:AR[S.get('layout','')]?S.get('layout',''):'',
+  cfg={fix:!SOCIAL.test(app.pkg)&&(ov===undefined?app.game:!!ov),rev:on('rev'),wrap:on('wrap'),wrapN:clamp(+S.get('wrapN',22)||22,12,40),brk:S.get('brk','')==='u'?'u':'n',snd:on('snd'),vib:on('vib'),sug:on('sug'),learn:on('learn'),emo:on('emo'),caps:on('caps'),calc:on('calc'),spc:on('spc'),inc:on('inc','0'),dig:on('dig','0'),
+    lite:lite(),ar:on('ar'),trOn:on('trOn'),micOn:on('micOn'),chip:on('chip'),chipT:clamp(+S.get('chipT',120)||0,0,3600),delay:clamp(+S.get('delay',250)||250,100,600),layout:AR[S.get('layout','')]?S.get('layout',''):'',
     langs:(S.json('langs',['tr','en'])||[]).filter(x=>L[x]),theme:th,dim:clamp(+S.get('bgdim',25),0,85),ka:clamp(+G('keya',62),10,100),rad:clamp(+G('rad',9),0,24),fs:clamp(+G('fscale',100),80,125),
     fx:G('fx',''),ks:G('ks','flat'),kf:G('kf',''),sndt:S.get('sndt','click'),vol:clamp(+S.get('vol',60),5,100),vibs:clamp(+S.get('vibs',1)||1,.5,3),num:on('num'),tip:on('tip'),abbr:S.json('abbr',{})||{},
     szP:sz('szP',{k:old,l:0,r:0}),szL:sz('szL',{k:36,l:4,r:4})};
@@ -392,7 +478,8 @@ function loadCfg(){
 /* ===== الألوان ===== */
 let bgLast=null,tintLast='';
 function paint(){
-  const c=cfg.theme,img=look?'':S.get('bgimg',''),st=root.style,set=(k,v)=>st.setProperty('--'+k,v),light=lum(c[0])>.4,fx=!soft&&cfg.fx&&FX.some(x=>x[0]===cfg.fx)?cfg.fx:'';
+  const c=cfg.theme,img=look?'':S.get('bgimg',''),st=root.style,set=(k,v)=>st.setProperty('--'+k,v),light=lum(c[0])>.4,fx=!soft&&!cfg.lite&&cfg.fx&&FX.some(x=>x[0]===cfg.fx)?cfg.fx:'';
+  root.classList.toggle('lite',cfg.lite);
   /* مع الإضاءة لازم الزر يكون معتم، حتى يطلع اللون من الفراغات بس */
   const solid=x=>{const m=rgba(x);return m[3]>=.99&&!img?x:mix(css([m[0],m[1],m[2],1]),img?'#101014':c[0],Math.max(m[3],.12))};
   let key=c[1],fn=c[2];
@@ -420,9 +507,9 @@ function dims(){const land=isLand(),b=land?38:46,g=land?4:6,pad=land?4:8,max=scr
   const lo=land?24:34,hi=Math.max(lo,Math.min(land?54:68,Math.floor((max-b-pad-R*g)/R)));
   return {land,b,g,pad,lo,hi,R,total:k=>Math.round(b+R*g+R*k+pad)}}
 function layout(){
-  const d=dims(),s=sz(),k=clamp(s.k,d.lo,d.hi),st=root.style,total=d.total(k)+(find?50:0);
+  const d=dims(),s=sz(),k=clamp(s.k,d.lo,d.hi),st=root.style,total=d.total(k)+(find?50:0)+(tm?trH():0);
   root.classList.toggle('land',d.land);
-  st.setProperty('--k',k+'px');st.setProperty('--gap',d.g+'px');st.setProperty('--kbpad',d.pad+'px');st.setProperty('--bar',d.b+'px');st.setProperty('--total',total+'px');
+  st.setProperty('--k',k+'px');st.setProperty('--gap',d.g+'px');st.setProperty('--kbpad',d.pad+'px');st.setProperty('--bar',d.b+'px');st.setProperty('--total',total+'px');st.setProperty('--trh',trH()+'px');
   st.setProperty('--fs',(Math.min(k*.54,scr.w*(1-(s.l+s.r)/100)/11*.62)*cfg.fs/100).toFixed(1)+'px');
   st.setProperty('--ml',s.l+'%');st.setProperty('--mr',s.r+'%');
   rects=null;
@@ -443,8 +530,26 @@ function shape(s){const m=s.match(/[^\u064B-\u0652][\u064B-\u0652]*|[\u064B-\u06
     const b=prev&&g[1]>1,f=g[1]===4&&!!n&&n[1]>1;out+=ch==='ـ'?ch:String.fromCharCode(g[0]+(b&&f?3:f?2:b?1:0));out+=mk[i];prev=f}
   return out}
 const MIR={'(':')',')':'(','[':']',']':'[','{':'}','}':'{','<':'>','>':'<','«':'»','»':'«','꧁':'꧂','꧂':'꧁','༺':'༻','༻':'༺','『':'』','』':'『','⟪':'⟫','⟫':'⟪','◤':'◥','◥':'◤','◢':'◣','◣':'◢'};
-function convert(s){if(!cfg.fix)return s;return s.split('\n').map(l=>{if(!/[\u0600-\u06FF]/.test(l))return l;const x=shape(l);if(!cfg.rev)return x;
-  return graphemes(x).reverse().join('').replace(/[\p{Script=Latin}\p{Script=Cyrillic}0-9٠-٩۰-۹⁰¹²³⁴-⁹₀-₉]+([ .,:\/_@'-][\p{Script=Latin}\p{Script=Cyrillic}0-9٠-٩۰-۹⁰¹²³⁴-⁹₀-₉]+)*/gu,m=>graphemes(m).reverse().join('')).replace(/[()[\]{}<>«»꧁꧂༺༻『』⟪⟫◤◥◢◣]/g,m=>MIR[m])}).join('\n')}
+const flip=x=>graphemes(x).reverse().join('').replace(/[\p{Script=Latin}\p{Script=Cyrillic}0-9٠-٩۰-۹⁰¹²³⁴-⁹₀-₉]+([ .,:\/_@'-][\p{Script=Latin}\p{Script=Cyrillic}0-9٠-٩۰-۹⁰¹²³⁴-⁹₀-₉]+)*/gu,m=>graphemes(m).reverse().join('')).replace(/[()[\]{}<>«»꧁꧂༺༻『』⟪⟫◤◥◢◣]/g,m=>MIR[m]);
+/* اللعبة تلف الكلام الطويل بنفسها، ولأنه مقلوب يطلع آخر الكلام فوق. عشان كذا نقسمه أسطر إحنا قبل ما نقلبه */
+const vlen=s=>s.replace(/\p{M}/gu,'').length;
+/* الطول يقاس بعرض الحروف الحقيقي بخط الجوال العربي (أغلب الألعاب تعرض بيه)، و«الحرف» = متوسط عرض حرف */
+const MC=document.createElement('canvas').getContext('2d'),wid=s=>{MC.font='40px sans-serif';return MC.measureText(s).width};
+const REF='شلونك اخبارك انت اعز صديق عندي خيال واحبك بس الكلام اذا صار طويل';
+let MU=null;const unit=()=>MU||(MU={u:wid(shape(REF))/vlen(REF),sp:wid(' ')});
+function rows(l){if(!cfg.wrap)return [l];const max=cfg.wrapN*unit().u,fits=x=>wid(shape(x.trimEnd()))<=max;if(fits(l))return [l];const out=[];let cur='';
+  for(const w of l.match(/\s*\S+\s*/g)||[l]){if(cur&&!fits(cur+w)){out.push(cur.trimEnd());cur=w}else cur+=w}
+  out.push(cur);return out}
+/* بعض الألعاب تمسح فاصل السطر وتلف الكلام على كيفها، فتلزق الكلمات ويتلخبط الترتيب.
+   عشان كذا نملا آخر كل سطر فراغات لين ما تسع أول كلمة من اللي بعده، فتنزل اللعبة سطر بنفس المكان. الفراغ آخر السطر ما يبان */
+const pad=(x,next)=>{const t=(next.match(/\S+/)||[''])[0];return x+' '.repeat(Math.max(1,Math.floor(((cfg.wrapN+6)*unit().u-wid(x)-wid(t))/unit().sp)+2))};
+function convert(s){if(!cfg.fix)return s;const br=cfg.brk==='u'?'\u2028':'\n',P=[];
+  for(const l of s.split('\n')){const ar=/[\u0600-\u06FF]/.test(l),r=ar&&cfg.rev?rows(l).map(x=>flip(shape(x))):[ar?shape(l):l];r.forEach((y,i)=>P.push({y,br:i?br:'\n',fill:ar&&cfg.rev&&cfg.wrap}))}
+  return P.map((p,i)=>(i?p.br:'')+(p.fill&&i<P.length-1?pad(p.y,P[i+1].y):p.y)).join('')}
+/* كم حرف بآخر النص b هو اللي كتبناه. بعض الألعاب تشيل فاصل السطر أو تقلبه مسافة فلا نحسبه تغيير من برا */
+function tail(b,s){if(b.endsWith(s))return s.length;
+  if(/[\n\u2028]/.test(s))for(const x of ['',' ']){const t=s.replace(/[\n\u2028]/g,x);if(b.endsWith(t))return t.length}
+  return -1}
 
 /* ===== الكتابة ===== */
 const AW=/[\p{Script=Arabic}\p{M}ـ]+$/u,LW=/[\p{Script=Latin}\p{Script=Cyrillic}]+(?:['’]\p{L}+)*$/u;
@@ -459,10 +564,11 @@ function show(){
   if(stale){const n=stale;stale=0;Android.recompose(n,convert(buf));later();return}
   if(!cfg.fix&&!autoSp){const m=buf.match(/^[\s\S]*\s/);if(m){Android.commit(m[0]);ctx=(ctx+m[0]).slice(-2000);buf=buf.slice(m[0].length);if(!buf){later();return}}}
   Android.compose(convert(buf));later()}
-function onMoved(){if(!cfg.fix&&buf){Android.finish();buf='';ctx='';autoSp=false;stale=0;later()}}
+function onMoved(){if(tm){if(tm.shown){Android.finish();tm.text=tm.out=tm.src=tm.shown='';ctx='';drawTr()}return}if(!cfg.fix&&buf){Android.finish();buf='';ctx='';autoSp=false;stale=0;later()}}
 function type(s){
   if(find){fq+=s;drawFind();later();return}
   if(PV)return;
+  if(tm){tm.text+=s;bar='auto';trChanged();return}
   undo=null;
   if(raw){Android.commit(s);ctx=(ctx+s).slice(-200);bar='auto';later();return}
   const letter=/^[\p{L}\p{M}ـ'’]/u.test(s);
@@ -475,11 +581,12 @@ let wiped='';
 function back(){
   if(find){fq=graphemes(fq).slice(0,-1).join('');drawFind();later();return}
   if(PV)return;
+  if(tm){if(tm.text){tm.text=graphemes(tm.text).slice(0,-1).join('');trChanged()}else{const g=graphemes(ctx);g.pop();ctx=g.join('');Android.del()}return}
   autoSp=false;bar='auto';
   if(!buf){const g=graphemes(ctx),l=g.pop()||'';wiped=l+wiped;ctx=g.join('');Android.del();later();return}
   const g=graphemes(buf),l=g.pop(),keep=/^\p{L}\p{M}+$/u.test(l)?[...l].slice(0,-1).join(''):''; /* التشكيل يُحذف وحده قبل الحرف */
   wiped=l.slice(keep.length)+wiped;buf=g.join('')+keep;show()}
-function backWord(){if(find||PV)return back();if(!buf){const w=(ctx.match(/\S*\s*$/)||[''])[0];if(w.length<2)return back();for(const _ of graphemes(w).slice(0,24))back();return}
+function backWord(){if(find||PV)return back();if(tm){if(!tm.text)return back();tm.text=tm.text.replace(/\s*\S+\s*$/u,'');trChanged();return}if(!buf){const w=(ctx.match(/\S*\s*$/)||[''])[0];if(w.length<2)return back();for(const _ of graphemes(w).slice(0,24))back();return}
   const m=buf.match(/\s*\S+\s*$/u)||[buf];wiped=m[0]+wiped;buf=buf.slice(0,-m[0].length);show()}
 /* مسحت كثير بالغلط؟ يطلع زر تراجع */
 function wipeEnd(){if(graphemes(wiped).length>=6&&!quiet()){undo={x:wiped,t:Date.now()};bar='auto';later();setTimeout(later,8100)}wiped=''}
@@ -489,10 +596,11 @@ let ask=S.json('ask',{});
 const asking=()=>cfg.fix&&app.game&&!priv&&app.pkg&&own(S.json('apps',{}),app.pkg)===undefined&&own(ask,app.pkg)>0;
 function askAfter(t){if(!cfg.fix||!app.game||!app.pkg||priv||!/[\u0621-\u064A]{2}/.test(t)||own(S.json('apps',{}),app.pkg)!==undefined)return;ask[app.pkg]=1;S.put('ask',ask)}
 function answer(ok){const a=S.json('apps',{});a[app.pkg]=ok?1:0;S.put('apps',a);delete ask[app.pkg];S.put('ask',ask);cfg.fix=ok;bar='auto';drawBar();toast(ok?T('تمام، حفظتها لهذي اللعبة'):T('عدّلتها. أرسل مرة ثانية وشوف'))}
-function send(){if(find){closeFind();return}if(PV)return;const b0=buf;expand();if(buf!==b0)Android.compose(convert(buf));learn();askAfter(full());Android.send();clearLine()}
+function send(){if(find){closeFind();return}if(PV)return;if(tm){trSend();return}const b0=buf;expand();if(buf!==b0)Android.compose(convert(buf));learn();askAfter(full());Android.send();clearLine()}
 function clearLine(){buf='';ctx='';stale=0;autoSp=false;undo=null;bar='auto';later()}
 
 /* ===== الاقتراحات ===== */
+const NC=new Map(),nc=w=>{let v=NC.get(w);if(v===undefined){if(NC.size>4000)NC.clear();NC.set(w,v=norm(w))}return v};
 const norm=s=>s.normalize('NFD').replace(/[\u064B-\u0655\u0300-\u036fـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/[ىی]/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/İ|I|ı/g,'i').toLowerCase();
 const D={};window.WX={};
 function dict(lang){
@@ -532,7 +640,7 @@ function suggest(){
   const p=(full().slice(0,-w.length).match(/([\p{L}\p{M}]+)\s+$/u)||[])[1],pb=p?own(b,norm(p))||{}:{},pn=p?own(d.nx,norm(p))||[]:[];
   const bonus=x=>1.6*Math.log(1+(own(u,x)||0))+(own(pb,x)?3:0)+(pn.includes(x)?2.5:0);
   let c=0;for(const i of d.by.get(n[0])||[]){const m=d.n[i];if(m.startsWith(n)){const x=d.w[i];put(x,-Math.log(i+12)+(m===n?2.5:0)+bonus(x));if(++c>400)break}}
-  for(const x in u)if(u[x]>1&&norm(x).startsWith(n))put(x,-7+bonus(x));
+  for(const x in u)if(u[x]>1&&nc(x).startsWith(n))put(x,-7+bonus(x));
   if(sc.size<2&&g==='ar'){ /* حروف متصلة بأول الكلمة: و، ف، ب، ل، ال... */
     const m=w.match(/^(وال|بال|فال|كال|ال|لل|و|ف|ب|ل)(.{3,})$/u);
     if(m){const r=norm(m[2]);let z=0;for(const i of d.by.get(r[0])||[])if(d.n[i].startsWith(r)&&!d.w[i].startsWith('ال')){put(m[1]+d.w[i],-Math.log(i+12)-3);if(++z>5)break}}}
@@ -560,26 +668,40 @@ function calc(t){
   try{const v=E();if(i<s.length||!isFinite(v)||Math.abs(v)>1e15)return '';const r=String(+v.toFixed(8));return ar?r.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫'):r}catch(e){return ''}}
 
 /* ===== الشريط العلوي ===== */
-function tap(b,fn,hold){let t=0,held=false;
-  b.onpointerdown=e=>{e.preventDefault();held=false;b.classList.add('dn');buzz(8);if(hold)t=setTimeout(()=>{held=true;buzz(35);hold()},450)};
-  b.onpointerup=e=>{clearTimeout(t);b.classList.remove('dn');const r=b.getBoundingClientRect();if(!held&&e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-12&&e.clientY<=r.bottom+12)fn()};
-  b.onpointercancel=b.onpointerleave=()=>{clearTimeout(t);b.classList.remove('dn')};
+/* الأزرار تشتغل أول ما ينرفع الإصبع، وأندرويد يرسل «نقرة» بعدها بشوي على اللي صار تحت الإصبع.
+   لو الشاشة تغيّرت (مثل ما تنفتح لوحة)، النقرة توقع على زر ما انضغط أصلاً، فنرميها. */
+let downEv=null,downAt=0,upAt=0;
+addEventListener('pointerdown',e=>{downEv=e;downAt=Date.now()},true);
+addEventListener('pointerup',()=>{upAt=Date.now()},true);
+addEventListener('click',e=>{if(!e.isTrusted||!downEv||Date.now()-Math.max(downAt,upAt)>1000)return;const t=e.target,d=downEv.target;
+  /* صدى: لمسة مسكناها بأنفسنا (المتصفح القديم يرسل بعدها نقرة ثانية فينكتب الحرف مرتين)، أو نقرة وقعت على زر ما انضغط */
+  if(e.detail===0&&downEv.defaultPrevented||t!==d&&!t.contains(d)&&!d.contains(t)){e.stopImmediatePropagation();e.preventDefault()}},true);
+function tap(b,fn,hold){let t=0,held=false,down=false;
+  b.onpointerdown=e=>{e.preventDefault();down=true;held=false;b.classList.add('dn');buzz(8);if(hold)t=setTimeout(()=>{held=true;buzz(35);hold()},450)};
+  b.onpointerup=e=>{clearTimeout(t);b.classList.remove('dn');if(!down)return;down=false;const r=b.getBoundingClientRect();if(!held&&e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-12&&e.clientY<=r.bottom+12)fn()};
+  b.onpointercancel=()=>{down=false;clearTimeout(t);b.classList.remove('dn')};b.onpointerleave=()=>{clearTimeout(t);b.classList.remove('dn')};
   b.onclick=e=>{if(e.detail===0)fn()};b.oncontextmenu=e=>e.preventDefault();return b}
 function ib(icon,label,fn,cls=''){const b=el('button','ib '+cls,'',$('bar'));b.innerHTML=svg(icon);b.setAttribute('aria-label',label);return tap(b,fn)}
-const TITLES={clip:'الحافظة',set:'إعدادات سريعة',theme:'لون الكيبورد',phr:'عبارات جاهزة'};
+const TITLES={pic:'ترجمة صورة',lines:'أسطر اللعبة',clip:'الحافظة',set:'إعدادات سريعة',theme:'لون الكيبورد',phr:'عبارات جاهزة',rx:'ترجمة رسالة',trl:'اختار اللغة',mic:'المايك',micl:'لغة الكلام',more:'ترتيب الأزرار'};
 let chipT=0;
 function drawBar(){
+  if(drag)return; /* لا نعيد الرسم وهو يسحب أيقونة */
   const B0=$('bar');B0.textContent='';clearTimeout(chipT);
   if(find)return findBar(B0);
   if(panel==='emoji')return emojiBar(B0);
-  if(panel){ib('go',T('رجوع'),()=>open_(panel==='theme'?'set':''),'tg');el('div','ti',T(TITLES[panel]),B0);
+  if(panel==='more')return moreBar(B0);
+  if(tm&&!panel)return trBar(B0);
+  if(panel){ib('go',T('رجوع'),()=>open_({theme:'set',micl:'mic',trl:rx&&!tm?'rx':'',rx:rx&&rx.shot?'pic':'',lines:'set'}[panel]||''),'tg');el('div','ti',T(TITLES[panel]),B0);
     if(panel==='clip'&&(clips.length||shotN))ib('trash',T('مسح غير المثبت'),()=>{clips=[];S.put('clips',clips);Android.shotDel('');setFresh(null);drawPanel();drawBar();toast(T('انمسحت الحافظة'))},'tg');else el('div','tg','',B0).style.flex='0 0 42px';return}
   const none=!full()&&!PV,tl=()=>ib('tools',T('الأدوات'),()=>{bar='tools';drawBar()},'tg'),mid=()=>el('div','mid','',B0);
   if((bar==='paste'||bar==='auto'&&none)&&freshOn()){
-    tl();const w=mid(),b=el('button','pst'+(cfg.chipT?' tm':''),'',w),left=cfg.chipT*1000-(Date.now()-fresh.t);
-    if(cfg.chipT){b.style.setProperty('--left',Math.max(0,left)+'ms');chipT=setTimeout(()=>{setFresh(null);bar='auto';later()},Math.max(50,left+30))}
-    if(fresh.id){const i=el('img','','',b);i.src=fresh.th;i.alt='';el('span','',T('لصق السكرين'),b);tap(b,()=>pasteShot(fresh.id))}
-    else{const x=fresh.x,t=x.trim().replace(/\s+/g,' ');b.innerHTML=svg('clip');el('span','',t.length>80?t.slice(0,80)+'…':t,b).dir='auto';b.setAttribute('aria-label',T('لصق'));tap(b,()=>paste(x))}
+    tl();const f=fresh,w=mid(),can=!f.id||canImg&&!raw,left=cfg.chipT*1000-(Date.now()-f.t);
+    if(cfg.chipT)chipT=setTimeout(()=>{setFresh(null);bar='auto';later()},Math.max(50,left+30));
+    if(can){const b=el('button','pst'+(cfg.chipT?' tm':''),'',w);if(cfg.chipT)b.style.setProperty('--left',Math.max(0,left)+'ms');
+      if(f.id){const i=el('img','','',b);i.src=f.th;i.alt='';el('span','',T('لصق السكرين'),b);tap(b,()=>pasteShot(f.id))}
+      else{const x=f.x,t=x.trim().replace(/\s+/g,' ');b.innerHTML=svg('clip');el('span','',t.length>80?t.slice(0,80)+'…':t,b).dir='auto';b.setAttribute('aria-label',T('لصق'));tap(b,()=>paste(x))}}
+    /* ترجمة اللي نسخته (أو السكرين) بضغطة */
+    if(cfg.trOn&&!priv&&(f.id||/\p{L}/u.test(f.x))){const r=el('button','pst trc','',w);r.innerHTML=svg('tr');el('span','',can?T('ترجم'):T('ترجم السكرين'),r);tap(r,()=>f.id?rxShot(f.id):rxOpen(f.x))}
     ib('x',T('إخفاء'),()=>{setFresh(null);bar='auto';drawBar()},'tg');return}
   if(undo&&Date.now()-undo.t<8000&&bar==='auto'){tl();const b=el('button','pst','',mid());b.innerHTML=svg('undo');el('span','',T('تراجع عن المسح'),b);tap(b,doUndo);el('div','tg','',B0).style.flex='0 0 42px';return}
   if(bar==='auto'&&none&&asking()){
@@ -596,9 +718,9 @@ function drawBar(){
     if(em){el('i','sp','',B0);tap(el('button','sg em',em,B0),()=>{type(' '+em+' ');recent(em)})}
     return}
   if(cfg.sug&&!priv)ib('text',T('الاقتراحات'),()=>{bar='sug';drawBar()},'tg');
-  ib('clip',T('الحافظة'),()=>open_('clip'));ib('phr',T('عبارات جاهزة'),()=>open_('phr'));ib('emoji',T('الإيموجي'),()=>open_('emoji'));
-  if(cfg.inc)ib('mask',T('وضع التخفي'),()=>{S.set('inc','0');cfg.inc=false;toast(T('طفيت التخفي'));drawBar()},'on');
-  ib('tune',T('إعدادات سريعة'),()=>open_('set'));ib('gear',T('فتح التطبيق'),()=>Android.openApp(''));
+  const l=toolsLayout().b;l.filter(usable).forEach(toolBtn);
+  if(cfg.inc&&!l.includes('inc'))ib('mask',T('وضع التخفي'),()=>setInc(false),'on');
+  ib('dots',T('المزيد'),()=>open_('more'),'tg');
 }
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1400+m.length*28)}
 
@@ -620,21 +742,28 @@ const globe=()=>({icon:'globe',name:T('تغيير اللغة'),cls:'fn',act:()=>
 const space=t=>({label:t,cls:'space',out:' ',swipe:nextLang,cur:1});
 function go(p,tmp){page=p;if(p==='ar'||L[p]){lastLetters=p;if(!tmp&&!PV)S.set('lastLang',p);dict(curLang())}shift=0;capped=false;draw()}
 const order=()=>cfg.ar||!cfg.langs.length?['ar',...cfg.langs]:cfg.langs;
-function nextLang(d=1){const o=order();if(o.length<2&&lastLetters===o[0])return;go(o[(Math.max(0,o.indexOf(lastLetters))+d+o.length)%o.length])}
+function nextLang(d=1){const o=order();if(o.length<2&&lastLetters===o[0])return;go(o[(Math.max(0,o.indexOf(lastLetters))+d+o.length)%o.length]);if(tm)tm.back='';trFollow()}
 let shiftAt=0,capSkip=null;
-function setShift(){const n=Date.now(),was=shift;shift=was===0?1:(was===1&&!capped&&n-shiftAt<350?2:0);if(was&&!shift)capSkip=full();capped=false;shiftAt=n;draw()}
+const said=()=>tm?tm.text:full();
+function setShift(){const n=Date.now(),was=shift;shift=was===0?1:(was===1&&!capped&&n-shiftAt<350?2:0);if(was&&!shift)capSkip=said();capped=false;shiftAt=n;draw()}
 /* أول حرف بالجملة كبير، في اللغات اللاتينية والتطبيقات العادية فقط */
-function autoShift(){if(!L[page]||CASELESS[page]||shift===2||TCH.size)return;const want=cfg.caps&&capSkip!==full()&&!cfg.fix&&!priv&&!raw&&!find&&kind===''&&/(^|[.!?؟]\s+|\n\s*)$/.test(full());
-  if(want&&!shift&&!capped){shift=1;capped=true;draw()}else if(!want&&capped){if(shift===1&&!/[\p{Lu}]$/u.test(full())){shift=0;draw()}capped=false}}
+function autoShift(){if(!L[page]||CASELESS[page]||shift===2||TCH.size)return;const t=said(),want=cfg.caps&&capSkip!==t&&(tm||!cfg.fix&&!raw&&kind==='')&&!priv&&!find&&/(^|[.!?؟]\s+|\n\s*)$/.test(t);
+  if(want&&!shift&&!capped){shift=1;capped=true;draw()}else if(!want&&capped){if(shift===1&&!/[\p{Lu}]$/u.test(said())){shift=0;draw()}capped=false}}
 const digits=()=>!cfg.dig?NUM:lastLetters==='fa'?FAN:lastLetters==='ar'||lastLetters==='ckb'?ARN:NUM;
+/* صورة للأزرار وهي نظيفة: أندرويد يعرضها فوراً المرة الجاية لين الصفحة تجهز */
+let snapT=0,snapped='',snapAsk='';
+/* التصوير يوقف كرت الشاشة لحظة، فنصوّر بس لما يتغيّر شكل الأزرار (الجوال يبلّغنا لما تنحفظ الصورة) */
+const snapKey=()=>[JSON.stringify(cfg),S.get('bgimg','').length,page,UI,act,scr.w,scr.h,soft].join();
+function snapSoon(){clearTimeout(snapT);snapT=setTimeout(()=>{const k=$('k');if(!root.classList.contains('off')&&!k.hidden&&!panel&&!find&&!tm&&!mc&&!resizing&&!kind&&!priv&&!shift&&page===lastLetters&&!$('pop')){const s=snapKey();if(s!==snapped){snapAsk=s;Android.snap(k.getBoundingClientRect().top)}}},700)}
+function onSnap(){snapped=snapAsk}
 function draw(){
-  const k=$('k');k.textContent='';keys=[];rects=null;closePop();k.className='';
+  snapSoon();const k=$('k');k.textContent='';keys=[];rects=null;closePop();k.className='';
   const row=()=>el('div','row','',k),num=()=>{const r=row(),N=digits();[...N].forEach((c,i)=>{const w=NUM[i],a=[...ALTS[w]];K(r,ch(c,c===w?{alts:a,hint:a[0]}:{alts:[w,a[0],a[1]],hint:w}))})};
   if(page==='np'){k.className='num';const P=kind==='phone'?['+','*','#']:['-','.',','],N=digits();
     [[0,1,2],[3,4,5],[6,7,8]].forEach((r,i)=>{const d=row();r.forEach(x=>K(d,ch(N[x],{tip:0,now:1})));K(d,i?ch(P[i-1],{tip:0,now:1,cls:'fn'}):DEL(' '))});
     const d=row();K(d,{label:'أ ب ت',cls:'fn',act:()=>go(lastLetters,1)});K(d,ch(N[9],{tip:0,now:1}));K(d,ch(P[2],{tip:0,now:1,cls:'fn'}));K(d,{...sendKey(),cls:'fn send'})
   }else if(isSym(page)){
-    const P=page==='s1'?['+×÷=/_€£¥₩','!@#$%^&*()','-\'":;,؟']:['`~\\|<>{}[]','°•○●□■♤♡◇♧','☆▪¤《》¡¿'];num();
+    const P=page==='s1'?['+×÷=/_€£¥₩','!@#$%^&*()','-\'":;,؟']:['`~\\|<>{}[]','°•○●□■♤♡◇♧','☆▪¤«»¡¿'];num();
     P.forEach((r,i)=>{const d=row();if(i===2)K(d,{label:page==='s1'?'1/2':'2/2',cls:'fn w',act:()=>go(page==='s1'?'s2':'s1')});[...r].forEach(c=>K(d,ch(c)));if(i===2)K(d,DEL())});
     const d=row();K(d,{label:lastLetters==='ar'||CASELESS[lastLetters]?'أ ب ت':'abc',cls:'fn w',act:()=>go(lastLetters,1)});K(d,ch('،'));K(d,space(name()));K(d,dotKey());K(d,sendKey());
   }else{if(cfg.num)num();
@@ -668,7 +797,7 @@ function initTouch(){const k=$('k');
     if(key.tip)tip(key);
     if(key.rep){t.fired=true;wiped='';key.rep();let n=0;t.tm=setTimeout(()=>{t.iv=setInterval(()=>{n++;if(n>25){if(n%4===0)backWord()}else key.rep()},60)},380)}
     else if(key.alts||key.hold)t.tm=setTimeout(()=>{if(t.fired)return;t.fired=true;buzz(35);tip();if(key.alts)openPop(t);else key.hold()},cfg.delay);
-    else if(key.cur&&cfg.spc&&!cfg.fix&&!find&&!raw)t.tm=setTimeout(()=>{if(t.fired)return;t.fired=true;buzz(30);t.cur={x:t.lx||t.x,y:t.ly||t.y};k.classList.add('cur');if(buf){Android.finish();learn();buf='';ctx='';stale=0}},cfg.delay+120);
+    else if(key.cur&&cfg.spc&&!cfg.fix&&!find&&!raw&&!tm)t.tm=setTimeout(()=>{if(t.fired)return;t.fired=true;buzz(30);t.cur={x:t.lx||t.x,y:t.ly||t.y};k.classList.add('cur');if(buf){Android.finish();learn();buf='';ctx='';stale=0}},cfg.delay+120);
     else if(key.tip||key.now){done(t)}
   };
   k.onpointermove=e=>{const t=TCH.get(e.pointerId);if(!t)return;t.lx=e.clientX;t.ly=e.clientY;
@@ -696,7 +825,7 @@ function addClip(x){if(!x||!x.trim())return;clips=[x,...clips.filter(y=>y!==x)].
 /* آخر شي نسخته: يطلع فوق الأزرار وينلصق بضغطة. يختفي لحاله بعد دقيقتين (أو المدة اللي تختارها) */
 let fresh=null;{const f=S.json('fresh',null);if(f&&typeof f.x==='string'&&f.t)fresh=f}
 function setFresh(f){fresh=f;if(f&&f.x&&f.x.length<=5000)S.put('fresh',f);else S.del('fresh')}
-const freshOn=()=>{if(!fresh||!cfg.chip||quiet()||raw||(fresh.id?!canImg:!fresh.x||!fresh.x.trim()))return false;const a=Date.now()-fresh.t;if(a>-5000&&(!cfg.chipT||a<cfg.chipT*1000))return true;setFresh(null);return false};
+const freshOn=()=>{if(!fresh||!cfg.chip||quiet()||(fresh.id?!(canImg&&!raw)&&!cfg.trOn:raw||!fresh.x||!fresh.x.trim()))return false;const a=Date.now()-fresh.t;if(a>-5000&&(!cfg.chipT||a<cfg.chipT*1000))return true;setFresh(null);return false};
 function paste(x){if(fresh&&fresh.x===x)setFresh(null);type(x)}
 const sigOf=x=>x.length+':'+x.slice(0,80);
 function pullClip(){
@@ -708,20 +837,25 @@ function pullClip(){
 function pullShot(){if(!cfg.chip||quiet()||PV)return;let a=[];try{a=JSON.parse(Android.shots(1,Date.now()-(cfg.chipT||600)*1000)||'[]')}catch(e){}
   const s=a[0];if(s&&s.id!==S.get('shotSeen','')&&(!fresh||s.t>=fresh.t))setFresh({id:s.id,t:s.t,th:s.th})}
 function clipNow(){const o=fresh;pullClip();if(panel==='clip')drawPanel();else if(fresh&&fresh!==o&&!panel&&!resizing&&!find){bar='paste';later()}}
-function onShot(){const o=fresh;pullShot();if(panel==='clip')drawPanel();else if(fresh&&fresh!==o&&canImg&&!panel&&!resizing&&!find){bar='paste';later()}}
+function onShot(){const o=fresh;pullShot();if(panel==='clip'||panel==='pic')drawPanel();else if(fresh&&fresh!==o&&(canImg||cfg.trOn)&&!panel&&!resizing&&!find){bar='paste';later()}}
 function pasteShot(id){S.set('shotSeen',id);if(fresh&&fresh.id===id)setFresh(null);if(panel)open_('');if(buf){Android.finish();ctx+=buf;buf=''}Android.shotPaste(id);later()}
 function onPasted(r){if(r==='copied')toast(T('الخانة هذي ما تقبل صور. انتسخت لك، الصقها بضغطة مطوّلة بأي مكان'));else if(r==='gone')toast(T('الصورة انحذفت'))}
-function open_(p){if(p==='clip')pullClip();if(find){find=false;layout()}panel=p;stopAll();closeVar();$('k').hidden=!!p;$('panel').hidden=!p;$('res').hidden=true;bar='auto';if(p){drawPanel();$('panel').scrollTop=0}else{rects=null;draw()}drawBar()}
-function drawPanel(){const P=$('panel');P.textContent='';P.style.overflowY=panel==='emoji'?'hidden':'auto';P.style.paddingBottom=panel==='emoji'?'0':'';({clip:clipPanel,set:setPanel,theme:themePanel,emoji:emojiPanel,phr:phrPanel})[panel](P)}
+function open_(p){if(p==='clip')pullClip();if(p==='pic')Android.shotScan();if(find){find=false;layout()}endDrag();
+  if(mc&&p!=='mic'&&p!=='micl'){micStop();mc=null}
+  if(tm&&p&&p!=='trl')trClose();
+  panel=p;stopAll();closeVar();$('k').hidden=!!p;$('panel').hidden=!p;$('res').hidden=true;bar='auto';if(p){drawPanel();$('panel').scrollTop=0}else{rects=null;draw()}drawTr();drawBar()}
+function drawPanel(){const P=$('panel');P.textContent='';P.style.overflowY=panel==='emoji'?'hidden':'auto';P.style.paddingBottom=panel==='emoji'?'0':'';({clip:clipPanel,pic:picPanel,set:setPanel,lines:linesPanel,theme:themePanel,emoji:emojiPanel,phr:phrPanel,rx:rxPanel,trl:trlPanel,mic:micPanel,micl:miclPanel,more:morePanel})[panel](P)}
 function clipPanel(P){
   let sh=[];try{sh=JSON.parse(Android.shots(12,0)||'[]')}catch(e){}shotN=sh.length;
   if(sh.length){el('h3','',T('السكرينات'),P);const r=el('div','sh','',P);
     sh.forEach(s=>{const d=el('div','','',r),b=el('button','im','',d),i=el('img','','',b);i.src=s.th;i.alt='';b.setAttribute('aria-label',T('لصق السكرين'));b.onclick=()=>{buzz(8);pasteShot(s.id)};
       const a=(ic,l,c,fn)=>{const o=el('button','op '+c,'',d);o.innerHTML=svg(ic);o.setAttribute('aria-label',l);o.onclick=()=>{buzz(8);fn();drawPanel();drawBar()}};
-      a('pin',s.p?T('إلغاء التثبيت'):T('تثبيت'),'p'+(s.p?' on':''),()=>Android.shotPin(s.id,!s.p));a('trash',T('حذف'),'d',()=>{Android.shotDel(s.id);if(fresh&&fresh.id===s.id)setFresh(null)})})}
+      a('pin',s.p?T('إلغاء التثبيت'):T('تثبيت'),'p'+(s.p?' on':''),()=>Android.shotPin(s.id,!s.p));a('trash',T('حذف'),'d',()=>{Android.shotDel(s.id);if(fresh&&fresh.id===s.id)setFresh(null)});
+      if(cfg.trOn&&!priv){const o=el('button','op t','',d);o.innerHTML=svg('tr');o.setAttribute('aria-label',T('ترجم'));o.onclick=()=>{buzz(8);rxShot(s.id)}}})}
   else if(S.get('shotsOn','')!=='1'&&S.get('shotHint','')!=='x'){const b=el('button','hintc','',P);b.innerHTML=svg('shot');el('b','',T('خلّ السكرينات تطلع هنا وتلصقها بضغطة'),b);el('span','',T('تفعيل'),b).style.color='var(--hi)';b.onclick=()=>Android.openApp('shots');b.style.marginBottom='8px'}
   if(!clips.length&&!pins.length){el('div','empty',T('الحافظة فاضية. أي نص تنسخه يطلع هنا.'),P);return}
   const grid=(items,pinned)=>{const g=el('div','clips','',P);items.forEach(x=>{const c=el('div','clip','',g),b=el('button','',x.length>240?x.slice(0,240)+'…':x,c);b.dir='auto';b.onclick=()=>{buzz(8);open_('');paste(x)};const d=el('div','','',c);
+    if(cfg.trOn&&!priv&&/\p{L}/u.test(x)){const o=el('button','','',d);o.innerHTML=svg('tr');o.setAttribute('aria-label',T('ترجم'));o.onclick=()=>{buzz(8);rxOpen(x)}}
     const a=(i,l,fn,on)=>{const o=el('button',on?'on':'','',d);o.innerHTML=svg(i);o.setAttribute('aria-label',l);o.onclick=()=>{buzz(8);fn();keepClips();S.put('pins',pins);drawPanel();drawBar()}};
     a('trash',T('حذف'),()=>{if(pinned)pins=pins.filter(y=>y!==x);else clips=clips.filter(y=>y!==x);if(fresh&&fresh.x===x)setFresh(null)});
     a('pin',pinned?T('إلغاء التثبيت'):T('تثبيت'),()=>{if(pinned){pins=pins.filter(y=>y!==x);clips=[x,...clips]}else{clips=clips.filter(y=>y!==x);pins=[x,...pins]}},pinned)})};
@@ -735,30 +869,39 @@ function phrPanel(P){const list=S.json('phr',PHR),c=el('div','card','',P);
 /* ===== الإعدادات السريعة ===== */
 const PRE={P:[['صغير',38],['وسط',46],['كبير',54]],L:[['صغير',28],['وسط',36],['كبير',42]]};
 function presets(parent,after){const s=el('div','seg','',parent),d=dims();PRE[isLand()?'L':'P'].forEach(([n,k])=>{const v=clamp(k,d.lo,d.hi),b=el('button',Math.round(clamp(sz().k,d.lo,d.hi))===v?'on':'',T(n),s);b.onclick=()=>{buzz(8);sz().k=v;saveSize();layout();after()}});return s}
+/* الإعدادات السريعة: شاشة وحدة بمربعات. الباقي داخل التطبيق («كل الإعدادات») */
 function setPanel(P){
-  const card=t=>{el('h3','',T(t),P);return el('div','card','',P)};
-  const row=(c,t,sub,on,fn)=>{const b=el('button','li'+(on?' on':''),'',c),x=el('b','',t,b);if(sub)el('small','',sub,x);el('span','tog','',b);b.setAttribute('role','switch');b.setAttribute('aria-checked',on);b.onclick=()=>{on=!on;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);buzz(20);fn(on)};return b};
-  const tog=(c,n,t,sub,fn)=>row(c,T(t),sub&&T(sub),cfg[n],v=>{cfg[n]=v;S.set(n,v?1:0);if(fn)fn()});
-  const link=(c,t,ic,fn)=>{const b=el('button','li','',c);el('b','',T(t),b);b.insertAdjacentHTML('beforeend',svg(ic));b.onclick=()=>{buzz(8);fn()};return b};
-  let c=card('حجم الكيبورد');c.className='';presets(c,drawPanel);
-  c=el('div','card','',P);c.style.marginTop='8px';link(c,'اضبط الارتفاع والعرض بالسحب','size',startResize);
-  row(c,T('يد واحدة'),'',Math.max(sz().l,sz().r)>=14,()=>{oneHand();drawPanel()});
-  c=card('المظهر');link(c,'لون الكيبورد','theme',()=>open_('theme'));
-  el('h3','',T('الإضاءة'),P);{const s=el('div','seg','',P);s.style.flexWrap='wrap';FX.forEach(([v,n])=>{const b=el('button',cfg.fx===v?'on':'',T(n),s);b.style.cssText='flex:1 0 30%';b.onclick=()=>{buzz(8);cfg.fx=v;S.set('fx',v);paint();drawPanel()}});if(soft)el('p','empty',T('الإضاءة طافية لأن كرت الشاشة في جوالك ما يتحملها مع الألعاب'),P)}
-  c=card('تصحيح العربي للألعاب');
-  row(c,app.name||T('هذا التطبيق'),cfg.fix?T('أكتب له بطريقة الألعاب'):T('أكتب له بشكل عادي'),cfg.fix,v=>{cfg.fix=v;const a=S.json('apps',{});if(v===app.game)delete a[app.pkg];else a[app.pkg]=v?1:0;S.put('apps',a);if(buf)show();drawPanel()});
-  c=card('الكتابة');
-  tog(c,'sug','خانة الاقتراحات');tog(c,'learn','تعلّم كلماتي','يحفظها في جوالك فقط');tog(c,'inc','وضع التخفي','ما يحفظ كلماتك ولا نسخك لين تطفيه');
-  c=card('الضغط');tog(c,'snd','الصوت');tog(c,'vib','الهزاز');
-  const l=el('label','li','',c);el('b','',T('مدة الضغط المطوّل'),l);const r=el('input','','',l);r.type='range';r.min=100;r.max=600;r.step=50;r.value=cfg.delay;const m=el('small','',T('{n} ث',{n:cfg.delay/1000}),l);r.oninput=()=>{cfg.delay=+r.value;m.textContent=T('{n} ث',{n:cfg.delay/1000});S.set('delay',cfg.delay)};
-  c=card('المزيد');link(c,'كل الإعدادات في التطبيق','gear',()=>Android.openApp('kbd'));
+  const g=el('div','mg qs','',P);
+  const tile=(ic,label,on,fn)=>{const b=el('button','mc'+(on?' act':''),'',g);b.innerHTML=svg(ic);el('span','',T(label),b);if(on!==null)b.setAttribute('aria-pressed',!!on);b.onclick=()=>{buzz(8);fn()};return b};
+  const flip=n=>()=>{cfg[n]=!cfg[n];S.set(n,cfg[n]?1:0);drawPanel()};
+  tile('abc','الاقتراحات',cfg.sug,flip('sug'));
+  tile('sound','الصوت',cfg.snd,flip('snd'));
+  tile('vib','الهزاز',cfg.vib,flip('vib'));
+  if(SOCIAL.test(app.pkg))tile('game','وضع الألعاب',false,()=>toast(T('هذا التطبيق يعرض العربي صح، ما يحتاج وضع الألعاب'))).classList.add('dim');
+  else tile('game','وضع الألعاب',cfg.fix,()=>{const v=cfg.fix=!cfg.fix,a=S.json('apps',{});if(v===app.game)delete a[app.pkg];else a[app.pkg]=v?1:0;S.put('apps',a);if(buf)show();drawPanel();toast(v?T('أكتب له بطريقة الألعاب'):T('أكتب له بشكل عادي'))});
+  tile('theme','المظهر',null,()=>open_('theme'));
+  tile('size','تعديل الحجم',null,startResize);
+  tile('hand','يد واحدة',Math.max(sz().l,sz().r)>=14,()=>{oneHand();drawPanel()});
+  tile('gear','كل الإعدادات',null,()=>Android.openApp('kbd'));
+  if(cfg.fix&&cfg.rev){const r=el('button','li','',el('div','card lines','',P));el('b','',T('ضبط أسطر اللعبة'),r);r.insertAdjacentHTML('beforeend',svg('tune'));r.onclick=()=>{buzz(8);open_('lines')}}
   const mk=el('div','maker',T('من صنع')+' ',P);el('b','',MN[0],mk)}
+/* ترتيب أسطر اللعبة (لو تلخبطت) */
+function linesPanel(P){
+  const c=el('div','card','',P);
+  const row=el('button','li'+(cfg.wrap?' on':''),'',c),x=el('b','',T('رتّب الأسطر الطويلة'),row);el('small','',T('الكلام الطويل ينقرا من فوق لتحت'),x);el('span','tog','',row);
+  row.setAttribute('role','switch');row.setAttribute('aria-checked',cfg.wrap);row.onclick=()=>{buzz(20);cfg.wrap=!cfg.wrap;S.set('wrap',cfg.wrap?1:0);if(buf)show();drawPanel()};
+  if(!cfg.wrap)return;
+  const w=el('label','li','',c);el('b','',T('طول السطر'),w);const r=el('input','','',w);r.type='range';r.min=12;r.max=40;r.value=cfg.wrapN;const m=el('small','',T('{n} حرف',{n:cfg.wrapN}),w);
+  r.oninput=()=>{cfg.wrapN=+r.value;S.set('wrapN',cfg.wrapN);m.textContent=T('{n} حرف',{n:cfg.wrapN});if(buf)show()};
+  const g=el('div','seg','',c);[['n','طريقة 1'],['u','طريقة 2']].forEach(([v,n])=>{const b=el('button',cfg.brk===v?'on':'',T(n),g);b.onclick=()=>{buzz(8);cfg.brk=v;S.set('brk',v);if(buf)show();drawPanel()}});
+  el('p','empty',T('إذا الأسطر تلخبطت غيّر طول السطر، أو جرّب الطريقة الثانية'),c)}
 function themePanel(P){
   const g=el('div','ths','',P);g.style.paddingTop='4px';
   const set=c=>{cfg.theme=c;S.put('theme',c);paint()};
   TH.forEach(([n,c])=>{const b=el('button','th'+(JSON.stringify(cfg.theme)===JSON.stringify(c)?' on':''),'',g);b.style.background=c[5]||c[0];b.setAttribute('aria-label',T(n));for(let i=0;i<12;i++)el('span','','',b).style.background=i===11?c[4]:i>7?c[2]:c[1];b.onclick=()=>{buzz(8);const t=$('panel').scrollTop;set(c);drawPanel();$('panel').scrollTop=t}});
   el('h3','',T('لون خاص'),P);const c=el('div','card','',P),l=el('label','li','',c),r=el('input','','',l);r.type='range';r.max=360;r.value=S.get('hue',350);r.setAttribute('aria-label',T('لون خاص'));r.style.cssText='flex:1;height:28px;appearance:none;-webkit-appearance:none;border-radius:10px;background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)';
   r.oninput=()=>{const h=r.value;S.set('hue',h);set([`hsl(${h}, 50%, 7%)`,`hsl(${h}, 38%, 28%)`,`hsl(${h}, 42%, 16%)`,'#fff',`hsl(${h}, 80%, 52%)`]);g.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))};
+  el('h3','',T('الإضاءة'),P);{const s=el('div','seg','',P);s.style.flexWrap='wrap';FX.forEach(([v,n])=>{const b=el('button',cfg.fx===v?'on':'',T(n),s);b.style.cssText='flex:1 0 30%';b.onclick=()=>{buzz(8);cfg.fx=v;S.set('fx',v);paint();const t=$('panel').scrollTop;drawPanel();$('panel').scrollTop=t}});if(soft)el('p','empty',T('الإضاءة طافية لأن كرت الشاشة في جوالك ما يتحملها مع الألعاب'),P);else if(cfg.lite)el('p','empty',T('الإضاءة طافية لأن وضع الجوال الضعيف شغّال'),P)}
   if(S.get('bgimg','')){const d=el('div','card','',P);d.style.marginTop='8px';const b=el('button','li','',d);el('b','',T('إزالة صورة الخلفية'),b);b.insertAdjacentHTML('beforeend',svg('trash'));b.onclick=()=>{S.del('bgimg');paint();drawPanel()}}}
 
 /* ===== الإيموجي والوجوه والرموز والزخرفة ===== */
@@ -842,6 +985,300 @@ function drawFind(){const R=$('res');R.textContent='';R.scrollLeft=0;const l=fq.
 function findBar(B){ib('go',T('رجوع'),()=>{closeFind();emoTab='emo';open_('emoji')},'tg');const b=el('div','fq','',B);b.innerHTML=svg('search');if(fq)el('b','',fq,b);el('u','','',b);if(!fq)el('span','',T('ابحث: ضحك، قلب، نار…'),b);
   ib('x',T('مسح'),()=>{if(fq){fq='';drawFind();drawBar()}else closeFind()},'tg')}
 
+/* ===== الأدوات: أزرار الشريط العلوي، يرتبها المستخدم بالسحب ===== */
+const TOOLS={
+  tr:{i:'tr',n:'ترجمة',can:()=>cfg.trOn&&!priv&&!raw,run:()=>trOpen()},
+  shot:{i:'pictr',n:'ترجمة صورة',can:()=>cfg.trOn&&!priv,run:()=>open_('pic')},
+  mic:{i:'mic',n:'المايك',can:()=>cfg.micOn&&!priv,run:()=>micOpen()},
+  clip:{i:'clip',n:'الحافظة',run:()=>open_('clip')},
+  phr:{i:'phr',n:'عبارات جاهزة',run:()=>open_('phr')},
+  emoji:{i:'emoji',n:'الإيموجي',run:()=>open_('emoji')},
+  set:{i:'tune',n:'إعدادات سريعة',run:()=>open_('set')},
+  theme:{i:'theme',n:'لون الكيبورد',run:()=>open_('theme')},
+  hand:{i:'hand',n:'يد واحدة',on:()=>Math.max(sz().l,sz().r)>=14,run:()=>{if(panel)open_('');oneHand()}},
+  deco:{i:'wand',n:'زخرفة',run:()=>{emoTab='deco';open_('emoji')}},
+  inc:{i:'mask',n:'وضع التخفي',on:()=>cfg.inc,run:()=>setInc(!cfg.inc)},
+  pick:{i:'kbd',n:'تغيير الكيبورد',run:()=>Android.picker()},
+  app:{i:'gear',n:'فتح التطبيق',run:()=>Android.openApp('')}};
+const BARDEF=['tr','shot','mic','clip','emoji','set'],BARMAX=6;
+const usable=id=>!TOOLS[id].can||TOOLS[id].can(),lit=id=>TOOLS[id].on&&TOOLS[id].on()?' on':'';
+function toolsLayout(){
+  const t=S.json('tools',null)||{},ok=x=>Array.isArray(x)?[...new Set(x)].filter(id=>own(TOOLS,id)):null;
+  const mine=ok(t.b),rest=ok(t.m)||[];
+  /* اللي مرتّب شريطه من قبل: زر ترجمة الصورة الجديد يطلع له بالشريط جنب الترجمة، مو مخبّى تحت */
+  if(mine&&!mine.includes('shot')&&!rest.includes('shot')){const i=mine.indexOf('tr');mine.splice(i<0?mine.length:i+1,0,'shot');
+    /* الشريط مليان: تنزل العبارات (مثل الترتيب الجديد)، وما نلمس الإعدادات */
+    while(mine.length>BARMAX){let k=mine.indexOf('phr');if(k<0)for(k=mine.length-1;k>0&&['set','tr','shot'].includes(mine[k]);k--);mine.splice(k,1)}}
+  const b=(mine||BARDEF).slice(0,BARMAX),m=rest.filter(x=>!b.includes(x));
+  for(const x in TOOLS)if(!b.includes(x)&&!m.includes(x))m.push(x);
+  return {b,m}}
+function setInc(on){cfg.inc=on;S.set('inc',on?1:0);toast(on?T('وضع التخفي شغال'):T('طفيت التخفي'));if(panel==='more')drawPanel();drawBar()}
+function toolBtn(id){const b=el('button','ib'+lit(id),'',$('bar'));b.innerHTML=svg(TOOLS[id].i);b.setAttribute('aria-label',T(TOOLS[id].n));tap(b,TOOLS[id].run,()=>open_('more'))}
+function moreBar(B){
+  toolsLayout().b.filter(usable).forEach(id=>draggable(el('button','ib mv'+lit(id),'',B),id));
+  ib('done',T('تم'),()=>open_(''),'tg on')}
+function morePanel(P){
+  el('p','mhint',T('اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.'),P);
+  const g=el('div','mg','',P);
+  toolsLayout().m.filter(usable).forEach(id=>{const b=el('button','mc'+lit(id),'',g);draggable(b,id);el('span','',T(TOOLS[id].n),b)});
+  const r=el('button','lk',T('رجّع الترتيب الأصلي'),P);r.onclick=()=>{buzz(8);S.del('tools');drawPanel();drawBar()}}
+
+let drag=null;
+function draggable(b,id){
+  b.dataset.id=id;b.innerHTML=svg(TOOLS[id].i);b.setAttribute('aria-label',T(TOOLS[id].n));
+  b.onpointerdown=e=>{if(drag)return;e.preventDefault();buzz(8);drag={id,el:b,p:e.pointerId,x:e.clientX,y:e.clientY,on:false,to:null};try{b.setPointerCapture(e.pointerId)}catch(x){}};
+  b.onpointermove=e=>{const d=drag;if(!d||d.el!==b||d.p!==e.pointerId)return;
+    if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<10)return;
+      d.on=true;buzz(20);b.classList.add('src');d.gh=el('div','ghost','',$('kb'));d.gh.innerHTML=svg(TOOLS[id].i);d.mk=el('i','dm','',$('kb'))}
+    const k=$('kb').getBoundingClientRect(),y=e.clientY-k.top;
+    d.gh.style.left=clamp(e.clientX-k.left-26,0,k.width-52)+'px';d.gh.style.top=(y<64?y+20:y-64)+'px';
+    aim(d,e.clientX,e.clientY)};
+  b.onpointerup=e=>{const d=drag;if(!d||d.el!==b||d.p!==e.pointerId)return;endDrag();
+    if(d.on){if(d.to){toolMove(d.id,d.to);buzz(20)}drawBar();if(panel==='more')drawPanel()}
+    else{const r=b.getBoundingClientRect();if(e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-12&&e.clientY<=r.bottom+12)TOOLS[id].run()}};
+  b.onpointercancel=()=>{if(drag&&drag.el===b){endDrag();drawBar()}};
+  b.onclick=e=>{if(e.detail===0)TOOLS[id].run()};b.oncontextmenu=e=>e.preventDefault()}
+function endDrag(){const d=drag;drag=null;if(!d)return;d.el.classList.remove('src');if(d.gh)d.gh.remove();if(d.mk)d.mk.remove();for(const x of document.querySelectorAll('.swp'))x.classList.remove('swp')}
+/* وين راح يوقع؟ فوق (الشريط) أو تحت (اللوحة)، وقبل أي زر */
+function aim(d,x,y){
+  const z=y<$('bar').getBoundingClientRect().bottom+16?'b':'m',box=z==='b'?$('bar'):$('panel').querySelector('.mg'),rtl=z==='m'&&UIS[UI][1]==='rtl';
+  for(const c of document.querySelectorAll('.swp'))c.classList.remove('swp');
+  d.mk.hidden=true;d.to=null;if(!box)return;
+  const cells=[...box.querySelectorAll('[data-id]')].filter(c=>c!==d.el),cx=c=>{const r=c.getBoundingClientRect();return r.left+r.width/2};
+  if(z==='b'&&!d.el.closest('#bar')&&cells.length>=BARMAX){ /* الشريط مليان: يتبادل مع الزر اللي فوقه */
+    const c=cells.reduce((a,c)=>Math.abs(cx(c)-x)<Math.abs(cx(a)-x)?c:a);c.classList.add('swp');d.to={z,swap:c.dataset.id};return}
+  let i=0;for(const c of cells){const r=c.getBoundingClientRect(),past=rtl?x<cx(c):x>cx(c);if(z==='b'?past:y>r.bottom||y>=r.top&&past)i++}
+  d.to={z,before:cells[i]?cells[i].dataset.id:null};
+  const ref=cells[i]||cells[cells.length-1];if(!ref)return;
+  const r=ref.getBoundingClientRect(),k=$('kb').getBoundingClientRect();
+  d.mk.hidden=false;d.mk.style.left=((!cells[i])!==rtl?r.right+1:r.left-4)-k.left+'px';d.mk.style.top=r.top-k.top+6+'px';d.mk.style.height=Math.max(20,r.height-12)+'px'}
+function toolMove(id,to){
+  const t=toolsLayout(),from=t.b.includes(id)?'b':'m',at=t[from].indexOf(id);
+  if(to.swap){t.b[t.b.indexOf(to.swap)]=id;t.m.splice(at,1,to.swap)}
+  else{t[from].splice(at,1);const l=t[to.z],i=to.before?l.indexOf(to.before):-1;l.splice(i<0?l.length:i,0,id);
+    /* الزر الطافي من الإعدادات ما يحجز مكان */
+    while(t.b.length>BARMAX){let j=t.b.findIndex(x=>x!==id&&!usable(x));if(j<0){j=t.b.length-1;if(t.b[j]===id)j--}t.m.unshift(t.b.splice(j,1)[0])}}
+  S.put('tools',t)}
+
+/* ===== طلبات لأندرويد: الجواب يرجع برقم الطلب ===== */
+let jobN=0;const jobs=new Map();
+function job(send,done){const id=++jobN;jobs.set(id,done);send(id)}
+function onJob(id,a,b){const f=jobs.get(id);if(f){jobs.delete(id);f(a,b)}}
+const parse_=(s,d)=>{try{const v=JSON.parse(s);return Array.isArray(v)?v:d}catch(e){return d}};
+
+/* ===== الترجمة =====
+   تكتب (أو تتكلم) بالمربع، والترجمة تنكتب بخانة التطبيق مباشرة. كلها داخل الجوال. */
+const GM='powered by Google Translate';
+const trH=()=>isLand()?54:78;
+const myLang=()=>{const m=S.get('trMine','');return TL[m]?m:TL[UI]?UI:'ar'};
+const needMsg=need=>T('تحتاج تنزّل {l} (حوالي 30 ميجا، مرة وحدة)',{l:need.map(trName).join(' + ')});
+function trFetch(need,done){let left=need.length,bad=false;need.forEach(l=>job(id=>Android.trGet(id,l),(a,e)=>{if(e)bad=true;if(!--left)done(!bad)}))}
+let tm=null,tmKeep=null,trT=0;
+function trOpen(o={}){
+  if(tm||priv||raw||PV||!cfg.trOn)return;
+  if(find)closeFind();if(panel)open_('');
+  const lay=TL[lastLetters]?lastLetters:'',f=S.get('trFrom',''),t=S.get('trTo','');
+  const from=o.from||lay||(TL[f]?f:'ar'),to=o.to&&o.to!==from?o.to:[t,f].find(x=>TL[x]&&x!==from)||(from==='en'?'ar':'en');
+  let text='';
+  /* باللعبة السطر كله لسه ما انرسل: ندخله بالمربع حتى ينترجم */
+  if(buf){if(cfg.fix){text=buf;Android.compose('')}else{Android.finish();ctx=(ctx+buf).slice(-2000)}buf=''}
+  stale=0;autoSp=false;undo=null;bar='auto';
+  tm={from,to,text,out:'',src:'',shown:'',stale:0,send:false,need:null,busy:false,err:''};
+  S.set('trFrom',from);S.set('trTo',to);
+  trLayout();layout();drawTr();drawBar();later();if(text)trSoon(0)}
+/* الترجمة تقلب لوحة الحروف مؤقتاً للغة اللي تكتب منها، ولما تتسكر نرجّع لوحتك */
+function trLayout(){const m=tm,f=m.from;if((f==='ar'||L[f])&&f!==lastLetters&&order().includes(f)){m.back=m.back||lastLetters;go(f,1)}}
+function trClose(){const m=tm;if(!m)return;if(mc&&mc.tr)micStop();tm=null;clearTimeout(trT);
+  if(m.shown){Android.finish();if(!cfg.fix)ctx=(ctx+m.shown).slice(-2000)}
+  else if(m.text){buf=m.text;show()} /* ما انترجم: اللي كتبه ما يضيع */
+  Android.trEnd();drawTr();layout();later();
+  if(m.back&&m.back!==lastLetters&&order().includes(m.back))go(m.back)}
+function drawTr(){
+  const B=$('trb'),m=tm;B.hidden=!m||!!panel;B.textContent='';if(!m||panel)return;
+  const live=mc&&mc.on&&mc.tr,a=el('div','src','',B);a.dir='auto';
+  if(m.text){el('span','',m.text,a);el('u','','',a)}else{el('u','','',a);el('span','ph',live?T('أسمعك... تكلم'):T('اكتب هنا وتنترجم'),a)}
+  a.scrollTop=a.scrollHeight;
+  const o=el('div','out','',B),say=(t,cls)=>el('span',cls,t,o),bad=mc&&mc.tr&&!mc.on&&MICERR[mc.state];
+  o.dir=UIS[UI][1];
+  if(m.need){say(m.err==='dl'?T('ما قدر ينزّلها. تأكد من النت'):needMsg(m.need),'note');tap(el('button','dl',T(m.err==='dl'?'جرّب مرة ثانية':'نزّلها'),o),trDownload)}
+  else if(m.busy)say(T('ينزّل اللغة... خلّ النت شغال'),'note');
+  else if(bad){say(T(bad),'note err');if(mc.state==='noperm')tap(el('button','dl',T('اسمح'),o),micAllow)}
+  else if(m.err)say(T('ما قدر يترجم'),'note err');
+  else{say(m.out,'pv').dir='auto';el('i','gm',GM,o)}}
+function trChanged(){const m=tm;if(!m)return;m.send=false;if(m.err!=='dl')m.err='';
+  if(!m.text){m.out=m.src='';clearTimeout(trT);trWrite('')}else if(!m.need&&!m.busy)trSoon(230);
+  drawTr();later()}
+function trSoon(ms){clearTimeout(trT);trT=setTimeout(trAsk,ms)}
+function trAsk(){const m=tm;if(!m||!m.text||m.busy)return;const text=m.text,from=m.from,to=m.to;
+  job(id=>Android.translate(id,from,to,text),(out,err)=>{
+    if(tm!==m||m.text!==text||m.from!==from||m.to!==to)return;
+    if(err){m.send=false;if(err.startsWith('need:'))m.need=err.slice(5).split(',');else m.err='x';drawTr();return}
+    m.need=null;m.err='';m.out=out;m.src=text;trWrite(out);drawTr();
+    if(m.send)trDoSend()})}
+function trWrite(out){const m=tm,s=convert(out);
+  if(m.stale){Android.recompose(m.stale,s);m.stale=0}else if(s!==m.shown)Android.compose(s);
+  m.shown=s}
+function trSend(){const m=tm;if(mc&&mc.tr&&mc.on)micStop();
+  if(!m.text){if(m.shown)Android.finish();Android.send();return trClear()}
+  if(m.src===m.text)return trDoSend();
+  if(m.need||m.busy){toast(T('نزّل اللغة أول'));return}
+  m.send=true;trSoon(0)}
+function trDoSend(){const m=tm;m.send=false;Android.finish();askAfter(m.out);Android.send();trClear()}
+function trClear(){const m=tm;if(!m)return;m.text=m.out=m.src=m.shown='';m.stale=0;m.send=false;clearTimeout(trT);ctx='';buf='';drawTr();later()}
+function trDownload(){const m=tm;if(!m||!m.need||m.busy)return;const need=m.need;m.need=null;m.err='';m.busy=true;drawTr();
+  trFetch(need,ok=>{if(tm!==m)return;m.busy=false;if(ok){if(m.text)trSoon(0)}else{m.need=need;m.err='dl'}drawTr()})}
+function trLangs(){const m=tm;m.out=m.src='';m.need=null;m.err='';m.busy=false;S.set('trFrom',m.from);S.set('trTo',m.to);
+  trLayout();
+  drawTr();drawBar();if(m.text)trSoon(0);else trWrite('')}
+function trSwap(){const m=tm;[m.from,m.to]=[m.to,m.from];trLangs()}
+/* غيّر لغة الكتابة والمربع فاضي: تصير هي لغة المصدر */
+function trFollow(){const m=tm,p=lastLetters;if(!m||m.text||!TL[p]||p===m.from)return;if(m.to===p)m.to=m.from;m.from=p;trLangs()}
+function trBar(B){
+  const w=el('div','trh','',B);w.dir=UIS[UI][1];
+  const btn=(cls,label,fn)=>{const b=el('button',cls,'',w);b.setAttribute('aria-label',label);return tap(b,fn)};
+  btn('ib tg',T('إغلاق الترجمة'),trClose).innerHTML=svg('x');
+  el('span','',trName(tm.from),btn('lg',T('من'),()=>trPick('from')));
+  btn('ib tg',T('بدّل اللغتين'),trSwap).innerHTML=svg('swap');
+  el('span','',trName(tm.to),btn('lg',T('إلى'),()=>trPick('to')));
+  btn('ib tg',T('ترجمة صورة'),()=>{trClose();open_('pic')}).innerHTML=svg('pictr');
+  if(cfg.micOn)btn('ib tg'+(mc&&mc.on&&mc.tr?' on':''),T('المايك'),micToggle).innerHTML=svg('mic')}
+let pickFor='from';
+function trPick(w){pickFor=w;open_('trl')}
+function trSet(x){const m=tm||rx;if(!m)return;const other=pickFor==='from'?'to':'from';
+  if(m[other]===x)m[other]=m[pickFor];m[pickFor]=x;
+  S.put('trRec',[x,...(S.json('trRec',[])||[]).filter(y=>y!==x&&TL[y])].slice(0,4));
+  if(m===tm){open_('');trLangs()}else{if(pickFor==='to')S.set('trMine',x);open_('rx');rxRun()}}
+function trlPanel(P){
+  const m=tm||rx;if(!m)return;
+  const cur=m[pickFor],rec=(S.json('trRec',[])||[]).filter(x=>TL[x]);
+  const all=Object.keys(TL).sort((a,b)=>trName(a).localeCompare(trName(b),UI));
+  const list=(title,ids)=>{el('h3','',title,P);const c=el('div','card','',P);ids.forEach(x=>{const b=el('button','li'+(x===cur?' sel':''),'',c),n=el('b','',trName(x),b);if(TL[x]!==trName(x))el('small','',TL[x],n);
+    el('span','have','',b).dataset.l=x;b.onclick=()=>{buzz(8);trSet(x)}})};
+  if(rec.length)list(T('اللي تستخدمها'),rec);
+  list(T('كل اللغات'),all);
+  job(id=>Android.trModels(id),s=>{const have=parse_(s,[]).concat('en');for(const d of P.querySelectorAll('.have'))d.innerHTML=have.includes(d.dataset.l)?'':svg('load')})}
+
+/* ===== ترجمة رسالة الشخص (من المنسوخ أو من السكرين) ===== */
+let rx=null;
+const rxNew=(text,shot)=>({text,shot,lines:shot?[]:null,from:'',to:'',out:[],need:null,busy:false,err:'',wait:true,latn:false,run:0});
+function rxOpen(text){rx=rxNew(text.slice(0,3000));open_('rx');rxDetect()}
+function rxShot(shot){const m=rx=rxNew('',shot);open_('rx');rxRead(m,0)}
+/* أداة القراءة تنزل أول مرة من خدمات Google Play: نعيد المحاولة لحالنا لين توصل */
+function rxRead(m,n){job(id=>Android.ocr(id,m.shot),(s,e)=>{if(rx!==m)return;
+    if(e==='wait'&&n<24){m.err='ocrwait';drawRx();setTimeout(()=>{if(rx===m)rxRead(m,n+1)},5000);return}
+    if(e){m.wait=false;m.err=e==='wait'?'ocrfail':'ocr';return drawRx()}
+    m.err='';m.lines=parse_(s,[]).filter(x=>/\p{L}{2}/u.test(x)).slice(0,30);
+    if(!m.lines.length){m.wait=false;m.err='none';return drawRx()}
+    m.text=m.lines.join('\n');rxDetect()})}
+function rxDetect(){const m=rx;job(id=>Android.identify(id,m.text.slice(0,500)),tag=>{if(rx!==m)return;
+  const c=String(tag).split('-')[0],code={iw:'he',fil:'tl',nb:'no'}[c]||c;
+  m.latn=/-Latn$/.test(tag);m.from=!m.latn&&TL[code]?code:'';
+  if(!m.from&&m.shot){m.from='en';m.latn=false} /* كتابة الألعاب غالباً إنجليزي */
+  const mine=myLang();m.to=m.from===mine?[S.get('trTo',''),'en','ar'].find(x=>TL[x]&&x!==mine):mine;
+  rxRun()})}
+function rxRun(){const m=rx;if(!m)return;if(!m.from||!m.to){m.wait=false;return drawRx()}
+  const lines=m.lines||[m.text],from=m.from,to=m.to,run=++m.run;
+  m.need=null;m.err='';m.out=[];m.wait=true;drawRx();
+  const after=i=>{if(i+1<lines.length){if(i%4===3)drawRx();next(i+1)}else{m.wait=false;drawRx()}};
+  const next=i=>{if(from===to){m.out[i]=lines[i];return after(i)}
+    job(id=>Android.translate(id,from,to,lines[i]),(out,err)=>{if(rx!==m||m.run!==run)return;
+      if(err){m.wait=false;if(err.startsWith('need:'))m.need=err.slice(5).split(',');else m.err='x';return drawRx()}
+      m.out[i]=out;after(i)})};
+  next(0)}
+function rxDownload(){const m=rx;if(!m||!m.need||m.busy)return;const need=m.need;m.need=null;m.err='';m.busy=true;drawRx();
+  trFetch(need,ok=>{if(rx!==m)return;m.busy=false;if(ok)rxRun();else{m.need=need;m.err='dl';drawRx()}})}
+function drawRx(){if(panel!=='rx')return;const P=$('panel'),y=P.scrollTop;drawPanel();P.scrollTop=y}
+function rxReply(){const m=rx,mine=myLang();rx=null;open_('');if((mine==='ar'||L[mine])&&order().includes(mine))go(mine);trOpen({from:mine,to:m.from===mine?'':m.from})}
+function rxCopy(s){Android.copy(s);toast(T('انتسخت'))}
+function rxPanel(P){const m=rx;if(!m)return;
+  const h=el('div','rxl','',P),pick=(k,t)=>{const b=el('button','lg',t,h);b.onclick=()=>{buzz(8);pickFor=k;open_('trl')}};
+  pick('from',m.from?trName(m.from):T('أي لغة؟'));h.insertAdjacentHTML('beforeend',svg(UIS[UI][1]==='rtl'?'go':'back'));pick('to',trName(m.to||myLang()));
+  if(m.shot&&!m.lines.length){el('div','empty',m.err==='ocrwait'?T('أداة قراءة الصور تنزل أول مرة. خلّ النت شغال وانتظر'):m.err==='ocrfail'?T('ما قدرت أنزّل أداة القراءة. تأكد من النت وجرّب مرة ثانية'):m.err==='none'?T('ما لقيت كتابة أقدر أقراها (يقرأ الحروف اللاتينية بس)'):m.err?T('ما قدر يقرأ السكرين'):T('يقرأ السكرين...'),P);
+    if(m.err&&m.err!=='ocrwait'){const b=el('button','lk',T('جرّب مرة ثانية'),P);b.onclick=()=>{buzz(8);rxShot(m.shot)}}return}
+  if(!m.shot)el('div','card rxo',m.text,P).dir='auto';
+  const msg=m.need?(m.err==='dl'?T('ما قدر ينزّلها. تأكد من النت'):needMsg(m.need)):m.busy?T('ينزّل اللغة... خلّ النت شغال'):m.latn?T('هذا مكتوب فرانكو (عربي بحروف إنجليزية)، وما أقدر أترجمه'):!m.from&&!m.wait?T('ما عرفت لغته. اختارها من فوق'):m.err?T('ما قدر يترجم'):'';
+  if(msg){const c=el('div','card rxm','',P);el('span','',msg,c);if(m.need){const b=el('button','dl',T(m.err==='dl'?'جرّب مرة ثانية':'نزّلها'),c);b.onclick=()=>{buzz(8);rxDownload()}}}
+  if(m.shot)m.lines.forEach((x,i)=>{const r=el('button','pair','',P);el('small','',x,r).dir='auto';el('b','',m.out[i]||(m.wait?'…':''),r).dir='auto';r.onclick=()=>{if(m.out[i]){buzz(8);rxCopy(m.out[i])}}});
+  else if(m.out[0])el('div','card rxt',m.out[0],P).dir='auto';else if(m.wait&&!msg)el('div','empty',T('يترجم...'),P);
+  if(m.out.length&&!m.wait){const b=el('div','rxb','',P),c=el('button','',T('انسخ الترجمة'),b);c.onclick=()=>{buzz(8);rxCopy(m.out.filter(Boolean).join('\n'))};
+    const r=el('button','hi',T('رد عليه'),b);r.onclick=()=>{buzz(8);rxReply()};
+    const g=el('button','gmk',GM,P);g.onclick=()=>Android.gt()}}
+
+/* ===== ترجمة صورة: لوحة ثابتة من زرها بالشريط ===== */
+function picPanel(P){
+  const st=Android.shotsState();
+  if(st==='on'){let sh=[];try{sh=JSON.parse(Android.shots(8,0)||'[]')}catch(e){}
+    if(sh.length){el('h3','',T('اضغط على الصورة حتى تترجمها'),P);const r=el('div','sh big','',P);
+      sh.forEach(s=>{const b=el('button','im','',el('div','','',r)),i=el('img','','',b);i.src=s.th;i.alt='';b.setAttribute('aria-label',T('ترجم'));b.onclick=()=>{buzz(8);S.set('shotSeen',s.id);if(fresh&&fresh.id===s.id)setFresh(null);rxShot(s.id)}})}
+    else el('div','empty',T('خذ سكرين شوت للعبة وارجع هنا، يطلع لك على طول'),P)}
+  else{const c=el('div','card rxm','',P);el('span','',T(st==='part'?'سمحت لصور محددة بس، فالسكرينات الجديدة ما توصلني. خلّها كل الصور':'حتى تطلع السكرينات هنا أول ما تاخذها، فعّلها مرة وحدة'),c);
+    const b=el('button','dl',T('فعّل السكرينات'),c);b.onclick=()=>{buzz(8);Android.openApp('shots')}}
+  const g=el('button','li pick','',el('div','card','',P));el('b','',T('اختار صورة من المعرض'),g);g.insertAdjacentHTML('beforeend',svg('img'));g.onclick=()=>{buzz(8);Android.pickImage()};
+  el('p','mhint',T('يقرأ الإنكليزي والحروف اللاتينية من الصور، ما يقرأ العربي'),P)}
+
+/* ===== المايك: الكلام يصير كتابة (بخدمة الجوال نفسه) ===== */
+let mc=null,micPick=null,micAgain=null;
+const STT={en:'en-US',tr:'tr-TR',fr:'fr-FR',de:'de-DE',es:'es-ES',ru:'ru-RU',fa:'fa-IR',ckb:'ckb-IQ',az:'az-AZ',it:'it-IT',pt:'pt-BR',id:'id-ID',nl:'nl-NL',sv:'sv-SE',pl:'pl-PL',uk:'uk-UA',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR',hi:'hi-IN',ur:'ur-PK',he:'he-IL'};
+const sttTag=l=>l==='ar'?arTag():STT[l]||l;
+const MICERR={nothing:'ما سمعت شي. اضغط المايك وجرّب',noperm:'الكيبورد يحتاج إذن المايك',nosvc:'جوالك ما فيه خدمة تحويل الكلام. ثبّت تطبيق Google أو حدّثه',net:'المايك يحتاج نت',lang:'هذي اللغة مو متوفرة بالمايك على جوالك',err:'ما اشتغل المايك، جرّب مرة ثانية'};
+const micLang=()=>tm?sttTag(tm.from):micPick&&micPick.k===lastLetters?micPick.tag:sttTag(lastLetters);
+const joinSay=(a,b,sep)=>a?a+(/\s$/.test(a)?'':' ')+b:(sep||'')+b;
+function micOpen(){if(priv||PV||!cfg.micOn)return;if(tm){if(panel)open_('');return micToggle()}
+  if(find)closeFind();open_('mic');micStart()}
+function micStart(){if(mc&&mc.on)micStop();
+  mc={on:true,state:'wait',tr:!!tm,lang:micLang(),part:'',base:tm?tm.text:buf,sep:!tm&&!buf&&full()&&!/\s$/.test(full())?' ':''};
+  Android.micStart(mc.lang);micDraw()}
+function micToggle(){if(mc&&mc.on){Android.micDone();mc.state='think';micDraw()}else micStart()}
+function micStop(){const m=mc;if(!m||!m.on)return;m.on=false;m.state='';Android.micStop();const p=m.part;m.part='';if(p)micPut(m,p,true);micDraw()}
+function micPut(m,text,final){
+  if(m.tr){if(tm){tm.text=joinSay(m.base,text);trChanged()}return}
+  const s=joinSay(m.base,text,m.sep);
+  if(final){buf=s;autoSp=false;undo=null;bar='auto';show()}else Android.compose(convert(s))}
+function onMic(k,d){const m=mc;if(!m)return;
+  if(k==='rms'){const b=document.querySelector('.micb');if(b)b.style.setProperty('--lv',clamp((+d+2)/10,0,1));return}
+  if(!m.on)return;
+  if(k==='noperm'){m.on=false;m.state='noperm'}
+  else if(k==='ready')m.state='listen';
+  else if(k==='think')m.state='think';
+  else if(k==='partial'){if(!d)return;m.part=d;micPut(m,d,false)}
+  else if(k==='final'){m.on=false;const t=d||m.part;m.part='';if(t){m.state='';micPut(m,t,true)}else m.state='nothing'}
+  else{m.on=false;m.state=k==='none'?'nosvc':d==='9'?'noperm':d==='6'||d==='7'?'nothing':d==='1'||d==='2'?'net':d==='12'||d==='13'?'lang':'err';
+    const p=m.part;m.part='';if(p){micPut(m,p,true);m.state=''}}
+  micDraw()}
+function micDraw(){if(panel==='mic')drawPanel();else if(tm&&!panel){drawTr();drawBar()}}
+function micAllow(){micAgain={pkg:app.pkg,t:Date.now()};Android.micAllow()}
+function micPanel(P){P.style.paddingBottom='0';
+  const m=mc||{on:false,state:'',lang:micLang(),part:''},w=el('div','micp','',P),c=el('div','micw','',w);
+  const l=el('button','lg',sttName(m.lang),c);l.onclick=()=>{buzz(8);micStop();open_('micl')};
+  const b=el('button','micb'+(m.on?' live':''),'',c);b.innerHTML=svg(m.on?'stop':'mic');b.setAttribute('aria-label',m.on?T('وقف'):T('تكلم'));b.onclick=()=>{buzz(10);micToggle()};
+  const bad=MICERR[m.state];
+  el('p','mst'+(bad?' err':''),bad?T(bad):!m.on?T('اضغط المايك وتكلم'):m.state==='listen'?T('أسمعك... تكلم'):T('لحظة...'),c);
+  if(m.state==='noperm'){const a=el('button','dl',T('اسمح'),c);a.onclick=()=>{buzz(8);micAllow()}}else if(m.part)el('p','mpv',m.part,c).dir='auto';
+  const r=el('div','micr','',w),key=(cls,name)=>{const k=el('button','key fn '+cls,'',r);k.setAttribute('aria-label',name);return k};
+  const x=key('',T('حذف'));x.innerHTML=svg('del');let a,iv;const stop=()=>{clearTimeout(a);clearInterval(iv)};
+  x.onpointerdown=e=>{e.preventDefault();stop();if(mc&&mc.on)return micStop();buzz(16);back();a=setTimeout(()=>{iv=setInterval(()=>{if(!x.isConnected)return stop();back()},70)},400)};
+  x.onpointerup=x.onpointerleave=x.onpointercancel=stop;x.onclick=e=>{if(e.detail===0)back()};
+  const s=key('sp',T('مسافة'));s.textContent=name();s.onclick=()=>{buzz(8);micStop();type(' ')};
+  const g=key('send',T('إرسال'));g.innerHTML=svg(act);g.onclick=()=>{buzz(8);micStop();send()}}
+function miclPanel(P){
+  const cur=micLang(),list=(t,tags)=>{el('h3','',t,P);const c=el('div','card','',P);tags.forEach(tag=>{const b=el('button','li'+(tag===cur?' sel':''),'',c);el('b','',sttName(tag),b);
+    b.onclick=()=>{buzz(8);micPick={k:lastLetters,tag};if(tag.startsWith('ar-'))S.set('sttAr',tag);open_('mic');micStart()}})};
+  const other=[...new Set([...order(),'en','tr','fa','ur','hi','fr','de','es','ru'].filter(x=>x!=='ar').map(sttTag))];
+  list(T('العربية'),ARS);list(T('لغات ثانية'),other)}
+
+/* ===== لما ينفتح الكيبورد أو يتسكر ===== */
+function toolsReset(again){endDrag();
+  if(again){if(tm){tm.text=tm.out=tm.src=tm.shown='';tm.stale=0;tm.send=false;clearTimeout(trT)}return}
+  if(mc){if(mc.on)Android.micStop();mc=null}
+  if(tm){tm=null;clearTimeout(trT);Android.trEnd()}rx=null}
+function toolsHide(){
+  /* اللعبة تسكر الكيبورد بعد كل رسالة: نتذكر وضع الترجمة ونرجعه */
+  if(tm)tmKeep={pkg:app.pkg,t:Date.now(),from:tm.from,to:tm.to};
+  toolsReset(false);drawTr()}
+function toolsBack(){drawTr();
+  if(!tm&&!panel&&tmKeep&&tmKeep.pkg===app.pkg&&Date.now()-tmKeep.t<180000){const k=tmKeep;tmKeep=null;trOpen({from:k.from,to:k.to})}
+  if(micAgain&&micAgain.pkg===app.pkg&&Date.now()-micAgain.t<60000){micAgain=null;if(!tm)micOpen()}}
+
 /* ===== تغيير الحجم بالسحب ===== */
 function startResize(){if(panel)open_('');resizing=true;layout();drawResize()}
 function endResize(){resizing=false;$('rz').hidden=true;saveSize();layout();draw()}
@@ -867,40 +1304,50 @@ const latin=()=>L[lastLetters]&&!CASELESS[lastLetters]&&!/^(ru|uk)$/.test(lastLe
 function startPage(){const s=S.get('lastLang','ar');lastLetters=order().includes(s)?s:order()[0];
   if(kind==='num'||kind==='phone')return 'np';if(kind==='email'||kind==='url'||priv&&kind!=='num')return lastLetters=latin();return lastLetters}
 function onOpen(o){ /* ينادى كل ما ينفتح الكيبورد أو تدور الشاشة، بدون إعادة تحميل */
-  o=o||{};if(o.w>0&&o.h>0)scr={w:o.w,h:o.h};
-  root.classList.remove('off');
-  if(resizing){resizing=false;$('rz').hidden=true}
-  stopAll();closeVar();soft=!!o.soft;
-  const was=app.pkg+'|'+kind+'|'+priv;
+  o=o||{};
+  const was=app.pkg+'|'+kind+'|'+priv,look0=[act,raw,canImg,soft,scr.w,scr.h].join();
+  if(o.w>0&&o.h>0)scr={w:o.w,h:o.h};
+  soft=!!o.soft;
   if(o.pkg!==undefined)app={pkg:o.pkg,name:o.name||'',game:!!o.game};
   if(!o.keep){act=ACTS[o.act]||'enter';priv=!!o.priv;kind=o.kind||'';raw=!!o.raw;canImg=!!o.img}
+  /* التطبيق أعاد تشغيل الخانة وأنت تكتب وما تغيّر شكلها: ما نعيد رسم الكيبورد، حتى ما يتهنج ولا تضيع ضغطتك */
+  if(o.re&&!o.keep&&was===app.pkg+'|'+kind+'|'+priv&&look0===[act,raw,canImg,soft,scr.w,scr.h].join()&&!resizing&&!root.classList.contains('off')){
+    toolsReset(true);loadCfg();buf='';ctx='';stale=0;autoSp=false;bar='auto';undo=null;wiped='';drawTr();later();return}
+  root.classList.remove('off');
+  if(resizing){resizing=false;$('rz').hidden=true}
+  stopAll();closeVar();endDrag();
   loadCfg();lastTotal=0;
   if(!o.keep){
+    toolsReset(o.re&&was===app.pkg+'|'+kind+'|'+priv);
     buf='';ctx='';stale=0;autoSp=false;bar='auto';undo=null;wiped='';
     if(!(o.re&&was===app.pkg+'|'+kind+'|'+priv)){panel='';find=false;shift=0;capped=false;page=startPage();$('panel').hidden=true;$('res').hidden=true;$('k').hidden=false}
     clips=S.json('clips',[]);pins=S.json('pins',[]);
     if(!saveT){U=S.json('user',{});B=S.json('pairs',{});ST=S.json('stats',{t:0,s:0,d:{}})}
     setTimeout(()=>{const f=fresh;pullClip();pullShot();if(fresh!==f)later();if(cfg.snd)sound()},0)
   }else if((page==='ar'||L[page])&&!order().includes(page)&&kind===''&&!priv)page=lastLetters=order()[0];
-  layout();draw();if(panel)drawPanel();dict(curLang());if(!o.keep)sign()}
+  layout();draw();if(panel)drawPanel();dict(curLang());if(!o.keep){sign();toolsBack();onPicked()}else drawTr()}
+/* رجع من المعرض ومعه صورة: نترجمها على طول */
+function onPicked(){if(PV||priv||!cfg.trOn)return;const id=Android.pickedShot();if(id)rxShot(id)}
 /* النص اللي قبل المؤشر، يوصل بعد الفتح بلحظة */
-function onAround(b){if(cfg.fix||buf||raw)return;ctx=b.slice(-2000);later()}
+function onAround(b){if(cfg.fix||buf||raw||tm)return;ctx=b.slice(-2000);later()}
 /* التطبيق أعاد تشغيل نفس الخانة: نشوف هل اللي كتبناه لسه موجود */
 function onRestart(b){
+  if(tm){if(tm.shown){const n=tail(b,tm.shown);if(n>=0)tm.stale=n;else if(!b)trClear();else tm.shown=''}return}
   if(!buf){if(!cfg.fix)ctx=b.slice(-2000);else if(!b)ctx='';stale=0;later();return}
   const s=convert(buf);
   if(!b)return clearLine();
-  if(b.endsWith(s)){stale=s.length;if(!cfg.fix)ctx=b.slice(0,-s.length).slice(-2000)}else{buf='';ctx=cfg.fix?'':b.slice(-2000);stale=0}
+  const n=tail(b,s);
+  if(n>=0){stale=n;if(!cfg.fix)ctx=b.slice(0,-n).slice(-2000)}else{buf='';ctx=cfg.fix?'':b.slice(-2000);stale=0}
   later()}
 /* الخانة فضت من برا (أرسلت الرسالة من زر اللعبة) */
-function onCleared(){if(buf||ctx)clearLine()}
+function onCleared(){if(tm){if(tm.shown)trClear();return}if(buf||ctx)clearLine()}
 /* توقيع الصانع: يطلع على زر المسافة أول مرة ينفتح الكيبورد كل يوم */
 let signT=0;
 function sign(){const d=dayKey();if(S.get('sign','')===d)return;S.set('sign',d);signT=Date.now()+2600;paintSign();setTimeout(()=>{signT=0;const k=keys.find(x=>x.cls==='space');if(k)k.el.textContent=k.label},2600)}
 function paintSign(){const k=keys.find(x=>x.cls==='space');if(!k||Date.now()>signT)return;k.el.textContent='';const g=el('span','sig',T('من صنع')+' ',k.el);el('b','',MN[0],g)}
-function onHide(){stopAll();saveUser(true);buf='';ctx='';stale=0;if(resizing)endResize();if(ac&&ac.state==='running')ac.suspend();root.classList.add('off')}
-addEventListener('blur',stopAll);
-function redraw(){loadCfg();layout();if(!panel)draw();else drawBar()}
+function onHide(){stopAll();toolsHide();saveUser(true);buf='';ctx='';stale=0;if(resizing)endResize();if(ac&&ac.state==='running')ac.suspend();root.classList.add('off')}
+addEventListener('blur',stopAll);addEventListener('resize',()=>{rects=null});
+function redraw(){loadCfg();if(tm&&!cfg.trOn)trClose();if(mc&&!cfg.micOn)micStop();layout();if(!panel)draw();else drawBar();drawTr()}
 let stT=0;addEventListener('storage',e=>{if(/^(user|pairs|stats|clips|pins|fresh|last|rec|ec_|acct|sign|lastLang|shotSeen)/.test(e.key||''))return;
   if(e.key==='ui'&&own(UIS,e.newValue||'')){UI=e.newValue;setDir();if(UI!=='ar'){script('l/'+UI+'.js',redraw);return}}
   clearTimeout(stT);stT=setTimeout(redraw,PV?20:120)});

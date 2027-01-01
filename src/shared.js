@@ -1,7 +1,7 @@
 'use strict';
 /* ===== مشترك بين صفحة الكيبورد وصفحة التطبيق ===== */
 if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-const VER='3.0';
+const VER='3.1';
 const MAKER={n:'خيال',r:'كرار',role:'OWNER',u:'https://github.com/karrar618',site:'https://karrar618.github.io/keyboard/'};
 const $=i=>document.getElementById(i),root=document.documentElement;
 const S={get(n,d){try{const v=localStorage.getItem(n);return v===null?d:v}catch(e){return d}},
@@ -25,6 +25,21 @@ const MN=/^(ar|fa|ckb)$/.test(UI)?[MAKER.n,MAKER.r]:['Khayal','Karrar'];
 /* ===== لغات الكتابة ===== */
 const L={tr:['Türkçe','qwertyuıopğü asdfghjklşi zxcvbnmöç'],en:['English','qwertyuiop asdfghjkl zxcvbnm'],fr:['Français','azertyuiop qsdfghjklm wxcvbnéèà'],de:['Deutsch','qwertzuiopü asdfghjklöä yxcvbnmß'],es:['Español','qwertyuiop asdfghjklñ zxcvbnm'],ru:['Русский','йцукенгшщзх фывапролджэ ячсмитьбю'],fa:['فارسی','ضصثقفغعهخحجچ شسیبلاتنمکگ ظطزرذدپوژ'],ckb:['کوردی','قوەرتیئحۆپ ئاسدفگهژکلڵ زخجچۆڤبنمێ'],az:['Azərbaycanca','qüertyuiopöğ asdfghjklıə zxcvbnmçş'],it:['Italiano','qwertyuiop asdfghjkl zxcvbnm'],pt:['Português','qwertyuiop asdfghjklç zxcvbnm'],id:['Indonesia','qwertyuiop asdfghjkl zxcvbnm'],nl:['Nederlands','qwertyuiop asdfghjkl zxcvbnm'],sv:['Svenska','qwertyuiopå asdfghjklöä zxcvbnm'],pl:['Polski','qwertyuiop asdfghjkl zxcvbnm'],uk:['Українська','йцукенгшщзхї фівапролджє ячсмитьбюґ']};
 const LN={ar:'العربية',tr:'التركية',en:'الإنجليزية',fr:'الفرنسية',de:'الألمانية',es:'الإسبانية',ru:'الروسية',fa:'الفارسية',ckb:'الكردية (سوراني)',az:'الأذرية',it:'الإيطالية',pt:'البرتغالية',id:'الإندونيسية',nl:'الهولندية',sv:'السويدية',pl:'البولندية',uk:'الأوكرانية'};
+/* لغات الترجمة (ML Kit من Google): الرمز ← اسم اللغة بلغتها */
+const TL={ar:'العربية',en:'English',tr:'Türkçe',fa:'فارسی',ur:'اردو',fr:'Français',de:'Deutsch',es:'Español',ru:'Русский',it:'Italiano',pt:'Português',id:'Indonesia',hi:'हिन्दी',bn:'বাংলা',zh:'中文',ja:'日本語',ko:'한국어',nl:'Nederlands',pl:'Polski',uk:'Українська',sv:'Svenska',he:'עברית',el:'Ελληνικά',th:'ไทย',vi:'Tiếng Việt',ms:'Melayu',tl:'Filipino',ta:'தமிழ்',te:'తెలుగు',mr:'मराठी',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',ka:'ქართული',sw:'Kiswahili',af:'Afrikaans',sq:'Shqip',be:'Беларуская',bg:'Български',ca:'Català',hr:'Hrvatski',cs:'Čeština',da:'Dansk',eo:'Esperanto',et:'Eesti',fi:'Suomi',gl:'Galego',ht:'Kreyòl ayisyen',hu:'Magyar',is:'Íslenska',ga:'Gaeilge',lv:'Latviešu',lt:'Lietuvių',mk:'Македонски',mt:'Malti',no:'Norsk',ro:'Română',sk:'Slovenčina',sl:'Slovenščina',cy:'Cymraeg'};
+let _dn=null,_dnl='';
+/* اسم اللغة بلغة التطبيق */
+function trName(c){if(_dnl!==UI){_dnl=UI;try{_dn=new Intl.DisplayNames(UI==='ar'?['ar']:[UI,'ar'],{type:'language'})}catch(e){_dn=null}}
+  let n='';try{n=_dn?_dn.of(c):''}catch(e){}return n&&n!==c?n:TL[c]||c}
+/* الجوال الضعيف: بدون حركات ولا إضاءة. تلقائي على حسب ذاكرة الجوال، والمستخدم يقدر يغيّره */
+const WEAK=(()=>{try{const a=self.App||self.Android;return !!(a&&a.weak&&a.weak())}catch(e){return false}})();
+const lite=()=>{const v=S.get('lite','');return v?v==='1':WEAK};
+/* لهجات المايك العربية */
+/* تطبيقات تعرض العربي صح بنفسها: ما ينقلب فيها الكلام مهما صار، حتى لو انضغط المفتاح بالغلط */
+const SOCIAL=/^(com\.instagram\.|com\.whatsapp(\.|$)|org\.telegram\.|org\.thunderdog\.challegram|com\.facebook\.(katana|lite|orca|mlite)$|com\.snapchat\.android$|com\.zhiliaoapp\.musically|com\.ss\.android\.ugc\.trill|com\.twitter\.android$|com\.discord$|com\.google\.android\.(youtube|gm|apps\.messaging|googlequicksearchbox)$|com\.samsung\.android\.messaging$|com\.android\.mms$|com\.viber\.voip$|org\.thoughtcrime\.securesms$|com\.imo\.android\.imoim|com\.reddit\.frontpage$|com\.linkedin\.android$)/;
+const ARS='IQ SA KW AE QA BH OM YE JO SY LB PS EG SD LY TN DZ MA'.split(' ').map(r=>'ar-'+r);
+const arTag=()=>{const s=S.get('sttAr','');return ARS.includes(s)?s:ARS.find(x=>(navigator.language||'').startsWith(x))||'ar-SA'};
+function sttName(tag){const [l,r]=tag.split('-');let n=l==='ckb'?'کوردی':trName(l);if(l==='ar'&&r){let c=r;try{c=new Intl.DisplayNames([UI==='ckb'?'ar':UI],{type:'region',style:'short'}).of(r)}catch(e){}n+=' ('+c.replace('المملكة العربية السعودية','السعودية').replace('الإمارات العربية المتحدة','الإمارات')+')'}return n}
 const AR={'':['ضصثقفغعهخحج','شسيبلاتنمكة','ذءرزظطؤودى⌫'],abc:['ابتثجحخدذرز','سشصضطظعغفقك','لمنهويةىءؤ⌫'],alt:['ضصثقفغعهخحج','شسيبلاتنمكط','ذءؤرىةوزظد⌫']};
 const CASELESS={fa:1,ckb:1};
 const PHR=[T('السلام عليكم'),T('هلا شباب'),T('يلا نبدأ'),T('انتظروني شوي'),T('وين انتم؟'),T('تعالوا عندي'),T('لعبة حلوة، شكرا'),T('أشوفكم بعدين')];
@@ -74,6 +89,7 @@ bell:'<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21.300h4"/>',
 lock:'<rect x="5" y="10.500" width="14" height="10" rx="3"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500V17"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/>',
 key:'<circle cx="8" cy="15.500" r="4.200"/><path d="m11 12.500 9-9M16.500 7l3 3M13.500 10l2 2"/>',
+play:'<path d="M8 5.500v13l10-6.500z"/>',
 cam:'<path d="M4 8.500h3l1.800-3h6.400l1.800 3h3a1.500 1.500 0 0 1 1.500 1.500v8.500A1.500 1.500 0 0 1 20 20H4a1.500 1.500 0 0 1-1.500-1.500V10A1.500 1.500 0 0 1 4 8.500z"/><circle cx="12" cy="13.800" r="3.500"/>',
 bag:'<path d="M5.200 8h13.600l1.200 11a1.500 1.500 0 0 1-1.500 1.600h-13A1.500 1.500 0 0 1 4 19zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/>',
 tasks:'<path d="M11 6.500h9M11 12h9M11 17.500h9M4 6.500l1.300 1.300L7.600 5.300M4 12l1.300 1.300 2.300-2.500M4 17.500l1.300 1.300 2.300-2.500"/>',
@@ -84,6 +100,7 @@ stats:'<path d="M5 20v-7M12 20V5M19 20V10"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.200 2"/>',
 clip:'<rect x="5" y="4.500" width="14" height="16.500" rx="3"/><rect x="9" y="2.500" width="6" height="4" rx="1.500"/><path d="M9 11.500h6M9 15.500h4"/>',
 img:'<rect x="3" y="4.500" width="18" height="15" rx="3"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="m4 17.500 5-4.500 3.500 3 3-2.500 4.500 4"/>',
+pictr:'<path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M8.500 16.500 12 7.500l3.500 9M9.800 13.500h4.400"/>',
 shot:'<path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16"/><rect x="8" y="8" width="8" height="8" rx="1.800"/>',
 game:'<path d="M7.500 7.500h9a5 5 0 0 1 5 5.300c-.2 3.400-1.300 5-2.700 5-1.800 0-2.300-2.700-4-2.700H9.200c-1.700 0-2.200 2.700-4 2.700-1.400 0-2.500-1.600-2.700-5a5 5 0 0 1 5-5.300zM8 10v3M6.500 11.500h3M15.500 10.500v.01M17.500 12.500v.01"/>',
 size:'<rect x="3" y="12" width="18" height="8.500" rx="2.500"/><path d="M12 9V3M9.500 5.200 12 2.700l2.500 2.500M7 16.200h10"/>',
@@ -120,7 +137,10 @@ copy:'<rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.
 nowifi:'<path d="m3 3 18 18M8.500 15.500a5 5 0 0 1 7 0M5.500 12.300a9 9 0 0 1 3.300-2M18.500 12.300A9.200 9.200 0 0 0 13 9.600M2.500 8.800a14 14 0 0 1 3.600-2.300M21.500 8.800A13.800 13.800 0 0 0 10.500 5M12 19v.01"/>',
 phr:'<path d="M5 4.500h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-7l-4.500 3.500V17H5a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2z"/><path d="m12.800 7-3 4h4.400l-3 4"/>',
 talk:'<path d="M5 4.500h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-7l-4.500 3.500V17H5a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2zM8 9h8M8 12.500h5"/>',
-x:'<path d="m7 7 10 10M17 7 7 17"/>',up:'<path d="m6 14.500 6-6 6 6"/>',dn:'<path d="m6 9.500 6 6 6-6"/>',
+x:'<path d="m7 7 10 10M17 7 7 17"/>',
+tr:'<path d="M3 5.500h10M8 3.500v2M11.500 5.500C10.500 10 7.500 13 3.500 14.500M5.500 9c1.300 2.400 3.300 4.100 6 5.300M12 20.500l4.500-10 4.500 10M13.700 17h5.600"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>',
+dots:'<path d="M5.500 12h.01M12 12h.01M18.500 12h.01" stroke-width="3"/>',stop:'<rect x="6.500" y="6.500" width="11" height="11" rx="2.500"/>',up:'<path d="m6 14.500 6-6 6 6"/>',dn:'<path d="m6 9.500 6 6 6-6"/>',
 go:'<path d="m14.500 6-6 6 6 6"/>',back:'<path d="m9.500 6 6 6-6 6"/>',
 emoji:'<circle cx="12" cy="12" r="9"/><path d="M8.200 14.200a4.600 4.600 0 0 0 7.600 0M9 9.400v.6M15 9.400v.6"/>',
 tune:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/>',

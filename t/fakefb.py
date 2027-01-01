@@ -122,6 +122,9 @@ def serve(fb):
                     if u not in fb.users:return E('TOKEN_EXPIRED')
                     r=s.tokens(u);return s.out(200,{'id_token':r['idToken'],'refresh_token':r['refreshToken'],'user_id':u})
                 if a=='signUp':
+                    if 'email' not in b: # هوية مجهولة
+                        if getattr(fb,'no_anon',False):return E('ADMIN_ONLY_OPERATION')
+                        fb.n+=1;u='anon%dx'%fb.n;fb.users[u]={'email':'','ok':False,'pv':[]};return s.out(200,s.tokens(u))
                     if by(b['email']):return E('EMAIL_EXISTS')
                     if len(b['password'])<6:return E('WEAK_PASSWORD : Password should be at least 6 characters')
                     fb.n+=1;u='u%dx'%fb.n;fb.users[u]={'email':b['email'],'pw':b['password'],'ok':False,'pv':['password']};return s.out(200,s.tokens(u))

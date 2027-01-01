@@ -9,7 +9,9 @@ function add(e,x){if(x===null||x===undefined||x===false||x==='')return e;if(Arra
 const ic=(n,cls)=>{const t=document.createElement('template');t.innerHTML=svg(n);const s=t.content.firstChild;if(cls)s.setAttribute('class',cls);return s};
 const ki=(n,cls='')=>h('i.ki'+(cls?'.'+cls:''),{html:I[n]?svg(n):n});
 const clear=e=>{while(e.firstChild)e.firstChild.remove();return e};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let calm=slow||lite();root.classList.toggle('lite',lite());
+const setLite=v=>{S.set('lite',v?'1':'0');calm=slow||v;root.classList.toggle('lite',v)};
 const num=n=>{try{return Number(n||0).toLocaleString('en-US')}catch(e){return String(n)}};
 const LOC={ar:'ar-u-nu-latn',ckb:'ckb-u-nu-latn',fa:'fa-u-nu-latn'}[UI]||UI;
 /* الكردي ما هو موجود بأغلب الجوالات، فالأيام والأشهر مكتوبة هنا */

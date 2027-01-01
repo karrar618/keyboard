@@ -16,6 +16,16 @@ import java.io.StringWriter;
 public class Boot extends Application {
   static SharedPreferences prefs(Context c) { return c.getSharedPreferences("kb", MODE_PRIVATE); }
 
+  /** جوال ضعيف (ذاكرته 3 جيجا أو أقل): الصفحات تطفي الحركات والمؤثرات من نفسها */
+  static boolean weak(Context c) {
+    try {
+      ActivityManager a = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+      ActivityManager.MemoryInfo m = new ActivityManager.MemoryInfo();
+      a.getMemoryInfo(m);
+      return a.isLowRamDevice() || m.totalMem < 3_400_000_000L;
+    } catch (Throwable e) { return false; }
+  }
+
   @Override public void onCreate() {
     super.onCreate();
     Thread.UncaughtExceptionHandler old = Thread.getDefaultUncaughtExceptionHandler();

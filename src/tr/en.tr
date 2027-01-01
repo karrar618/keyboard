@@ -147,7 +147,7 @@ RGB متحرك	Animated RGB
 اضبط الارتفاع والعرض بالسحب	Drag to set height and width
 اضبط الصورة	Adjust the photo
 اضبط صورتك	Adjust your photo
-اضغط «افتح Firebase» وادخل بحسابك	Press “Open Firebase” and sign in
+اضغط «افتح Firebase» وادخل بحسابك	Tap “Open Firebase” and sign in
 اضغط «نسخ القواعد»	Press “Copy rules”
 اضغط الرابط الأزرق وارجع هنا	Tap the blue link and come back here
 اضغط على شكل ويتبدل مكان اللي كتبته	Tap a style to replace what you typed
@@ -874,3 +874,210 @@ RGB متحرك	Animated RGB
 صرت المالك!	You're the owner!
 لسه المالك حساب ثاني. تأكد إنك لصقت المعرّف وضغطت Enter	The owner is still another account. Make sure you pasted the ID and pressed Enter
 لا، خله مثل ما هو	No, leave it
+أرقامك بصفحتك	Your numbers on your profile
+أرقامي بصفحتي	Show my numbers on my profile
+أسمعك... تكلم	Listening... speak
+أي لغة؟	Which language?
+إغلاق الترجمة	Close translation
+إلى	To
+احذف	Delete
+اختار اللغة	Choose a language
+اختياراتك	Your choices
+اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.	Drag any icon wherever you like. The ones on top show in the bar, the ones below stay here. Tap one to open it.
+اسمح	Allow
+اضغط المايك وتكلم	Tap the mic and speak
+اضغط هنا، دقيقة وحدة	Tap here, it takes one minute
+اضغط ⋯ بالكيبورد واسحبها	Press ⋯ on the keyboard and drag them
+اكتب هنا وتنترجم	Type here to translate
+الأداء	Performance
+الإضاءة طافية لأن وضع الجوال الضعيف شغّال	Lighting is off because weak-phone mode is on
+الترجمة	Translation
+الترجمة تصير داخل جوالك بمكتبة ML Kit من Google، ونصك ما ينرسل لأي مكان.	Translation happens on your phone with Google's ML Kit; your text isn't sent anywhere.
+الترجمة والمايك	Translation and mic
+الجوال الضعيف	Weak phone
+الكيبورد يحتاج إذن المايك	The keyboard needs microphone permission
+اللغات المنزّلة	Downloaded languages
+اللي تستخدمها	Recently used
+اللي تكتبه ما ينرسل لأي مكان. كلماتك المتعلّمة وعباراتك وحافظتك بجوالك فقط.	What you type isn't sent anywhere. Your learned words, phrases and clipboard stay on your phone.
+المايك	Microphone
+المايك يحتاج نت	The mic needs internet
+الناس تشوف كم كلمة كتبت، مو كلامك	People see how many words you typed, not what you wrote
+الناس تشوف كم كلمة كتبت، وتقدر تخفيها	People see your word count, and you can hide it
+انتسخت	Copied
+انسخ الترجمة	Copy translation
+انسخها واضغط «ترجم»	Copy it and tap “Translate”
+بالكيبورد اضغط زر الترجمة، واكتب بلغتك، والترجمة تنكتب بالخانة وأنت تكتب	On the keyboard, tap translate and write in your language; the translation is typed into the box as you go
+بدّل اللغتين	Swap languages
+تبي ترتب الأزرار؟ اضغط ⋯ واسحبها وين ما تبي	Want to rearrange the buttons? Tap ⋯ and drag them where you like
+تتكلم ويصير كلامك كتابة	Speak and it becomes text
+تجي جاهزة	Built in
+تحتاج تنزّل {l} (حوالي 30 ميجا، مرة وحدة)	You need to download {l} (about 30 MB, once)
+تحذف {l}؟	Delete {l}?
+ترتيب أزرار الشريط	Bar button order
+ترتيب الأزرار	Arrange buttons
+ترجم	Translate
+ترجم الرسائل إلى	Translate messages into
+ترجم السكرين	Translate screenshot
+ترجمة	Translate
+ترجمة رسالة	Message translation
+ترجمة رسالة غيرك	Translate others' messages
+تصير داخل جوالك ونصك ما ينرسل. تنزيل اللغة يحتاج نت، ومكتبة Google توصلها معلومات تشخيص (نوع الجهاز والتطبيق ولغتي الترجمة) بدون نصك.	Done on your phone; your text isn't sent. Downloading a language needs internet, and Google's library receives diagnostics (device, app and the two languages) without your text.
+تغيير الكيبورد	Switch keyboard
+تقدر تنزّلها مرة ثانية بأي وقت.	You can download it again any time.
+تكتب بالعربي وتنرسل بالإنجليزي وغيره	Write in Arabic, send in English and more
+تكتب بلغتك وتنرسل بلغة ثانية	Write in your language, send in another
+تكلم	Speak
+تم، القواعد الجديدة شغالة	Done, the new rules are working
+جوالك ما فيه خدمة تحويل الكلام. ثبّت تطبيق Google أو حدّثه	Your phone has no speech service. Install or update the Google app
+حدّث قواعد Firebase	Update the Firebase rules
+رتّب أزرارك	Arrange your buttons
+رجع الترتيب الأصلي	Default order restored
+رجّع الترتيب الأصلي	Restore default order
+رجّع ترتيب أزرار الشريط	Reset the bar buttons
+رد عليه	Reply
+رسالة بلغة ثانية: انسخها واضغط «ترجم» فوق الأزرار	A message in another language: copy it and tap “Translate” above the keys
+زر الترجمة	Translate button
+زر المايك	Mic button
+فيه ميزات جديدة تحتاج القواعد الجديدة. نفس الخطوات القديمة:	New features need the new rules. Same steps as before:
+قواعد Firebase تحتاج تحديث	Firebase rules need an update
+كل اللغات	All languages
+كل لغة حوالي 30 ميجا، تنزل مرة وحدة وبعدها تترجم بدون نت. الكوردية والأذربيجانية مو متوفرة للترجمة.	Each language is about 30 MB, downloaded once, then translation works offline. Kurdish and Azerbaijani aren't available for translation.
+كلمة كتبها	Words typed
+لحظة...	One moment...
+لغات الترجمة والمايك	Translation and mic languages
+لغات ثانية	Other languages
+لغة الكلام	Speech language
+لهجة المايك	Mic dialect
+لهجتك بالمايك	Your dialect for the mic
+لو دخلت الشات العام: اسمك وصورتك ونبذتك ورسائلك يشوفها الكل، وعدد كلماتك (تقدر تخفيه من الإعدادات). إيميلك ما يطلع لأحد.	If you join the public chat, everyone sees your name, picture, bio, messages and word count (you can hide the count in Settings). Your email is never shown.
+ما اشتغل المايك، جرّب مرة ثانية	The mic didn't work, try again
+ما سمعت شي. اضغط المايك وجرّب	I didn't hear anything. Tap the mic and try
+ما عرفت لغته. اختارها من فوق	I couldn't tell its language. Choose it above
+ما قدر يترجم	Couldn't translate
+ما قدر يقرأ السكرين	Couldn't read the screenshot
+ما قدر ينزّلها. تأكد من النت	Couldn't download it. Check your internet
+ما لقيت كتابة أقدر أقراها (يقرأ الحروف اللاتينية بس)	No readable text found (it reads Latin letters only)
+ما لقيت لغة بهذا الاسم	No language with that name
+ما يشتغل إلا لما تضغطه. صوتك يروح لخدمة تحويل الكلام بجوالك (غالباً من Google) وممكن ترسله لخوادمها.	It only works when you tap it. Your voice goes to your phone's speech service (usually Google), which may send it to its servers.
+مسافة	Space
+من	From
+نزلت {l}	{l} downloaded
+نزّل اللغات واختار لهجتك	Download languages and pick your dialect
+نزّل اللغة أول	Download the language first
+نزّل لغة	Download a language
+نزّلها	Download
+هذا مكتوب فرانكو (عربي بحروف إنجليزية)، وما أقدر أترجمه	This is written in Arabizi (Arabic in Latin letters), which I can't translate
+هذي اللغة مو متوفرة بالمايك على جوالك	This language isn't available for the mic on your phone
+وضع التخفي شغال	Incognito mode is on
+وضع الجوال الضعيف	Weak-phone mode
+وقف	Stop
+يترجم...	Translating...
+يخف التطبيق على الجوالات الضعيفة	Makes the app lighter on weak phones
+يطفي الحركات والإضاءة حتى يخف	Turns off animations and lighting to run lighter
+يطفي الحركات والإضاءة حتى يخف التطبيق والكيبورد	Turns off animations and lighting so the app and keyboard run lighter
+يقرأ السكرين...	Reading the screenshot...
+ينزّل اللغة... خلّ النت شغال	Downloading the language... keep the internet on
+ينزّل...	Downloading...
+رتّب الأسطر الطويلة	Order long lines
+الكلام الطويل ينقرا من فوق لتحت	Long text reads top to bottom
+طول السطر	Line length
+طريقة فصل الأسطر	Line break method
+إذا الأسطر تلخبطت غيّر طول السطر، أو جرّب الطريقة الثانية	If lines get mixed up, change the line length or try method 2
+طريقة 1	Method 1
+طريقة 2	Method 2
+{n} حرف	{n} characters
+أسطر الألعاب	Game lines
+هذا التطبيق يعرض العربي صح، ما يحتاج وضع الألعاب	This app shows Arabic correctly, it does not need game mode
+أداة قراءة الصور تنزل أول مرة. خلّ النت شغال وانتظر	The text reader downloads the first time. Keep the internet on and wait
+ما قدرت أنزّل أداة القراءة. تأكد من النت وجرّب مرة ثانية	Could not download the text reader. Check the internet and try again
+المستخدمين	Users
+متصلين هسة	Online now
+دخلوا اليوم	Active today
+كل المستخدمين	All users
+المتصلين هسة	Who is online
+ما فيه أحد متصل هسة	Nobody is online right now
+زوار بدون حساب: {n}	Guests without an account: {n}
+أرقام ثانية	Other numbers
+الحسابات المسجلة	Registered accounts
+مرات تحميل التطبيق	App downloads
+من صفحة التحميل، وتشمل التحديثات	From the download page, updates included
+«كل المستخدمين» تنحسب من اللي حدّثوا لنسخة 3.1 وفتحوا التطبيق. «متصل» يعني فاتح التطبيق بآخر 3 دقايق.	“All users” counts people who updated to 3.1 and opened the app. “Online” means the app was open in the last 3 minutes.
+حتى ينعدّ الزوار: شغّل «الدخول المجهول»	To count guests, turn on “anonymous sign-in”
+اضغط Add new provider ثم Anonymous	Tap Add new provider, then Anonymous
+فعّل Enable واضغط Save	Turn on Enable and tap Save
+حدّث القواعد	Update the rules
+كم واحد، ومين متصل هسة	How many, and who is online
+{n} مستخدم، و{m} متصل هسة	Users: {n}, online now: {m}
+أبين إني متصل	Show that I’m online
+المطوّر يشوف إنك فاتح التطبيق	The developer sees that the app is open
+عدّ المستخدمين	Counting users
+وأنت فاتح التطبيق يوصلنا إن فيه جوال متصل ورقم النسخة، بدون اسمك. ولو مسجّل دخول، المطوّر يشوف إنك متصل. تقدر تطفيها من الإعدادات.	While the app is open we learn that a phone is online and its app version, not your name. If you are signed in, the developer can see you are online. You can turn this off in settings.
+المتابعة	Following
+المتابعين	Followers
+يتابع	Following
+متابعة	Follow
+تتابعه	Following
+متابعيك واللي تتابعهم يشوفهم باقي المستخدمين.	Other users can see your followers and who you follow.
+اكتب ضحك، وتطلع 😂 فوق تضغطها	Type ضحك or lol and tap the 😂 above
+دور على أي ميزة	Search any feature
+اكتب اسمها ويوديك لها	Type its name and jump right to it
+الكيبورد يفتح على طول	The keyboard opens instantly
+بدون انتظار، حتى لو النظام طفّاه	No waiting, even after the system closes it
+{n} ميغا	{n} MB
+أرسل	Send
+أرفق صورة	Attach a photo
+حد دقيقة، وينضغط لحاله لو كبير	Up to a minute, compressed automatically if large
+اكتب شي معها (اختياري)	Add a note (optional)
+الصورة كبيرة، جرّب غيرها	This photo is too big, try another
+امسح الصور والفيديو	Delete photos and videos
+تمسح الصور والفيديو؟	Delete the photos and videos?
+تنمسح من هالمحادثة حتى توفر مساحة، وما ترجع.	They are removed from this chat to free space, and can't be recovered.
+فيديو	Video
+فيديو قصير	Short video
+ما تحمّلت. اضغط وجرّب	Didn't load. Tap to retry
+ما قدرت أفتح الفيديو	Couldn't open the video
+وش تبي ترسل؟	What do you want to send?
+وصلت حد الصور لليوم (20). جرّب بكرة	You reached today's photo limit (20). Try tomorrow
+الصور لسه ما تشتغل. لازم المطوّر يحدّث القواعد	Photos aren't working yet. The developer needs to update the rules
+ما لقينا الملف، يمكن انحذف	File not found, it may have been deleted
+التحديثات اللي قبل	Earlier updates
+الإصدار {v}	Version {v}
+سجل التحديثات	Update history
+صور وفيديو مع المطوّر	Photos and video with the developer
+أرسل صورة للمشكلة، وهو يرد بصور أو فيديو	Send a photo of the problem, and he can reply with photos or video
+تابع الناس	Follow people
+تابع المطوّر وأي شخص، وشوف متابعينه	Follow the developer or anyone, and see their followers
+الشات العام وصفحات للناس	Public chat and profiles
+نقاط ومهام ومتجر إطارات	Points, tasks and a frame shop
+لوحة إيموجي جديدة	A new emoji panel
+إضاءة تحت الأزرار	Lights under the keys
+التطبيق بعشر لغات	The app in ten languages
+إصلاح التعليق ومشكلة الاتصال	Fixed freezing and a connection problem
+إصلاح انهيار تسجيل Google على أندرويد 13 وأقدم	Fixed a Google sign-in crash on Android 13 and older
+ألعاب تدعم العربي ما ينعكس فيها الكلام	Games that support Arabic no longer get reversed text
+ويسألك مرة وحدة لكل لعبة	And it asks once per game
+أول نسخة: العربي مشبّك داخل الألعاب	First version: connected Arabic inside games
+آخر شي نسخته يطلع فوق الأزرار	Your last copied text shows above the keys
+لحظة، نضغط الفيديو حتى ينرسل بسرعة…	Compressing the video so it sends quickly…
+الفيديو طويل. لازم أقل من دقيقة، قصّره من المعرض وجرّب	The video is too long. It must be under a minute: trim it in your gallery and try again
+الفيديو كبير حتى بعد الضغط، قصّره وجرّب	The video is still too big after compression, trim it and try again
+غيّره لين تطلع الأسطر مرتبة بلعبتك	Adjust it until lines come out in order in your game
+ترجمة صورة	Translate image
+اضغط على الصورة حتى تترجمها	Tap a picture to translate it
+خذ سكرين شوت للعبة وارجع هنا، يطلع لك على طول	Take a screenshot of the game and come back here, it shows right away
+سمحت لصور محددة بس، فالسكرينات الجديدة ما توصلني. خلّها كل الصور	You only allowed selected photos, so new screenshots don't reach me. Allow all photos
+حتى تطلع السكرينات هنا أول ما تاخذها، فعّلها مرة وحدة	Turn it on once so screenshots show here as soon as you take them
+فعّل السكرينات	Enable screenshots
+اختار صورة من المعرض	Pick a picture from the gallery
+يقرأ الإنكليزي والحروف اللاتينية من الصور، ما يقرأ العربي	It reads English and other Latin letters in pictures, not Arabic
+اضغط خانة الكتابة وتلقى الترجمة بالكيبورد	Tap the text field and the translation is on the keyboard
+ما قدرت أفتح الصورة	I couldn't open the image
+ترجمة أي صورة	Translate any image
+زر ثابت بالكيبورد، للسكرين أو صورة من المعرض	A button on the keyboard, for screenshots or gallery pictures
+تعديل الحجم	Resize
+ضبط أسطر اللعبة	Fix game lines
+أسطر اللعبة	Game lines
+إعدادات سريعة أنظف	Cleaner quick settings
+كلها بشاشة وحدة، والباقي داخل التطبيق	All on one screen; the rest is in the app
+وضع الألعاب	Game mode
+كل الإعدادات	All settings
