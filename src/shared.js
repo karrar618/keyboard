@@ -1,7 +1,7 @@
 'use strict';
 /* ===== مشترك بين صفحة الكيبورد وصفحة التطبيق ===== */
 if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-const VER='3.1';
+const VER='3.1.1';
 const MAKER={n:'خيال',r:'كرار',role:'OWNER',u:'https://github.com/karrar618',site:'https://karrar618.github.io/keyboard/'};
 const $=i=>document.getElementById(i),root=document.documentElement;
 const S={get(n,d){try{const v=localStorage.getItem(n);return v===null?d:v}catch(e){return d}},

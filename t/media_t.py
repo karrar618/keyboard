@@ -24,7 +24,7 @@ def wait_for(ph,js,t=8000):
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     fb=FB();port=fbserve(fb);seed(fb)
-    a=Phone(b,fb,port,ls={'acct':ACCT('me1'),'noteNo':'1','seenV':'3.1'});o=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.1'})
+    a=Phone(b,fb,port,ls={'acct':ACCT('me1'),'noteNo':'1','seenV':'3.1.1'});o=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.1.1'})
     a.wait(900);a.js("open_('talk')");a.wait(900)
     ok(a.js("!!document.querySelector('.cmp .att')"),'زر الإرفاق عند المستخدم')
     a.p.locator('.cmp textarea').fill('عندي مشكلة بالكيبورد');a.js("document.querySelector('.snd').click()");a.wait(700)
@@ -106,7 +106,7 @@ with sync_playwright() as pw:
     fb.deny.add('mm');n0=len(fb.db['m']['me1'])
     choose(a,lambda:a.js("document.querySelector('.cmp .att').click()"),PHOTO);a.wait(900);a.btn('أرسل');a.wait(1200)
     ok(len(fb.db['m']['me1'])==n0 and 'الصور لسه ما تشتغل' in a.text(),'قواعد قديمة: رسالة للمستخدم',a.text()[-200:]);a.js("shut()")
-    o2=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.1'});o2.wait(2500)
+    o2=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.1.1'});o2.wait(2500)
     ok('حدّث قواعد Firebase' in o2.text() or 'قواعد Firebase' in o2.text(),'تنبيه القواعد للمالك',o2.text()[:300])
     er=[e for p in (a,o,o2) for e in p.errs if '404' not in e and '401' not in e and '400' not in e];ok(not er,'بدون أخطاء بالصفحة',er[:4])
     b.close()

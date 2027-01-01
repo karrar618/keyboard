@@ -109,8 +109,14 @@ const pad=(x,next)=>{const t=(next.match(/\S+/)||[''])[0];return x+' '.repeat(Ma
 /* خانة من سطر واحد: السطر الجديد فيها يعني «أرسل»، فنكتفي بالفراغات واللعبة تنزّل السطر لحالها.
    ولو لعبة قالت إن خانتها أسطر وأرسلت مع أول سطر جديد، نتعلمها ونوقفه فيها (sentBy) */
 const noBr=()=>cfg.brk==='s'||cfg.brk==='n'&&(one||!!own(S.json('nobr',{}),app.pkg));
-/* طول السطر: خانة بدون سطر جديد تكون عادة عريضة (53 حرف)، ولكل لعبة طولها لو غيّره المستخدم */
-const wN=()=>{if(!noBr())return cfg.wrapN;return clamp(+own(S.json('wn',{}),app.pkg)||53,12,80)};
+/* نفس اللعبة فيها خانات ضيقة (الشات) وعريضة (صفحة اللاعب). أندرويد ما يقول عرضها، فالأصل «شات»،
+   ويطلع زر فوق لما يطول الكلام. نتذكر العريضة ببصمتها (1). ولو نفس البصمة طلعت للاثنين (2) نبدأ دايماً بالشات */
+let wide=false,sig='';
+const wKey=()=>app.pkg+'|'+sig;
+const wN=()=>noBr()&&wide?clamp(+own(S.json('wn',{}),app.pkg)||58,24,80):cfg.wrapN;
+function setWide(v){if(v===wide)return;const a=S.json('wide',{}),k=wKey(),o=own(a,k);wide=v;
+  if(v&&!o)a[k]=1;else if(!v&&o===1)a[k]=2;S.put('wide',a);if(buf)show();else drawBar()}
+const longNow=()=>{if(!noBr()||!cfg.fix||!cfg.rev||!cfg.wrap||tm||priv||PV)return false;const l=buf.split('\n').pop();return /[\u0600-\u06FF]/.test(l)&&wid(shape(l.trimEnd()))>cfg.wrapN*unit().u};
 let brN=0,brT=0;
 function sentBy(){if(brT&&Date.now()-brT<900&&app.pkg&&cfg.fix&&cfg.brk==='n'){const a=S.json('nobr',{});a[app.pkg]=1;S.put('nobr',a)}brN=brT=0}
 function convert(s){if(!cfg.fix)return s;const no=noBr(),br=no?' ':cfg.brk==='u'?'\u2028':'\n',P=[];
@@ -284,6 +290,12 @@ function drawBar(){
     tap(el('button','',T('مضبوط'),w),()=>answer(true));tap(el('button','',T('معكوس'),w),()=>answer(false));return}
   if(bar==='auto'&&cfg.calc&&!priv&&/=\s*$/.test(buf.slice(-3)||ctx.slice(-3))){const r=calc(full());if(r){tl();const b=el('button','pst','',mid());b.dir='ltr';el('span','','= '+r,b).style.fontWeight=700;tap(b,()=>type(r));el('div','tg','',B0).style.flex='0 0 42px';return}}
   const s=cfg.sug&&!priv&&!raw&&kind!=='num'&&kind!=='phone'&&bar!=='tools'&&(L[page]||page==='ar'||isSym(page))?suggest():null;
+  /* الكلام طال بخانة ما تقبل سطر جديد: يختار عرضها بضغطة، والكلام يترتب قدامه */
+  if(bar!=='tools'&&longNow()){tl();const w=el('div','wsw','',B0);w.dir=UIS[UI][1];
+    const em=s&&s.typed&&!isLand()?null:s;if(em)for(const x of [s.typed,...s.list].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,isLand()?3:1)){const o=el('button','sg',x,w);o.dir='auto';tap(o,()=>choose(x,x===s.typed))}
+    else if(s&&s.list[0]){const o=el('button','sg',s.list[0],w);o.dir='auto';tap(o,()=>choose(s.list[0],false))}
+    const g=el('div','seg2','',w);g.setAttribute('role','radiogroup');g.setAttribute('aria-label',T('عرض الخانة'));
+    [[false,'شات'],[true,'خانة عريضة']].forEach(([v,n])=>{const b=el('button',wide===v?'on':'',T(n),g);b.setAttribute('role','radio');b.setAttribute('aria-checked',wide===v);tap(b,()=>setWide(v))});return}
   let show_=s&&(s.typed||s.list.length);
   if(s&&bar==='sug'&&!show_){s.list=(({ar:['السلام','مرحبا','شكرا'],en:['hello','thanks','ok'],tr:['merhaba','selam','tamam']})[curLang()]||dict(curLang()).w.slice(0,3));show_=s.list.length}
   if(show_){
@@ -469,8 +481,8 @@ function linesPanel(P){
   const row=el('button','li'+(cfg.wrap?' on':''),'',c),x=el('b','',T('رتّب الأسطر الطويلة'),row);el('small','',T('الكلام الطويل ينقرا من فوق لتحت'),x);el('span','tog','',row);
   row.setAttribute('role','switch');row.setAttribute('aria-checked',cfg.wrap);row.onclick=()=>{buzz(20);cfg.wrap=!cfg.wrap;S.set('wrap',cfg.wrap?1:0);if(buf)show();drawPanel()};
   if(!cfg.wrap)return;
-  const w=el('label','li','',c);el('b','',T('طول السطر'),w);const r=el('input','','',w);r.type='range';const wide=noBr();r.min=12;r.max=wide?80:40;r.value=wN();const m=el('small','',T('{n} حرف',{n:wN()}),w);
-  r.oninput=()=>{if(wide){const a=S.json('wn',{});a[app.pkg]=+r.value;S.put('wn',a)}else{cfg.wrapN=+r.value;S.set('wrapN',cfg.wrapN)}m.textContent=T('{n} حرف',{n:+r.value});if(buf)show()};
+  const w=el('label','li','',c);el('b','',T('طول السطر'),w);const r=el('input','','',w);r.type='range';const wd=noBr()&&wide;r.min=wd?24:12;r.max=wd?80:40;r.value=wN();const m=el('small','',T('{n} حرف',{n:wN()}),w);
+  r.oninput=()=>{if(wd){const a=S.json('wn',{});a[app.pkg]=+r.value;S.put('wn',a)}else{cfg.wrapN=+r.value;S.set('wrapN',cfg.wrapN)}m.textContent=T('{n} حرف',{n:+r.value});if(buf)show()};
   const g=el('div','seg','',c);[['n','طريقة 1'],['u','طريقة 2'],['s','بدون سطر جديد']].forEach(([v,n])=>{const b=el('button',cfg.brk===v?'on':'',T(n),g);b.onclick=()=>{buzz(8);cfg.brk=v;S.set('brk',v);if(buf)show();drawPanel()}});
   el('p','empty',T('إذا الأسطر تلخبطت غيّر طول السطر، أو جرّب الطريقة الثانية'),c)}
 function themePanel(P){
@@ -514,7 +526,7 @@ function onOpen(o){ /* ينادى كل ما ينفتح الكيبورد أو ت�
   if(o.w>0&&o.h>0)scr={w:o.w,h:o.h};
   soft=!!o.soft;
   if(o.pkg!==undefined)app={pkg:o.pkg,name:o.name||'',game:!!o.game};
-  if(!o.keep){act=ACTS[o.act]||'enter';priv=!!o.priv;kind=o.kind||'';raw=!!o.raw;canImg=!!o.img;one=!!o.one}
+  if(!o.keep){act=ACTS[o.act]||'enter';priv=!!o.priv;kind=o.kind||'';raw=!!o.raw;canImg=!!o.img;one=!!o.one;sig=o.sg||'';if(!o.re)wide=own(S.json('wide',{}),wKey())===1}
   /* التطبيق أعاد تشغيل الخانة وأنت تكتب وما تغيّر شكلها: ما نعيد رسم الكيبورد، حتى ما يتهنج ولا تضيع ضغطتك */
   if(o.re&&!o.keep&&was===app.pkg+'|'+kind+'|'+priv&&look0===[act,raw,canImg,soft,scr.w,scr.h].join()&&!resizing&&!root.classList.contains('off')){
     toolsReset(true);loadCfg();buf='';ctx='';stale=0;autoSp=false;bar='auto';undo=null;wiped='';drawTr();later();return}

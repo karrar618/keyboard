@@ -19,7 +19,7 @@ if mode=='e2e':
       - name: Newer build
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk /tmp/old.apk
-          sed -i "s/const VER='3.1'/const VER='9.9'/" android/app/src/main/assets/home.html android/app/src/main/assets/keyboard.html
+          sed -i "s/const VER='[0-9.]*'/const VER='9.9'/" android/app/src/main/assets/home.html android/app/src/main/assets/keyboard.html
           sleep 61
           gradle -p android :app:assembleRelease -PtestHost=10.0.2.2 -PverName=9.9
           mkdir -p /tmp/up && cp android/app/build/outputs/apk/release/app-release.apk /tmp/up/SwiftType.bin

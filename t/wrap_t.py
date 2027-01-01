@@ -52,23 +52,40 @@ with sync_playwright() as pw:
     J(p,"localStorage.setItem('wrap','0');localStorage.setItem('brk','n');redraw();show()")
     t=J(p,'IME.t');ok('طافي = سطر واحد مثل قبل','\n' not in t and '\u2028' not in t and back(t).strip()==S,back(t))
     J(p,"localStorage.removeItem('wrap');redraw();show()")
-    # ===== خانة السطر الجديد فيها يرسل الرسالة (كل النصوص) =====
-    J(p,"localStorage.setItem('brk','n');IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'com.guest',one:1})");p.wait_for_timeout(80)
+    # ===== خانة السطر الجديد فيها يرسل الرسالة =====
+    O=lambda sg='a',pkg='com.guest',x='':J(p,"IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'%s',one:1,sg:'%s'%s})"%(pkg,sg,x))
+    J(p,"localStorage.setItem('brk','n')");O();p.wait_for_timeout(80)
     for x in TEXTS:
-        for n in (22,40,53,60):
-            J(p,f"localStorage.setItem('wn',JSON.stringify({{'com.guest':{n}}}));redraw()");bad=game(p,x,n,True);s=J(p,'IME.t')
-            if bad or '\n' in s or '\u2028' in s:ok(f'خانة سطر واحد {n}',False,bad[:1] or repr(s))
-    J(p,"localStorage.removeItem('wn');redraw();IME.t='';IME.c=0;IME.a=IME.b=-1;buf='سطر\\nوسطر';show()");ok('خانة سطر واحد: بدون أي سطر جديد، والترتيب صحيح',all(R_) and '\n' not in J(p,'IME.t'),repr(J(p,'IME.t')))
-    G='يارب تكون سنة خير عليك وتحققي فيها امانيك'
-    J(p,"IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'com.guest',one:1});buf=%s;show()"%json.dumps(G));s=J(p,'IME.t');ok('رسالة خيال: سطر واحد بدون فراغات بالنص',back(s)==G and '  ' not in s,repr(s))
-    J(p,"open_('lines')");ok('طول السطر يعرض 53',J(p,"document.querySelector('#panel input[type=range]').value")=='53');J(p,"(()=>{const r=document.querySelector('#panel input[type=range]');r.value=30;r.oninput()})()")
-    ok('ويتغير لهذي اللعبة بس',J(p,"S.json('wn',{})['com.guest']")==30 and '  ' in J(p,'IME.t') and J(p,"S.get('wrapN',22)==22"));J(p,"localStorage.removeItem('wn');open_('')")
-    ok('وكل حرف مكتوب، لا ينرسل شي وهو يكتب',J(p,"(()=>{let bad=0;buf='';IME.calls=[];for(const c of %s){buf+=c;show()}return IME.calls.filter(c=>/[\\n\\u2028]/.test(JSON.stringify(c).includes('\\\\n')?'\\n':'')).length})()"%json.dumps(S))==0)
-    J(p,"IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'com.multi'});buf=%s;show()"%json.dumps(S));p.wait_for_timeout(60);ok('خانة أسطر: يبقى الفاصل','\n' in J(p,'IME.t'))
-    J(p,"onHide();IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'com.multi'});buf=%s;show()"%json.dumps(S));p.wait_for_timeout(60);ok('لعبة أرسلت مع السطر الجديد: يتعلمها','\n' not in J(p,'IME.t') and J(p,"S.json('nobr',{})['com.multi']")==1,repr(J(p,'IME.t')))
-    J(p,"IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'com.slow'});buf=%s;show()"%json.dumps(S));p.wait_for_timeout(1000);J(p,"onHide()");ok('تسكير عادي بعد وقت: ما يتعلم شي',not J(p,"S.json('nobr',{})['com.slow']"))
-    J(p,"localStorage.setItem('brk','s');IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'com.slow'});buf=%s;show()"%json.dumps(S));ok('«بدون سطر جديد» باليد','\n' not in J(p,'IME.t'))
-    J(p,"localStorage.setItem('brk','n');localStorage.removeItem('nobr');IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'com.game'});buf=%s;show()"%json.dumps(S));p.wait_for_timeout(60)
+        bad=game(p,x,22,True);s=J(p,'IME.t')
+        if bad or '\n' in s or '\u2028' in s:ok('شات اللعبة',False,bad[:1] or repr(s))
+        J(p,"setWide(true)")
+        for n in (40,58,62):
+            J(p,"localStorage.setItem('wn',JSON.stringify({'com.guest':%d}))"%n);bad=game(p,x,n,True);s=J(p,'IME.t')
+            if bad or '\n' in s or '\u2028' in s:ok(f'خانة عريضة {n}',False,bad[:1] or repr(s))
+        J(p,"localStorage.removeItem('wn');setWide(false)")
+    ok('كل النصوص: الشات والخانة العريضة مرتبين وبدون سطر جديد',all(R_))
+    J(p,"localStorage.removeItem('wide')")
+    # من صور خيال: الشات يكفي 26 إلى 31 حرف، وصفحة اللاعب 61 إلى 63
+    C='اص ولا ماسمع حسك لا تغلط على بنتي الصغيره لك';G='شهل تطبيق المعاق كيبورد كلب عطلان شنو سالفته يهو ليش هيج ولك شبيك'
+    fits=lambda x,Ws:all(read(p.evaluate(GAME,[J(p,'IME.t'),w*J(p,'unit().u'),True]))==x for w in Ws)
+    put=lambda x:(J(p,"buf=%s;show()"%json.dumps(x)),p.wait_for_timeout(60))
+    seg=lambda:J(p,"[...document.querySelectorAll('#bar .seg2 button')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')).join('|')")
+    def tapb(n):
+        fit(p);r=J(p,"(()=>{const r=document.querySelectorAll('#bar .seg2 button')[%d].getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()"%n);p.mouse.click(*r);p.wait_for_timeout(80)
+    O();put('هلا');ok('كلام قصير: ما يطلع الزر',seg()=='',seg());put(C);ok('رسالة الشات من فوق لتحت',fits(C,(25.5,26,27,28)),J(p,'IME.t'));ok('والزر على «شات»',seg()=='شات*|خانة عريضة',seg());fit(p);p.screenshot(path=R+'/try/seg.png')
+    M='ريماس بعدين بشوف اذا في طريقه للايفون يمكن اشوف اذا اقدر اسوي موقع للايفون ولا شي'
+    O('m');put(M);ok('رسالة ريماس بعرض الشات الحقيقي',fits(M,(25.5,26,26.8)),J(p,'IME.t'))
+    O();put(G);tapb(1);ok('ضغطة «خانة عريضة» ترتبها',fits(G,(61,62,63)) and seg()=='شات|خانة عريضة*',(J(p,'IME.t'),seg()))
+    O();ok('يتذكرها لنفس الخانة',J(p,'wide')==True);O('b');ok('والشات ببصمة ثانية يبقى شات',J(p,'wide')==False);put(C);ok('ومرتب',fits(C,(26,28)))
+    O('z','com.same');put(G);tapb(1);O('z','com.same');put(C);tapb(0);O('z','com.same');ok('نفس البصمة للاثنين: يبدأ دايماً بالشات',J(p,'wide')==False);put(G);tapb(1);ok('ويتحول بضغطة',fits(G,(61,63)));O('z','com.same');ok('ويرجع للشات لحاله',J(p,'wide')==False)
+    O('z','com.same');put(G);tapb(1);J(p,"OPEN({game:1,pkg:'com.same',one:1,sg:'z',re:1})");ok('إعادة تشغيل الخانة وهو يكتب ما تغيّر اختياره',J(p,'wide')==True)
+    O('q','com.q');put(G);J(p,"open_('lines')");ok('طول السطر بالشات 22',J(p,"document.querySelector('#panel input[type=range]').value")=='22');J(p,"open_('');setWide(true);open_('lines')");ok('وبالعريضة 58',J(p,"document.querySelector('#panel input[type=range]').value")=='58');J(p,"open_('');setWide(false)")
+    OP="IME.t='';IME.c=0;IME.a=IME.b=-1;OPEN({game:1,pkg:'%s'});buf="+json.dumps(S)+";show()"
+    J(p,OP%'com.multi');p.wait_for_timeout(60);ok('خانة أسطر: يبقى الفاصل بدون زر','\n' in J(p,'IME.t') and seg()=='')
+    J(p,"onHide();"+OP%'com.multi');p.wait_for_timeout(60);ok('لعبة أرسلت مع السطر الجديد: يتعلمها','\n' not in J(p,'IME.t') and J(p,"S.json('nobr',{})['com.multi']")==1,repr(J(p,'IME.t')))
+    J(p,OP%'com.slow');p.wait_for_timeout(1000);J(p,"onHide()");ok('تسكير عادي بعد وقت: ما يتعلم شي',not J(p,"S.json('nobr',{})['com.slow']"))
+    J(p,"localStorage.setItem('brk','s');"+OP%'com.slow');ok('«بدون سطر جديد» باليد','\n' not in J(p,'IME.t'))
+    J(p,"localStorage.setItem('brk','n');localStorage.removeItem('nobr');"+OP%'com.game');p.wait_for_timeout(60)
     # لعبة تشيل فاصل السطر: ما نخرب الكلام ولا نكرره
     J(p,"IME.t=IME.t.replace(/\\n/g,'');IME.c=IME.t.length;IME.a=IME.b=-1;onRestart(IME.t)")
     J(p,"IME.calls=[]");tap(p,'م');p.wait_for_timeout(80)

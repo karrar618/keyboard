@@ -423,7 +423,7 @@ public class Kb extends InputMethodService {
     }
     JSONObject o = new JSONObject();
     try {
-      o.put("w", conf().screenWidthDp).put("h", conf().screenHeightDp).put("act", act).put("priv", priv ? 1 : 0).put("kind", kind).put("raw", raw ? 1 : 0).put("img", img ? 1 : 0).put("one", one ? 1 : 0)
+      o.put("w", conf().screenWidthDp).put("h", conf().screenHeightDp).put("act", act).put("priv", priv ? 1 : 0).put("kind", kind).put("raw", raw ? 1 : 0).put("img", img ? 1 : 0).put("one", one ? 1 : 0).put("sg", Integer.toString(mark(i).hashCode(), 36))
         .put("keep", keep ? 1 : 0).put("game", Games.is(this, pkg) ? 1 : 0).put("pkg", pkg).put("name", Games.name(this, pkg)).put("soft", soft() ? 1 : 0).put("re", again ? 1 : 0);
     } catch (JSONException e) { }
     w.evaluateJavascript("(function(){try{onOpen(" + o + ");requestAnimationFrame(function(){requestAnimationFrame(function(){Android.painted(" + id + ")})})}catch(e){console.error(e)}})()", null);

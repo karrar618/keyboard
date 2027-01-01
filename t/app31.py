@@ -52,11 +52,11 @@ with sync_playwright() as pw:
         a.c.close()
     # صفحة شخص ثاني تبين أرقامه المرفوعة
     fb=FB();port=fbserve(fb);seed(fb);fb.db.setdefault('q',{})['a1']={'n':45210,'w':88,'t':1}
-    a=Phone(b,fb,port,ls={'acct':ACCT('me1'),'noteNo':'1','seenV':'3.1'});a.js("open_('user','a1')");a.wait(900);t=a.text().replace(',','').replace('٬','')
+    a=Phone(b,fb,port,ls={'acct':ACCT('me1'),'noteNo':'1','seenV':'3.1.1'});a.js("open_('user','a1')");a.wait(900);t=a.text().replace(',','').replace('٬','')
     ok('أرقام الشخص الثاني',('45210' in t) and ('88' in t),t);a.shot('other');ok('بدون أخطاء (شخص)',not errs(a),errs(a));a.c.close()
     # المالك والقواعد قديمة: تنبيه التحديث
     fb=FB();port=fbserve(fb);seed(fb);fb.deny.add('q')
-    o=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.1','stats':{'t':5,'s':0,'d':{}}});o.wait(1500);t=o.text()
+    o=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.1.1','stats':{'t':5,'s':0,'d':{}}});o.wait(1500);t=o.text()
     ok('المالك: تنبيه تحديث القواعد','قواعد Firebase تحتاج تحديث' in t,t[:600]);o.shot('owner')
     o.tap('قواعد Firebase تحتاج تحديث');o.wait(300);ok('خطوات التحديث',('انسخ' in o.text() or 'Firebase' in o.text()),o.text()[-600:]);o.shot('rules')
     ok('بدون أخطاء (المالك)',not [e for e in errs(o) if '401' not in e],errs(o))
