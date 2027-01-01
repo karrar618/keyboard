@@ -147,7 +147,7 @@ RGB متحرك	Hareketli RGB
 اضبط الارتفاع والعرض بالسحب	Yükseklik ve genişliği sürükleyerek ayarla
 اضبط الصورة	Fotoğrafı ayarla
 اضبط صورتك	Fotoğrafını ayarla
-اضغط «افتح Firebase» وادخل بحسابك	“Firebase'i aç”a bas ve hesabınla gir
+اضغط «افتح Firebase» وادخل بحسابك	“Firebase’i aç”a dokun ve giriş yap
 اضغط «نسخ القواعد»	“Kuralları kopyala”ya bas
 اضغط الرابط الأزرق وارجع هنا	Mavi bağlantıya dokun ve buraya dön
 اضغط على شكل ويتبدل مكان اللي كتبته	Yazdığını değiştirmek için bir stile dokun
@@ -848,7 +848,7 @@ RGB متحرك	Hareketli RGB
 ينحذف اسمك وصفحتك ونقاطك ومحادثتك مع المطوّر، وما ترجع.	Adın, sayfan, puanların ve geliştiriciyle sohbetin kalıcı olarak silinir.
 ينرسل معها: {d}	Birlikte gönderilir: {d}
 يوصلك رابط تأكيد على إيميلك، وتاخذ 40 نقطة لما تفتحه.	E-postana onay bağlantısı gelir, açınca 40 puan kazanırsın.
-يوم	Gün
+يوم	1 gün
 اختر صورة من جوالك	Telefonundan fotoğraf seç
 حط صورة	Fotoğraf ekle
 غيّر الصورة	Fotoğrafı değiştir
@@ -874,3 +874,371 @@ RGB متحرك	Hareketli RGB
 صرت المالك!	Artık sahip sensin!
 لسه المالك حساب ثاني. تأكد إنك لصقت المعرّف وضغطت Enter	Sahip hâlâ başka hesap. Kimliği yapıştırıp Enter'a bastığından emin ol
 لا، خله مثل ما هو	Hayır, böyle kalsın
+أرقامك بصفحتك	Profilinde rakamların
+أرقامي بصفحتي	Rakamlarım profilimde görünsün
+أسمعك... تكلم	Dinliyorum... konuş
+أي لغة؟	Hangi dil?
+إغلاق الترجمة	Çeviriyi kapat
+إلى	Hedef
+احذف	Sil
+اختار اللغة	Dil seç
+اختياراتك	Tercihlerin
+اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.	İstediğin simgeyi istediğin yere sürükle. Üsttekiler çubukta görünür, alttakiler burada kalır. Açmak için dokun.
+اسمح	İzin ver
+اضغط المايك وتكلم	Mikrofona dokunup konuş
+اضغط هنا، دقيقة وحدة	Buraya dokun, bir dakika sürer
+اضغط ⋯ بالكيبورد واسحبها	Klavyede ⋯ tuşuna bas ve sürükle
+اكتب هنا وتنترجم	Buraya yaz, çevrilsin
+الأداء	Performans
+الإضاءة طافية لأن وضع الجوال الضعيف شغّال	Zayıf telefon modu açık olduğu için ışıklar kapalı
+الترجمة	Çeviri
+الترجمة تصير داخل جوالك بمكتبة ML Kit من Google، ونصك ما ينرسل لأي مكان.	Çeviri telefonunda Google'ın ML Kit kütüphanesiyle yapılır; metnin hiçbir yere gönderilmez.
+الترجمة والمايك	Çeviri ve mikrofon
+الجوال الضعيف	Zayıf telefon
+الكيبورد يحتاج إذن المايك	Klavyenin mikrofon iznine ihtiyacı var
+اللغات المنزّلة	İndirilen diller
+اللي تستخدمها	Kullandıkların
+اللي تكتبه ما ينرسل لأي مكان. كلماتك المتعلّمة وعباراتك وحافظتك بجوالك فقط.	Yazdıkların hiçbir yere gönderilmez. Öğrenilen kelimelerin, ifadelerin ve panon yalnızca telefonunda kalır.
+المايك	Mikrofon
+المايك يحتاج نت	Mikrofon için internet gerekli
+الناس تشوف كم كلمة كتبت، مو كلامك	İnsanlar kaç kelime yazdığını görür, ne yazdığını değil
+الناس تشوف كم كلمة كتبت، وتقدر تخفيها	Kelime sayını görürler, istersen gizleyebilirsin
+انتسخت	Kopyalandı
+انسخ الترجمة	Çeviriyi kopyala
+انسخها واضغط «ترجم»	Kopyala ve “Çevir”e dokun
+بالكيبورد اضغط زر الترجمة، واكتب بلغتك، والترجمة تنكتب بالخانة وأنت تكتب	Klavyede çeviri tuşuna bas, kendi dilinde yaz; çeviri sen yazarken kutuya yazılır
+بدّل اللغتين	Dilleri değiştir
+تبي ترتب الأزرار؟ اضغط ⋯ واسحبها وين ما تبي	Tuşları düzenlemek ister misin? ⋯ tuşuna bas ve istediğin yere sürükle
+تتكلم ويصير كلامك كتابة	Konuş, yazıya dönüşsün
+تجي جاهزة	Hazır gelir
+تحتاج تنزّل {l} (حوالي 30 ميجا، مرة وحدة)	{l} indirmen gerek (yaklaşık 30 MB, bir kez)
+تحذف {l}؟	{l} silinsin mi?
+ترتيب أزرار الشريط	Çubuk tuşlarının sırası
+ترتيب الأزرار	Tuşları düzenle
+ترجم	Çevir
+ترجم الرسائل إلى	Mesajları şu dile çevir
+ترجم السكرين	Ekran görüntüsünü çevir
+ترجمة	Çeviri
+ترجمة رسالة	Mesaj çevirisi
+ترجمة رسالة غيرك	Başkasının mesajını çevir
+تصير داخل جوالك ونصك ما ينرسل. تنزيل اللغة يحتاج نت، ومكتبة Google توصلها معلومات تشخيص (نوع الجهاز والتطبيق ولغتي الترجمة) بدون نصك.	Telefonunda yapılır; metnin gönderilmez. Dil indirmek için internet gerekir; Google kütüphanesine metnin olmadan tanı bilgisi gider (cihaz, uygulama ve iki dil).
+تغيير الكيبورد	Klavye değiştir
+تقدر تنزّلها مرة ثانية بأي وقت.	İstediğin zaman tekrar indirebilirsin.
+تكتب بالعربي وتنرسل بالإنجليزي وغيره	Arapça yaz, İngilizce ve başka dillerde gönder
+تكتب بلغتك وتنرسل بلغة ثانية	Kendi dilinde yaz, başka dilde gönder
+تكلم	Konuş
+تم، القواعد الجديدة شغالة	Tamam, yeni kurallar çalışıyor
+جوالك ما فيه خدمة تحويل الكلام. ثبّت تطبيق Google أو حدّثه	Telefonunda konuşma tanıma hizmeti yok. Google uygulamasını yükle ya da güncelle
+حدّث قواعد Firebase	Firebase kurallarını güncelle
+رتّب أزرارك	Tuşlarını düzenle
+رجع الترتيب الأصلي	Varsayılan sıra geri geldi
+رجّع الترتيب الأصلي	Varsayılan sıraya dön
+رجّع ترتيب أزرار الشريط	Çubuk tuşlarını sıfırla
+رد عليه	Yanıtla
+رسالة بلغة ثانية: انسخها واضغط «ترجم» فوق الأزرار	Başka dilde mesaj mı? Kopyala ve tuşların üstündeki “Çevir”e dokun
+زر الترجمة	Çeviri tuşu
+زر المايك	Mikrofon tuşu
+فيه ميزات جديدة تحتاج القواعد الجديدة. نفس الخطوات القديمة:	Yeni özellikler yeni kuralları gerektiriyor. Adımlar aynı:
+قواعد Firebase تحتاج تحديث	Firebase kuralları güncellenmeli
+كل اللغات	Tüm diller
+كل لغة حوالي 30 ميجا، تنزل مرة وحدة وبعدها تترجم بدون نت. الكوردية والأذربيجانية مو متوفرة للترجمة.	Her dil yaklaşık 30 MB; bir kez iner, sonra çeviri internetsiz çalışır. Kürtçe ve Azerbaycanca çeviride yok.
+كلمة كتبها	Yazılan kelime
+لحظة...	Bir saniye...
+لغات الترجمة والمايك	Çeviri ve mikrofon dilleri
+لغات ثانية	Diğer diller
+لغة الكلام	Konuşma dili
+لهجة المايك	Mikrofon lehçesi
+لهجتك بالمايك	Mikrofondaki lehçen
+لو دخلت الشات العام: اسمك وصورتك ونبذتك ورسائلك يشوفها الكل، وعدد كلماتك (تقدر تخفيه من الإعدادات). إيميلك ما يطلع لأحد.	Genel sohbete girersen adını, resmini, tanıtımını, mesajlarını ve kelime sayını herkes görür (sayıyı Ayarlar'dan gizleyebilirsin). E-postan kimseye gösterilmez.
+ما اشتغل المايك، جرّب مرة ثانية	Mikrofon çalışmadı, tekrar dene
+ما سمعت شي. اضغط المايك وجرّب	Bir şey duymadım. Mikrofona dokunup dene
+ما عرفت لغته. اختارها من فوق	Dilini anlayamadım. Yukarıdan seç
+ما قدر يترجم	Çevrilemedi
+ما قدر يقرأ السكرين	Ekran görüntüsü okunamadı
+ما قدر ينزّلها. تأكد من النت	İndirilemedi. İnternetini kontrol et
+ما لقيت كتابة أقدر أقراها (يقرأ الحروف اللاتينية بس)	Okunabilir yazı bulunamadı (yalnızca Latin harflerini okur)
+ما لقيت لغة بهذا الاسم	Bu isimde dil bulunamadı
+ما يشتغل إلا لما تضغطه. صوتك يروح لخدمة تحويل الكلام بجوالك (غالباً من Google) وممكن ترسله لخوادمها.	Yalnızca dokunduğunda çalışır. Sesin telefonundaki konuşma hizmetine gider (genelde Google), o da sunucularına gönderebilir.
+مسافة	Boşluk
+من	Kaynak
+نزلت {l}	{l} indirildi
+نزّل اللغات واختار لهجتك	Dilleri indir ve lehçeni seç
+نزّل اللغة أول	Önce dili indir
+نزّل لغة	Dil indir
+نزّلها	İndir
+هذا مكتوب فرانكو (عربي بحروف إنجليزية)، وما أقدر أترجمه	Bu Arabizi (Latin harfleriyle Arapça) yazılmış, çeviremiyorum
+هذي اللغة مو متوفرة بالمايك على جوالك	Bu dil telefonundaki mikrofonda yok
+وضع التخفي شغال	Gizli mod açık
+وضع الجوال الضعيف	Zayıf telefon modu
+وقف	Durdur
+يترجم...	Çevriliyor...
+يخف التطبيق على الجوالات الضعيفة	Zayıf telefonlarda uygulama hafifler
+يطفي الحركات والإضاءة حتى يخف	Daha hafif olsun diye animasyon ve ışıkları kapatır
+يطفي الحركات والإضاءة حتى يخف التطبيق والكيبورد	Uygulama ve klavye hafiflesin diye animasyon ve ışıkları kapatır
+يقرأ السكرين...	Ekran görüntüsü okunuyor...
+ينزّل اللغة... خلّ النت شغال	Dil indiriliyor... interneti açık tut
+ينزّل...	İndiriliyor...
+رتّب الأسطر الطويلة	Uzun satırları sırala
+الكلام الطويل ينقرا من فوق لتحت	Uzun yazı yukarıdan aşağıya okunur
+طول السطر	Satır uzunluğu
+طريقة فصل الأسطر	Satır ayırma yöntemi
+إذا الأسطر تلخبطت غيّر طول السطر، أو جرّب الطريقة الثانية	Satırlar karışırsa satır uzunluğunu değiştir veya 2. yöntemi dene
+طريقة 1	Yöntem 1
+طريقة 2	Yöntem 2
+{n} حرف	{n} karakter
+أسطر الألعاب	Oyun satırları
+هذا التطبيق يعرض العربي صح، ما يحتاج وضع الألعاب	Bu uygulama Arapçayı doğru gösterir, oyun moduna gerek yok
+أداة قراءة الصور تنزل أول مرة. خلّ النت شغال وانتظر	Metin okuyucu ilk seferde iner. İnterneti açık tutup bekle
+ما قدرت أنزّل أداة القراءة. تأكد من النت وجرّب مرة ثانية	Metin okuyucu indirilemedi. İnterneti kontrol edip tekrar dene
+المستخدمين	Kullanıcılar
+متصلين هسة	Şu an çevrimiçi
+دخلوا اليوم	Bugün girenler
+كل المستخدمين	Tüm kullanıcılar
+المتصلين هسة	Çevrimiçi olanlar
+ما فيه أحد متصل هسة	Şu an kimse çevrimiçi değil
+زوار بدون حساب: {n}	Hesapsız ziyaretçiler: {n}
+أرقام ثانية	Diğer sayılar
+الحسابات المسجلة	Kayıtlı hesaplar
+مرات تحميل التطبيق	Uygulama indirmeleri
+من صفحة التحميل، وتشمل التحديثات	İndirme sayfasından, güncellemeler dahil
+«كل المستخدمين» تنحسب من اللي حدّثوا لنسخة 3.1 وفتحوا التطبيق. «متصل» يعني فاتح التطبيق بآخر 3 دقايق.	“Tüm kullanıcılar”, 3.1’e güncelleyip uygulamayı açanları sayar. “Çevrimiçi”, uygulama son 3 dakikada açıktı demek.
+حتى ينعدّ الزوار: شغّل «الدخول المجهول»	Ziyaretçileri saymak için “anonim giriş”i aç
+اضغط Add new provider ثم Anonymous	Add new provider’a, sonra Anonymous’a dokun
+فعّل Enable واضغط Save	Enable’ı aç ve Save’e dokun
+حدّث القواعد	Kuralları güncelle
+كم واحد، ومين متصل هسة	Kaç kişi ve kim çevrimiçi
+{n} مستخدم، و{m} متصل هسة	Kullanıcı: {n}, çevrimiçi: {m}
+أبين إني متصل	Çevrimiçi olduğum görünsün
+المطوّر يشوف إنك فاتح التطبيق	Geliştirici uygulamayı açtığını görür
+عدّ المستخدمين	Kullanıcı sayımı
+وأنت فاتح التطبيق يوصلنا إن فيه جوال متصل ورقم النسخة، بدون اسمك. ولو مسجّل دخول، المطوّر يشوف إنك متصل. تقدر تطفيها من الإعدادات.	Uygulama açıkken bir telefonun çevrimiçi olduğunu ve sürümünü öğreniriz, adını değil. Giriş yaptıysan geliştirici çevrimiçi olduğunu görür. Ayarlardan kapatabilirsin.
+المتابعة	Takip
+المتابعين	Takipçi
+يتابع	Takip
+متابعة	Takip et
+تتابعه	Takiptesin
+متابعيك واللي تتابعهم يشوفهم باقي المستخدمين.	Takipçilerini ve takip ettiklerini diğer kullanıcılar görebilir.
+اكتب ضحك، وتطلع 😂 فوق تضغطها	lol yaz, yukarıdaki 😂 simgesine dokun
+دور على أي ميزة	Herhangi bir özellik ara
+اكتب اسمها ويوديك لها	Adını yaz, seni oraya götürsün
+الكيبورد يفتح على طول	Klavye anında açılır
+بدون انتظار، حتى لو النظام طفّاه	Sistem kapatsa bile beklemek yok
+{n} ميغا	{n} MB
+أرسل	Gönder
+أرفق صورة	Fotoğraf ekle
+حد دقيقة، وينضغط لحاله لو كبير	En fazla bir dakika, büyükse kendiliğinden sıkıştırılır
+اكتب شي معها (اختياري)	Bir not ekle (isteğe bağlı)
+الصورة كبيرة، جرّب غيرها	Bu fotoğraf çok büyük, başka birini dene
+امسح الصور والفيديو	Fotoğraf ve videoları sil
+تمسح الصور والفيديو؟	Fotoğraf ve videolar silinsin mi?
+تنمسح من هالمحادثة حتى توفر مساحة، وما ترجع.	Yer açmak için bu sohbetten silinir ve geri gelmez.
+فيديو	Video
+فيديو قصير	Kısa video
+ما تحمّلت. اضغط وجرّب	Yüklenmedi. Tekrar denemek için dokun
+ما قدرت أفتح الفيديو	Video açılamadı
+وش تبي ترسل؟	Ne göndermek istiyorsun?
+وصلت حد الصور لليوم (20). جرّب بكرة	Bugünkü fotoğraf sınırına ulaştın (20). Yarın dene
+الصور لسه ما تشتغل. لازم المطوّر يحدّث القواعد	Fotoğraflar henüz çalışmıyor. Geliştiricinin kuralları güncellemesi gerek
+ما لقينا الملف، يمكن انحذف	Dosya bulunamadı, silinmiş olabilir
+التحديثات اللي قبل	Önceki güncellemeler
+الإصدار {v}	Sürüm {v}
+سجل التحديثات	Güncelleme geçmişi
+صور وفيديو مع المطوّر	Geliştiriciyle fotoğraf ve video
+أرسل صورة للمشكلة، وهو يرد بصور أو فيديو	Sorunun fotoğrafını gönder, o da fotoğraf veya videoyla yanıtlar
+تابع الناس	İnsanları takip et
+تابع المطوّر وأي شخص، وشوف متابعينه	Geliştiriciyi ya da herkesi takip et, takipçilerini gör
+الشات العام وصفحات للناس	Genel sohbet ve profiller
+نقاط ومهام ومتجر إطارات	Puanlar, görevler ve çerçeve mağazası
+لوحة إيموجي جديدة	Yeni emoji paneli
+إضاءة تحت الأزرار	Tuşların altında ışık
+التطبيق بعشر لغات	Uygulama on dilde
+إصلاح التعليق ومشكلة الاتصال	Takılma ve bağlantı sorunu giderildi
+إصلاح انهيار تسجيل Google على أندرويد 13 وأقدم	Android 13 ve öncesinde Google girişi çökmesi giderildi
+ألعاب تدعم العربي ما ينعكس فيها الكلام	Arapça destekleyen oyunlarda yazı ters dönmüyor
+ويسألك مرة وحدة لكل لعبة	Her oyun için bir kez sorar
+أول نسخة: العربي مشبّك داخل الألعاب	İlk sürüm: oyunlarda bitişik Arapça
+آخر شي نسخته يطلع فوق الأزرار	Son kopyaladığın tuşların üstünde görünür
+لحظة، نضغط الفيديو حتى ينرسل بسرعة…	Video hızlı gitsin diye sıkıştırılıyor…
+الفيديو طويل. لازم أقل من دقيقة، قصّره من المعرض وجرّب	Video çok uzun. Bir dakikadan kısa olmalı, galeriden kırpıp tekrar dene
+الفيديو كبير حتى بعد الضغط، قصّره وجرّب	Video sıkıştırıldıktan sonra da büyük, kısaltıp tekrar dene
+غيّره لين تطلع الأسطر مرتبة بلعبتك	Oyununda satırlar sırayla çıkana kadar ayarla
+ترجمة صورة	Görsel çevir
+اضغط على الصورة حتى تترجمها	Çevirmek için resme dokun
+خذ سكرين شوت للعبة وارجع هنا، يطلع لك على طول	Oyunun ekran görüntüsünü al ve buraya dön, hemen görünür
+سمحت لصور محددة بس، فالسكرينات الجديدة ما توصلني. خلّها كل الصور	Yalnızca seçili fotoğraflara izin verdin, yeni ekran görüntüleri bana ulaşmıyor. Tümüne izin ver
+حتى تطلع السكرينات هنا أول ما تاخذها، فعّلها مرة وحدة	Ekran görüntüleri çektiğin anda burada görünsün diye bir kez aç
+فعّل السكرينات	Ekran görüntülerini aç
+اختار صورة من المعرض	Galeriden resim seç
+يقرأ الإنكليزي والحروف اللاتينية من الصور، ما يقرأ العربي	Resimlerdeki İngilizce ve Latin harflerini okur, Arapçayı okumaz
+اضغط خانة الكتابة وتلقى الترجمة بالكيبورد	Yazı alanına dokun, çeviri klavyede
+ما قدرت أفتح الصورة	Resmi açamadım
+ترجمة أي صورة	Her görseli çevir
+زر ثابت بالكيبورد، للسكرين أو صورة من المعرض	Klavyede sabit bir düğme: ekran görüntüsü veya galeriden resim
+تعديل الحجم	Boyutu ayarla
+ضبط أسطر اللعبة	Oyun satırlarını ayarla
+أسطر اللعبة	Oyun satırları
+إعدادات سريعة أنظف	Daha sade hızlı ayarlar
+كلها بشاشة وحدة، والباقي داخل التطبيق	Hepsi tek ekranda; gerisi uygulamada
+وضع الألعاب	Oyun modu
+كل الإعدادات	Tüm ayarlar
+{n} تقييم	{n} değerlendirme
+{n} نجوم	{n} yıldız
+أحلى دعم إنك تشارك التطبيق مع ربعك وتقيّمه.	En güzel destek, uygulamayı arkadaşlarınla paylaşıp puanlaman.
+أرسل التقييم	Puanı gönder
+أضف إيميلك	E-postanı ekle
+اختر عدد النجوم	Yıldız sayısını seç
+ادعم خيال	Khayal'i destekle
+ارجع لكيبوردك القديم	Eski klavyene dön
+افتح	Aç
+التسجيل قصير، تكلم أكثر	Kayıt çok kısa, biraz daha konuş
+الرابط مو من التطبيق. لا تكتب فيه كلمة سرك ولا تدفع شي.	Bu bağlantı uygulamaya ait değil. Orada şifreni yazma, ödeme yapma.
+الصور والصوت للحسابات المؤكدة	Fotoğraf ve ses onaylı hesaplar için
+الصور والصوت للكل	Herkese fotoğraf ve ses
+المايك يحتاج إذن. فعّله من إعدادات الجوال	Mikrofon izni gerekli. Telefon ayarlarından aç
+ترسل رابط التحميل لأصحابك	İndirme bağlantısını arkadaşlarına gönder
+تشغيل	Oynat
+تفتح هذا الرابط؟	Bu bağlantı açılsın mı?
+تقييمات الناس	Kullanıcı puanları
+تقييمك {n} من 5، تقدر تغيّره	Puanın 5 üzerinden {n}, değiştirebilirsin
+تمام، اضغط المايك مرة ثانية	Tamam, mikrofona tekrar bas
+جاهزة، اضغط إرسال	Hazır, gönder'e bas
+حتى يبقى الشات نظيف. أكّد إيميلك أو ادخل عبر Google.	Sohbet temiz kalsın diye. E-postanı onayla veya Google ile gir.
+رأيك (اختياري)	Görüşün (isteğe bağlı)
+رسالة صوتية	Sesli mesaj
+سوّ حسابك أول حتى يوصل تقييمك	Puanın ulaşsın diye önce hesap aç
+شارك التطبيق	Uygulamayı paylaş
+شارك التطبيق وقيّمه	Uygulamayı paylaş ve puanla
+شكراً يا بطل، وصل تقييمك	Teşekkürler, puanın ulaştı
+طافي: للحسابات المؤكدة بس	Kapalı: yalnız onaylı hesaplar
+غيّر الكيبورد	Klavye değiştir
+قيّم SwiftType	SwiftType'ı puanla
+قيّم التطبيق	Uygulamayı puanla
+كم نجمة يستاهل؟ تقييمك يوصل لخيال.	Kaç yıldız hak ediyor? Puanın Khayal'e ulaşır.
+لا ترسل روابط غش أو صور مو لائقة. التكرار والإزعاج يوقّف حسابك.	Dolandırıcı bağlantı ve uygunsuz fotoğraf yok. Spam hesabını durdurur.
+لسه ما فيه تقييمات	Henüz puan yok
+ما قدرت أسجّل، جرّب مرة ثانية	Kaydedilemedi, tekrar dene
+ملصق: {x}	Çıkartma: {x}
+ملصقات وصور	Çıkartma ve fotoğraf
+من معرض جوالك	Galerinden
+من نجمة لخمس	Bir ila beş yıldız
+يسجّل…	Kaydediliyor…
+{n} يوم	{n} gün
+أدمن الشات	Sohbet yöneticisi
+أدمن الشات يسكّت السب والتكرار 10 دقايق تلقائياً.	Yönetici küfür ve spam için 10 dakika susturur.
+أسكت {n}	{n} sustur
+أسكته	Sustur
+أسكته عن الكلام	Konuşmasını engelle
+أنت ممنوع من الكلام	Şu an yazman engelli
+أهلاً {n} بالشات! صلّوا على النبي ﷺ	Hoş geldin {n}! Peygambere salavat ﷺ
+أو اكتب عدد الدقايق	Ya da dakika yaz
+احترموا بعض، والسب والتكرار ممنوع	Saygılı olun. Küfür ve spam yasak
+اضغط مطوّل على أي رسالة حتى تسكّت صاحبها	Göndereni susturmak için mesaja uzun bas
+اكتب عدد صحيح	Geçerli bir sayı yaz
+السبب: تكرار وإزعاج	Sebep: spam
+السبب: قرار المطوّر	Sebep: geliştirici kararı
+السبب: كلام سيئ	Sebep: kötü söz
+الممنوعين من الكلام	Susturulanlar
+باقي	Kalan
+تم، ما يقدر يتكلم بالشات	Tamam, artık sohbete yazamaz
+راسل المطوّر واعتذر	Geliştiriciye yazıp özür dile
+فك الإسكات	Susturmayı kaldır
+محد ممنوع هسة	Şu an susturulan yok
+انكتمت 10 دقايق بسبب الكلام السيئ	Kötü söz yüzünden 10 dakika susturuldun
+انكتمت 10 دقايق بسبب التكرار	Spam yüzünden 10 dakika susturuldun
+أنت ممنوع من الكلام حالياً	Şu an sohbete yazamazsın
+10 دقايق	10 dakika
+ساعة	1 saat
+أسبوع	1 hafta
+إعلان من خيال	Khayal'den duyuru
+إعلانات خيال	Khayal duyuruları
+الإعلانات والتحديثات	Duyurular ve güncellemeler
+التطبيق يشيك كل ربع ساعة تقريباً، فممكن الإشعار يتأخر شوي.	Uygulama yaklaşık 15 dakikada bir bakar, bildirim gecikebilir.
+المتابعين والتقييمات	Takipçiler ve puanlar
+بلاغ جديد بالشات	Yeni sohbet şikayeti
+تشغيل الإشعارات	Bildirimleri aç
+تقييم جديد للتطبيق	Yeni uygulama puanı
+ردود خيال	Khayal'in yanıtları
+سوّ حسابك حتى توصلك الإشعارات	Bildirim için hesap aç
+شغالة	Açık
+شنو يوصلك	Neler gelsin
+صار عندك متابع جديد	Yeni takipçin var
+طافية	Kapalı
+متابعين جدد	Yeni takipçiler
+نزلت نسخة جديدة	Yeni sürüm çıktı
+نسخة جديدة من التطبيق	Yeni uygulama sürümü
+ومنها اللي انكتموا تلقائياً	Otomatik susturmalar dahil
+يطلع لك إشعار لما يرد عليك خيال أو يصير شي يخصك. تختار الأنواع من الإعدادات.	Khayal yanıtlayınca veya seni ilgilendiren bir şey olunca bildirim al. Türleri Ayarlar'dan seç.
+ذهبية	Altın
+محيط	Okyanus
+نارية	Ateşli
+ملكية	Kraliyet
+اكتب 2,000 كلمة هالأسبوع	Bu hafta 2.000 kelime yaz
+5 اختبارات سرعة	5 hız testi
+20 رسالة بالشات العام	Genel sohbette 20 mesaj
+بدون تكرار وإزعاج	Spam yok
+احضر 5 أيام هالأسبوع	Bu hafta 5 gün gir
+استلم حضور اليوم	Bugünün girişini al
+حضورك يتضاعف كل يوم ورا الثاني لحد 160. لو فاتك يوم يرجع من 10.	Art arda her gün ikiye katlanır, en çok 160. Gün kaçırırsan 10'dan başlar.
+هالأسبوع	Bu hafta
+فقاعات	Balonlar
+هلا والله	Selam
+يرحّب بالجديد ويسكّت السب والتكرار	Yenileri karşılar, küfür ve spamı susturur
+إشعارات أكثر	Daha fazla bildirim
+إعلانات ومتابعين ونسخة جديدة	Duyurular, takipçiler, yeni sürüm
+فقاعات دردشة ومهام أسبوعية	Sohbet balonları ve haftalık görevler
+وحضورك يتضاعف كل يوم	Girişin her gün ikiye katlanır
+شكل الكيبورد	Klavye görünümü
+ألوان وصورتك	Renkler ve fotoğrafın
+إطارات وفقاعات	Çerçeve ve balonlar
+خلصت {n} من {m}	{n}/{m} tamam
+أصوات التطبيق	Uygulama sesleri
+نغمة لما تدخل قسم أو تضغط خانة	Bölüme veya alana girince ses
+مستوى أصوات التطبيق	Uygulama ses düzeyi
+شكل جديد للتطبيق	Yeni uygulama tasarımı
+كل قسم صار زر كيبورد بلونه	Her bölüm renkli bir tuş
+النصوص	Metinler
+تشتغل داخل الألعاب	Oyunlarda çalışır
+أشكال ثانية (أغلب الألعاب تطلعها مربعات)	Diğerleri (çoğu oyunda kutu çıkar)
+ضحك وفرح	Mutlu
+للأسماء واللعب	İsim ve oyun
+حساب	Matematik
+ممكن تشتغل بأغلب الألعاب	Çoğu oyunda çalışır
+وجوه ورموز تشتغل بالألعاب	Oyunlar için yüz ve semboller
+وحافظة مرتبة: نصوص وسكرينات	Düzenli pano: metin ve ekran görüntüsü
+بدون سطر جديد	Satır başı yok
+لو اللعبة ترسل الرسالة لحالها	Oyun mesajı kendisi gönderiyorsa
+التحديث التلقائي	Otomatik güncelleme
+فعّل التحديث التلقائي	Otomatik güncellemeyi aç
+اضغط مرة وحدة، وبعدها يتحدث لحاله	Bir kez dokun, sonra kendisi güncellenir
+يتحدث لحاله	Kendisi güncellenir
+ما قدر يوصل للتحديث. تأكد من النت	Güncellemeye ulaşılamadı. İnterneti kontrol et
+الذاكرة ممتلية. فضّي شوي وجرّب	Depolama dolu. Biraz yer aç ve tekrar dene
+الملف ما نزل صح. جرّب مرة ثانية	Dosya düzgün inmedi. Tekrar dene
+جوالك رفض التحديث. حمّله من الموقع	Telefonun güncellemeyi reddetti. Siteden indir
+وقفت التحديث	Güncellemeyi durdurdun
+يركّب النسخة الجديدة…	Yeni sürüm kuruluyor…
+التطبيق يتسكر ثواني. افتحه من جديد	Uygulama birkaç saniye kapanır. Tekrar aç
+نسختك {v}	Sürümün: {v}
+ينزل… {n}%	İndiriliyor… %{n}
+حدّث هسة	Şimdi güncelle
+شوف إذا فيه جديد	Güncellemeleri denetle
+حمّله من الموقع	Siteden indir
+بدون ما تسوي شي، والشاشة مطفية	Sen bir şey yapmadan, ekran kapalıyken
+شغال: يتحدث والشاشة مطفية	Açık: ekran kapalıyken güncellenir
+شغال: ينزل لحاله، وجوالك يطلب ضغطة وحدة	Açık: kendisi iner, telefonun bir dokunuş ister
+بالواي فاي بس	Yalnızca Wi-Fi
+حتى ما يخلص باقتك	Mobil verini korur
+إعداداتك وكلماتك وحسابك تبقى مثل ما هي بعد كل تحديث.	Ayarların, kelimelerin ve hesabın her güncellemeden sonra aynı kalır.
+باقي خطوة وحدة	Bir adım kaldı
+اضغط «افتح الإعدادات»	“Ayarları aç”a dokun
+شغّل «السماح من هذا المصدر»	“Bu kaynaktan izin ver”i aç
+ارجع هنا، وخلاص	Buraya dön, bu kadar
+أندرويد يطلبها مرة وحدة حتى يقدر SwiftType يحدّث نفسه.	Android, SwiftType kendini güncelleyebilsin diye bir kez sorar.
+تمام! التحديث التلقائي شغال	Tamam! Otomatik güncelleme açık
+اضغط هنا وحدّث	Güncellemek için dokun
+النسخة الجديدة جاهزة	Yeni sürüm hazır
+تحدّث SwiftType إلى	SwiftType güncellendi:
+اضغط وشوف وش الجديد	Yenilikleri görmek için dokun
+ينزل ويتركّب لحاله والشاشة مطفية	Ekran kapalıyken kendisi iner ve kurulur
+تحدّث التطبيق! شوف وش الجديد	Uygulama güncellendi! Yenilikleri gör
+افتح الإعدادات	Ayarları aç

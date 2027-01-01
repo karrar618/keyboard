@@ -60,7 +60,7 @@ sh('am start -n com.mykb/.Main --es go talk');ok(wait(lambda:H("now().name==='ta
 # Google بدون حساب بالجوال: ما يطيح
 H("while(ST_.length>1)pop();window.__g=0;A.google().catch(e=>window.__g=e.code+' '+(e.why||''));1");time.sleep(8);shot('14_google');print('Google:',H('window.__g'));sh('input keyevent 4');time.sleep(2);alive('Google ما يطيّح التطبيق')
 # اللعبة: السطر ينقلب، ثم تدوير الشاشة
-sh('am start -n com.mykb/.Main');H("while(ST_.length>1)pop();S.put('apps',{'com.mykb':1});go('home')");time.sleep(1);tapjs("document.querySelector('main:not([hidden]) textarea')");time.sleep(3);K("[...'سلام هلا'].forEach(type)");time.sleep(1);v=H("document.querySelector('main:not([hidden]) textarea').value");ok(v and v==K("convert('سلام هلا')") and v!='سلام هلا','وضع اللعبة',v);shot('15_game')
+sh('am start -n com.mykb/.Main');H("while(ST_.length>1)pop();S.put('apps',{'com.mykb':1});go('home')");time.sleep(1);tapjs("(e=>e&&!e.hidden?e:document.querySelector('main:not([hidden]) textarea'))(document.querySelector('main:not([hidden]) .spb'))");time.sleep(3);K("[...'سلام هلا'].forEach(type)");time.sleep(1);v=H("document.querySelector('main:not([hidden]) textarea').value");ok(v and v==K("convert('سلام هلا')") and v!='سلام هلا','وضع اللعبة',v);shot('15_game')
 sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1');time.sleep(4);shot('16_land');ok(K('scr.w>scr.h'),'الكيبورد بالعرض',K('JSON.stringify(scr)'));ok(K("$('kb').offsetHeight<scr.h*.72"),'طوله مناسب');sh('settings put system user_rotation 0');time.sleep(3);H("S.del('apps')")
 # كل صفحات التطبيق تنفتح بدون أخطاء
 H("window.__e=[];addEventListener('error',e=>__e.push(e.message));1");
@@ -70,7 +70,7 @@ ok(H("__e.length")==0,'بدون أخطاء بالصفحات',H('__e.join()'));al
 # تغيير لغة التطبيق بزر التأكيد، والكيبورد يتبعها
 H("open_('lang')");time.sleep(1);H("[...document.querySelectorAll('.lgs button')].find(b=>b.textContent.includes('Türkçe')).click()");time.sleep(.6);ok(H("UI")=='ar','ما تتغير اللغة قبل التأكيد');shot('5_lang_pick')
 H("[...document.querySelectorAll('main:not([hidden]) .btn')].pop().click()");ok(wait(lambda:H("UI==='tr'&&document.documentElement.dir==='ltr'&&typeof go==='function'&&!!now()"),20),'اللغة تتغير بعد التأكيد',H('UI'));time.sleep(1.5);shot('6_tr_home')
-H("go('social')");time.sleep(2);shot('6_tr_social');H("go('home')");time.sleep(.5);tapjs("document.querySelector('main:not([hidden]) textarea')");time.sleep(3);ok(wait(lambda:K("UI==='tr'"),10),'الكيبورد يتبع لغة التطبيق',K('UI'));K("open_('set')");time.sleep(1);shot('6_tr_kb')
+H("go('social')");time.sleep(2);shot('6_tr_social');H("go('home')");time.sleep(.5);tapjs("(e=>e&&!e.hidden?e:document.querySelector('main:not([hidden]) textarea'))(document.querySelector('main:not([hidden]) .spb'))");time.sleep(3);ok(wait(lambda:K("UI==='tr'"),10),'الكيبورد يتبع لغة التطبيق',K('UI'));K("open_('set')");time.sleep(1);shot('6_tr_kb')
 sh('input keyevent 3');time.sleep(2);sh('input swipe 360 1300 360 300 300');time.sleep(3);shot('7_drawer');sh('am start -n com.mykb/.Main');time.sleep(2)
 ok(H('App.crash()')=='','بدون انهيار بالنهاية',H('App.crash()'));alive('التطبيق حي للنهاية')
 finish()

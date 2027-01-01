@@ -20,7 +20,11 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -85,13 +89,48 @@ final class Shots {
     try (Cursor q = c.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cols, MediaStore.Images.Media.DATE_ADDED + ">=? AND " + MediaStore.Images.Media._ID + ">?", new String[] {since, String.valueOf(last)}, MediaStore.Images.Media._ID + " ASC")) {
       while (q != null && q.moveToNext()) {
         long id = q.getLong(0);
-        String s = (q.getString(1) + "/" + q.getString(2)).toLowerCase(Locale.ROOT);
-        if (s.contains("screenshot") || s.contains("screen_shot") || s.contains("screen-shot") || s.contains("screencap"))
-          got |= save(c, ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id), q.getString(3));
+        if (isShot(q.getString(1), q.getString(2)))
+          got |= save(c, ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id), q.getString(3)) != null;
         last = id;
       }
     } catch (Exception e) { return; }
     if (got) { Boot.prefs(c).edit().putLong("shotLast", last).apply(); added.run(); }
+  }
+
+  /** يدوّر على سكرينات آخر نص ساعة حتى لو المراقبة فوّتت وحدة (أندرويد أحياناً ما يبلّغ، أو الخدمة كانت طافية).
+      اللي محفوظ من قبل أو اللي مسحه المستخدم ما يرجع. */
+  @SuppressWarnings("deprecation")
+  void catchUp() {
+    if (!"on".equals(state(c))) return;
+    sync();
+    String path = Build.VERSION.SDK_INT >= 29 ? MediaStore.Images.Media.RELATIVE_PATH : MediaStore.Images.Media.DATA;
+    String[] cols = {MediaStore.Images.Media._ID, MediaStore.Images.Media.DISPLAY_NAME, path, MediaStore.Images.Media.MIME_TYPE, MediaStore.Images.Media.DATE_ADDED, MediaStore.Images.Media.SIZE};
+    long from = Math.max(System.currentTimeMillis() / 1000 - 1800, Boot.prefs(c).getLong("shotWiped", 0) + 1);
+    Set<Long> have = sizes(c);
+    boolean got = false;
+    try (Cursor q = c.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cols, MediaStore.Images.Media.DATE_ADDED + ">=?", new String[] {String.valueOf(from)}, MediaStore.Images.Media.DATE_ADDED + " DESC")) {
+      for (int n = 0; q != null && n < 6 && q.moveToNext(); ) {
+        if (!isShot(q.getString(1), q.getString(2))) continue;
+        n++;
+        if (!have.add(q.getLong(5))) continue;
+        got |= save(c, ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, q.getLong(0)), q.getString(3), q.getLong(4) * 1000) != null;
+      }
+    } catch (Exception e) { return; }
+    if (got) added.run();
+  }
+  private static boolean isShot(String name, String dir) {
+    String s = (name + "/" + dir).toLowerCase(Locale.ROOT);
+    return s.contains("screenshot") || s.contains("screen_shot") || s.contains("screen-shot") || s.contains("screencap");
+  }
+  /** أحجام الملفات المحفوظة: صورتين بنفس الحجم بالبايت هي نفسها */
+  private static synchronized Set<Long> sizes(Context c) {
+    Set<Long> r = new HashSet<>();
+    JSONArray a = read(c);
+    for (int k = 0; k < a.length(); k++) {
+      JSONObject x = a.optJSONObject(k);
+      if (x != null) r.add(new File(dir(c), x.optString("id") + "." + ext(x.optString("m"))).length());
+    }
+    return r;
   }
 
   /* ===== الحفظ ===== */
@@ -109,7 +148,9 @@ final class Shots {
   static String mime(File f) { String n = f.getName(); return n.endsWith(".png") ? "image/png" : n.endsWith(".webp") ? "image/webp" : n.endsWith(".gif") ? "image/gif" : "image/jpeg"; }
   private static String ext(String m) { return m.endsWith("png") ? "png" : m.endsWith("webp") ? "webp" : m.endsWith("gif") ? "gif" : "jpg"; }
 
-  static synchronized boolean save(Context c, Uri u, String mime) {
+  static String save(Context c, Uri u, String mime) { return save(c, u, mime, System.currentTimeMillis()); }
+  /** يرجع رقم الصورة المحفوظة، أو null لو ما انحفظت */
+  static String save(Context c, Uri u, String mime, long when) {
     String id = Long.toString(System.currentTimeMillis(), 36) + Integer.toString((int) (Math.random() * 1296), 36);
     if (mime == null || !mime.startsWith("image/")) mime = "image/png";
     File f = new File(dir(c), id + "." + ext(mime));
@@ -126,16 +167,22 @@ final class Shots {
       if (o.outWidth <= 0) throw new IOException();
       int w = o.outWidth, h = o.outHeight;
       thumb(f, new File(dir(c), id + ".th"), w, h);
-      JSONArray a = new JSONArray(), old = read(c);
-      a.put(new JSONObject().put("id", id).put("m", mime).put("t", System.currentTimeMillis()).put("w", w).put("h", h));
-      int free = 1;
-      for (int k = 0; k < old.length(); k++) {
-        JSONObject x = old.getJSONObject(k);
-        if (x.optInt("p") == 1 || free++ < KEEP) a.put(x); else wipe(c, x);
-      }
-      write(c, a);
-      return true;
-    } catch (Throwable e) { f.delete(); return false; }
+      add(c, new JSONObject().put("id", id).put("m", mime).put("t", when).put("w", w).put("h", h));
+      return id;
+    } catch (Throwable e) { f.delete(); return null; }
+  }
+  private static synchronized void add(Context c, JSONObject me0) throws JSONException {
+    JSONArray a = new JSONArray(), old = read(c);
+    // الأحدث أول (بوقت أخذها)، والزايد عن الحد ينمسح إلا المثبت
+    List<JSONObject> all = new ArrayList<>();
+    all.add(me0);
+    for (int k = 0; k < old.length(); k++) all.add(old.getJSONObject(k));
+    all.sort((x, y) -> Long.compare(y.optLong("t"), x.optLong("t")));
+    int free = 0;
+    for (JSONObject x : all) {
+      if (x.optInt("p") == 1 || free++ < KEEP) a.put(x); else wipe(c, x);
+    }
+    write(c, a);
   }
 
   private static void thumb(File f, File to, int w, int h) throws IOException {
@@ -171,7 +218,7 @@ final class Shots {
     } catch (IOException e) { return ""; }
   }
   /** max = كم صورة، since = أحدث من هذا الوقت */
-  static synchronized String list(Context c, int max, long since) {
+  static String list(Context c, int max, long since) {
     JSONArray a = read(c), r = new JSONArray();
     try {
       for (int k = 0; k < a.length() && r.length() < max; k++) {
@@ -197,5 +244,6 @@ final class Shots {
       if (id.isEmpty() ? x.optInt("p") != 1 : id.equals(x.optString("id"))) wipe(c, x); else r.put(x);
     }
     write(c, r);
+    Boot.prefs(c).edit().putLong("shotWiped", System.currentTimeMillis() / 1000).apply();
   }
 }

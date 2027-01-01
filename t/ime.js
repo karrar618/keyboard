@@ -14,7 +14,16 @@ window.Android={
   edit(k){IME.calls.push(['edit',k])},picker(){IME.calls.push(['picker'])},openApp(p){IME.calls.push(['openApp',p])},
   clips(){const r=JSON.stringify(IME.clips);IME.clips=[];return r},clip(){return IME.clip},
   shots(m,s){return JSON.stringify(IME.shots.filter(x=>x.t>=s).slice(0,m))},shotPin(i,o){IME.shots.forEach(x=>{if(x.id===i)x.p=o?1:0})},shotDel(i){IME.shots=IME.shots.filter(x=>i?x.id!==i:x.p)},
-  shotPaste(i){IME.calls.push(['shot',i]);setTimeout(()=>onPasted(IME.img===false?'copied':'ok'),10)},painted(){}
+  shotPaste(i){IME.calls.push(['shot',i]);setTimeout(()=>onPasted(IME.img===false?'copied':'ok'),10)},painted(){},
+  shotsState(){return IME.shotsSt||'on'},shotScan(){IME.calls.push(['shotScan'])},
+  weak(){return !!IME.weak},
+  translate(id,from,to,text){IME.calls.push(['translate',from,to,text]);setTimeout(()=>{const n=[from,to].filter(x=>(IME.need||[]).includes(x));if(n.length)return onJob(id,'','need:'+n.join(','));onJob(id,IME.fail?'':'<'+to+'>'+text,IME.fail||'')},IME.delay||25)},
+  trGet(id,l){IME.calls.push(['trGet',l]);setTimeout(()=>{IME.need=(IME.need||[]).filter(x=>x!==l);IME.models=[...(IME.models||[]),l];onJob(id,'','')},80)},
+  trModels(id){setTimeout(()=>onJob(id,JSON.stringify(IME.models||['ar']),''),10)},
+  trEnd(){IME.calls.push(['trEnd'])},
+  identify(id,t){setTimeout(()=>onJob(id,IME.lang||'en',''),10)},
+  copy(s){IME.calls.push(['copy',s]);IME.clip=s},gt(){IME.calls.push(['gt'])},
+  micStart(t){IME.calls.push(['micStart',t]);setTimeout(()=>onMic('ready',''),10)},micDone(){IME.calls.push(['micDone'])},micStop(){IME.calls.push(['micStop'])},micAllow(){IME.calls.push(['micAllow'])}
 };
 window.OPEN=(o={})=>{const I=IME;I.a=I.b=-1;onOpen({w:innerWidth,h:window.SH||800,act:4,priv:0,kind:'',raw:0,img:0,keep:0,game:0,pkg:'com.app',name:'تطبيق',soft:0,re:0,...o})};
 /* اضغط زر بالحرف اللي عليه */

@@ -61,6 +61,65 @@ html[dir=ltr] #bar .fq{direction:ltr}
 #kb #res button{flex:0 0 46px;height:48px;font-size:29px;font-family:var(--ef)}
 #res p{flex:1;text-align:center;font-size:14px;color:var(--mut)}
 
+/* ===== ترتيب الأزرار بالسحب ===== */
+#bar .mv{opacity:1;box-shadow:inset 0 0 0 1.5px var(--line2);touch-action:none;cursor:grab}
+#kb .src,#bar .mv.src{opacity:.25}
+#kb .swp{background:var(--hi16);box-shadow:inset 0 0 0 2px var(--hi)}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#kb .mc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:68px;border-radius:14px;background:var(--fnx,var(--fn));font-size:11.5px;line-height:1.25;touch-action:none;text-align:center;padding:0 2px}
+#kb .mc svg{width:24px;height:24px}.mc span{pointer-events:none}
+#kb .mc.on{color:var(--hi)}
+/* مربعات الإعدادات السريعة */
+.mg.qs{padding-top:4px}#kb .qs .mc{touch-action:pan-y}#kb .qs .mc.act{background:var(--hi);color:var(--hiink)}#kb .qs .mc.dim{opacity:.4}.card.lines{margin-top:8px}.qs~.maker{margin-top:10px}
+.ghost{position:absolute;width:52px;height:52px;border-radius:14px;background:var(--pop);box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 0 0 1.5px var(--hi);display:grid;place-items:center;pointer-events:none;z-index:20}
+#kb .ghost svg{width:26px;height:26px}
+.dm{position:absolute;width:3px;border-radius:3px;background:var(--hi);z-index:19;pointer-events:none}
+.mhint{color:var(--mut);font-size:13px;line-height:1.65;margin:2px 6px 10px;text-align:center}
+#kb .lk{display:block;width:100%;padding:12px 0 4px;color:var(--mut);font-size:13px;text-align:center;text-decoration:underline}
+
+/* ===== الترجمة ===== */
+#trb{flex:none;height:var(--trh,78px);display:flex;flex-direction:column;gap:3px;padding:3px 8px 0;overflow:hidden}
+#trb .src{flex:1;min-height:0;overflow:hidden;background:var(--fnx,var(--fn));border-radius:11px;padding:3px 11px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+#trb .src u{display:inline-block;width:2px;height:1.15em;background:var(--hi);vertical-align:text-bottom;margin:0 1px;animation:blink 1s steps(2) infinite;text-decoration:none}
+#trb .ph{color:var(--mut)}
+#trb .out{flex:none;height:24px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;overflow:hidden;white-space:nowrap;padding:0 4px}
+#trb .pv,#trb .note{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#trb .note{color:var(--mut);font-size:12.5px}#trb .err{color:var(--ink)}
+#trb .gm{flex:none;font:normal 9.5px/1 Roboto,sans-serif;color:var(--mut);direction:ltr}
+#kb .dl{flex:none;padding:0 13px;height:24px;border-radius:8px;background:var(--hi);color:var(--hiink);font-size:13px}
+.land #trb .src{font-size:14.5px}
+.trh{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:100%}
+#kb .lg{flex:1;min-width:0;height:calc(var(--bar) - 10px);border-radius:11px;background:var(--fnx,var(--fn));font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+#kb .lg.dn,#kb .lg:active{background:var(--hi);color:var(--hiink)}
+.li.sel>b{color:var(--hi);font-weight:600}
+.have{flex:none;opacity:.55}
+.rxl{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+#kb .rxl svg{width:18px;height:18px;opacity:.6}
+.rxo{padding:9px 14px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--mut);max-height:84px;overflow-y:auto}
+.rxt{padding:11px 14px;font-size:18px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin-top:8px;user-select:text}
+.rxm{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;font-size:13.5px;line-height:1.6;margin-top:8px}
+#kb .rxm .dl{height:34px}
+
+
+.rxb{display:flex;gap:8px;margin-top:8px}
+#kb .rxb button{flex:1;height:42px;border-radius:12px;background:var(--fnx,var(--fn));font-size:14.5px}
+#kb .rxb button.hi{background:var(--hi);color:var(--hiink)}
+#kb .gmk{display:block;width:100%;text-align:center;font:normal 11px/1.4 Roboto,sans-serif;color:var(--mut);margin-top:8px;direction:ltr}
+#bar .pst.trc{flex:none;gap:6px;padding:0 11px}
+
+/* ===== المايك ===== */
+.micp{display:flex;flex-direction:column;height:100%;gap:6px}
+.micw{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;overflow:hidden}
+#kb .micw .lg{flex:none;width:auto;height:28px;padding:0 14px;font-size:12.5px;font-weight:500}
+#kb .micb{width:66px;height:66px;flex:none;border-radius:50%;background:var(--hi);color:var(--hiink);display:grid;place-items:center;box-shadow:0 0 0 calc(var(--lv,0)*14px) var(--hi16);transition:box-shadow .09s}
+#kb .micb svg{width:30px;height:30px}
+#kb .micb.live{animation:micp 1.6s ease-in-out infinite}
+@keyframes micp{50%{transform:scale(1.06)}}
+.mst{font-size:13.5px;color:var(--mut);text-align:center;line-height:1.5}.mst.err{color:var(--ink)}
+.mpv{font-size:14px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.micr{display:flex;gap:6px;height:var(--k);flex:none;direction:ltr;padding-bottom:1px}
+#kb .micr .key{flex:1}#kb .micr .key.sp{flex:3;font-size:14px}
+
 /* ===== الأزرار ===== */
 #body{flex:1;min-height:0;position:relative;margin-top:var(--gap);margin-bottom:var(--kbpad)}
 #k{display:flex;flex-direction:column;gap:var(--gap);touch-action:none;position:absolute;inset:0;font-family:var(--kf);transition:opacity .12s}
@@ -115,15 +174,16 @@ html[dir=ltr] #panel{direction:ltr}
 #kb .seg button{flex:1;height:38px;border-radius:10px;font-size:14px}
 #kb .seg button.on{background:var(--hi);color:var(--hiink)}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.clip{background:var(--fnx,var(--fn));border-radius:14px;height:88px;display:flex;flex-direction:column}
+.clip{background:var(--fnx,var(--fn));border-radius:14px;height:80px;display:flex;flex-direction:column}
 #kb .clip>button{flex:1;min-height:0;padding:9px 12px 0;font-size:14px;line-height:1.45;overflow:hidden;white-space:pre-wrap;word-break:break-word;text-align:start}
 .clip div{display:flex;justify-content:flex-end;flex:none}
 #kb .clip div button{width:40px;height:32px;display:grid;place-items:center;opacity:.6}
 #kb .clip div svg{width:17px;height:17px}
 #kb .clip div button.on{color:var(--hi);opacity:1}
 /* السكرينات */
-.sh{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;padding-bottom:2px}.sh::-webkit-scrollbar{display:none}
-.sh div{position:relative;flex:0 0 74px;height:112px;border-radius:12px;overflow:hidden;background:var(--fn)}
+.sh{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.sh div{position:relative;height:124px;border-radius:12px;overflow:hidden;background:var(--fn)}
+#kb .ctabs{position:sticky;top:0;z-index:2;display:flex;gap:4px;margin:0 -6px 8px;padding:2px 6px 6px;background:var(--bg)}#kb .ctabs button{flex:1;height:40px;border-radius:12px;background:var(--fnx,var(--fn));color:var(--mut);font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}#kb .ctabs button.on{background:var(--key);color:var(--ink);font-weight:600}.ctabs i{font-style:normal;font-size:12px;opacity:.75}
 #kb .sh .im{width:100%;height:100%;display:block}.sh img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 #kb .sh .op{position:absolute;bottom:0;width:50%;height:30px;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff}
 #kb .sh .op svg{width:16px;height:16px}#kb .sh .op.on{color:var(--hi)}
@@ -180,3 +240,9 @@ html[dir=ltr] #rz .fr{direction:ltr}
 #rz .act{display:flex;gap:10px}
 #kb #rz .act button{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;background:var(--key);font-size:14.5px}#kb #rz .act .ok{background:var(--hi);color:var(--hiink)}
 @media (prefers-reduced-motion:reduce){#fx i{animation:none!important}}
+/* وضع الجوال الضعيف: بدون حركات */
+.lite #kb *,.lite #kb *::before,.lite #kb *::after{animation:none!important;transition:none!important}
+.lite .pst.tm::after{display:none}
+
+#kb .oth{grid-column:1/-1;width:100%;height:44px;margin-top:8px;border-radius:12px;background:var(--fnx,var(--fn));font:14px/1.4 "ST Sans",sans-serif;color:var(--mut)}
+#kb .sy button.sm{grid-column:span 2;font-size:16px}

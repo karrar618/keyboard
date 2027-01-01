@@ -8,7 +8,7 @@ const wearTheme=c=>{S.put('theme',c);ecoHook.forEach(f=>f())};
 let lookTab='th';
 PAGE.look={r(m){const bar=h('div'),pv=preview(),box=h('div',{style:'margin-top:16px'}),say=()=>pv.put();
   const tabs=[['th',T('سمات')],['fx',T('إضاءة')],['key',T('الأزرار')],['font',T('الخط')],['bg',T('صورة')],['col',T('لونك')]];
-  m.append(h('div.hd',{style:'margin-bottom:0'},h('h1',T('المظهر')),h('button.kc',{'aria-label':T('مشاركة السمة'),html:svg('share'),onclick:()=>shareLook()})),h('div.pvw',pv),bar,box);
+  m.append(h('div.hd',{style:'margin-bottom:0'},h('h1',T('المظهر')),cap('theme',52),h('button.kc',{'aria-label':T('مشاركة السمة'),html:svg('share'),onclick:()=>shareLook()})),h('div.pvw',pv),bar,box);
   const grid=(l,cur,cls,mk,set)=>{const g=h('div.'+cls);l.forEach(x=>g.append(h('button',{cls:(cls==='ths'?'th ':'')+(cur(x)?'on':''),onclick:e=>{set(x);[...g.children].forEach(c=>c.classList.toggle('on',c===e.currentTarget));say()}},mk(x))));return g};
   const range=(k,t,d,lo,hi,f)=>rng({t:T(t),min:lo,max:hi,v:+S.get(k,d),f,set:v=>{S.set(k,v);say()}});
   const P={

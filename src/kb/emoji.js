@@ -47,21 +47,34 @@ function emoTabE(w){
     let cur=0;const mark_=i=>{if(i===cur)return;btns[cur].classList.remove('on');btns[i].classList.add('on');cur=i};
     let q=0;g.addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const y=g.scrollTop+30;let i=secs.length-1;while(i&&secs[i].offsetTop>y)i--;if(g.scrollTop+g.clientHeight>=g.scrollHeight-2)i=secs.length-1;mark_(i)})},{passive:true});
     emoTouch(g)})}
+/* خطوط الألعاب ما فيها إلا الحروف والأرقام والعلامات العادية، وغيرها يطلع مربعات: فهذي كلها من أزرار الكيبورد العادي */
+const GFACES=[['ضحك وفرح','^_^|(^_^)|^o^|(^o^)/|:)|:D|=D|xD|XD|:P|;)|(n_n)|\\(^o^)/|(*^_^*)'],['حب','<3|<3 <3 <3|(^3^)|:*|(*_*)|*_*|</3'],['حماس وقتال','(>_<)|>:)|>:D|B)|(-_-)|o_O|O_O|(o_o)|!!!|GG|EZ|d(^_^)b|(9_9)|9(>_<)9'],['زعل وتعب','T_T|(T_T)|;_;|(;_;)|:(|:\'(|>_<|-_-|(-_-) zZz|u_u|(x_x)|x_x|._.'],['حيوانات','=^_^=|(=^.^=)|<*))><|(o.o)|(\")_(\")|@(^_^)@|~(^._.)']];
+const GSYMS=[['للأسماء واللعب','xX Xx -= =- << >> >>> <<< [ ] { } | || ~ ~~ * ** *** # ## @ $ $$ % & + ++ = == ^ _ __ !! ?! ... -- /// \\\\ :: <3'],['أسهم','-> <- => <= --> <-- ==> <== >> << ^ v'],['حساب','+ - * / = % < > ( ) 1/2 1/4 x2 x3 10/10 100%'],['ممكن تشتغل بأغلب الألعاب','« » ° ± × ÷ • © ® € £ ½']];
+/* more = الأشكال الثانية: تطلع بالتطبيقات، وبالألعاب ورا زر لأنها غالباً مربعات */
+let emoAll=false;
+function gSets(f,safe,rest,put){const g=app.game;
+  const add=l=>l.forEach(([n,s])=>{el('h4','',T(n),f);put(s)});
+  if(!g){add(rest);el('h4','',T('تشتغل داخل الألعاب'),f);add(safe);return}
+  add(safe);if(emoAll)return add(rest);
+  const b=el('button','oth',T('أشكال ثانية (أغلب الألعاب تطلعها مربعات)'),f);b.onclick=()=>{buzz(8);b.remove();emoAll=true;add(rest)}}
 const FACES=[['فرح','ヽ(^o^)丿|(＾▽＾)|(≧▽≦)|٩(◕‿◕)۶|(o^▽^o)|(✿◠‿◠)|(¬‿¬)|(◕‿◕)|ʘ‿ʘ|(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧'],['حب','(♥‿♥)|(◍•ᴗ•◍)❤|(づ￣ ³￣)づ|♡(˃͈ દ ˂͈ ༶ )|(｡♥‿♥｡)|( ˘ ³˘)♥'],['حماس وقتال','(ง •̀_•́)ง|ᕦ(ò_óˇ)ᕤ|(⌐■_■)|(•_•)|(ಠ_ಠ)|╰(‵□′)╯|(ノಠ益ಠ)ノ|(╯°□°)╯︵ ┻━┻|┬─┬ノ( º _ ºノ)|▄︻デ══━一'],['زعل وتعب','(╥﹏╥)|(ಥ﹏ಥ)|(T_T)|(｡•́︿•̀｡)|(×_×)|(-_-) zzz|(；一_一)|¯\\_(ツ)_/¯'],['حيوانات','ʕ•ᴥ•ʔ|(=^･ω･^=)|(•ㅅ•)|ʕ￫ᴥ￩ʔ|૮₍ ˃ ⤙ ˂ ₎ა|(◕ᴥ◕)|<º)))><']];
 const press=(b,fn)=>{b.onclick=()=>{buzz(8);fn()};return b};
-function emoTabF(w){const g=el('div','eg','',w),f=el('div','fc','',g);f.style.padding='0 6px';FACES.forEach(([n,s])=>{el('h4','',T(n),f);s.split('|').forEach(x=>press(el('button','',x,f),()=>type(x)))})}
+function emoTabF(w){const g=el('div','eg','',w),f=el('div','fc','',g);f.style.padding='0 6px';gSets(f,GFACES,FACES,s=>s.split('|').forEach(x=>{const b=el('button','',x,f);b.dir='ltr';press(b,()=>type(x))}))}
 const SYMS=[['للأسماء','꧁ ꧂ ༒ ☬ ツ 亗 ღ 彡 〆 ϟ ψ メ 々 ♛ ♕ ♔ ♚ ☠ ⚔ ⚡ ✞ ࿐ ᭄ ༺ ༻ 『 』 【 】 「 」 《 》 ⟪ ⟫ ◥ ◤ ◢ ◣ ▓ ▒ ░ ﹏ ෴ ×͜×'],['نجوم وقلوب','★ ☆ ✦ ✧ ✪ ✯ ✰ ✿ ❀ ❁ ❖ ♡ ♥ ❥ ❣ ☾ ☽ ☼ ❄ ♪ ♫'],['أسهم','← → ↑ ↓ ➜ ➤ ➥ ↩ ↪ ⇄ ⇅ ⟳ » «'],['أشكال','● ○ ■ □ ▪ ▫ ▲ ▼ ◆ ◇ ◉ ◎ ✔ ✖ ✘ ☑ ∞ • ° ┃ ━ ═ ║'],['حساب وعملات','± × ÷ ≈ ≠ ≤ ≥ √ π Ω µ ½ ¼ ¾ ‰ € £ ¥ ₺ ₽ ₹ ₿ © ® ™']];
 function emoTabS(w){const g=el('div','eg','',w),f=el('div','sy','',g);f.style.padding='0 6px';
   const b=el('button','',T('اسم فاضي: اضغط هنا ينكتب حرف مخفي'),f);b.style.cssText='grid-column:1/-1;font:14px/1.5 "ST Sans",sans-serif;background:var(--hi16);margin-top:4px';press(b,()=>{type('\u3164');toast(T('انكتب حرف مخفي، ما يبان بس محسوب'))});
-  SYMS.forEach(([n,s])=>{el('h4','',T(n),f);s.split(' ').forEach(x=>press(el('button','',x,f),()=>type(x)))})}
+  gSets(f,GSYMS,SYMS,s=>s.split(' ').forEach(x=>{const b=el('button',x.length>2?'sm':'',x,f);b.dir='ltr';press(b,()=>type(x))}))}
 /* الزخرفة تشتغل على آخر سطر كتبته */
 const lineNow=()=>{const l=full().split('\n').pop();return [...l].length<=40?l:buf};
 function emoTabD(w){const g=el('div','eg','',w),f=el('div','fc dc','',g),s=lineNow();f.style.padding='0 6px';
   if(!s.trim()||raw){el('div','empty',T('اكتب اسمك أول، وبعدها افتح الزخرفة وتلقاه هنا بأشكال كثيرة'),g);return}
   el('h4','',T('اضغط على شكل ويتبدل مكان اللي كتبته'),f);
-  decorate(s).forEach(x=>{const b=el('button','',x,f);b.dir='auto';press(b,()=>{const old=lineNow(),inBuf=buf.length>=old.length;
+  const safe=decoSafe(s),fancy=decorate(s).filter(x=>!safe.includes(x));
+  const put=l=>l.forEach(x=>{const b=el('button','',x,f);b.dir='auto';press(b,()=>{const old=lineNow(),inBuf=buf.length>=old.length;
     if(inBuf){buf=buf.slice(0,buf.length-old.length)+x;stale=0;autoSp=false;Android.compose(convert(buf))}else{const n=old.length-buf.length;ctx=ctx.slice(0,-n);buf=x;Android.recompose(n,x)}
-    open_('');later()})})}
+    open_('');later()})});
+  if(!app.game){put(fancy);el('h4','',T('تشتغل داخل الألعاب'),f);put(safe)}
+  else{put(safe);if(emoAll)put(fancy);else{const b=el('button','oth',T('أشكال ثانية (أغلب الألعاب تطلعها مربعات)'),f);b.onclick=()=>{buzz(8);b.remove();emoAll=true;put(fancy)}}}}
 function emojiBar(B){ib('go',T('رجوع'),()=>open_(''),'tg');
   if(emoTab!=='emo'){el('div','ti',T({face:'وجوه نصية',sym:'رموز للألعاب',deco:'زخرفة الأسماء'}[emoTab]),B);el('div','tg','',B).style.flex='0 0 42px';return}
   const b=el('button','fq','',B);b.innerHTML=svg('search');el('span','',T('ابحث: ضحك، قلب، نار…'),b);tap(b,openFind)}

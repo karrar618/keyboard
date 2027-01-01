@@ -848,7 +848,7 @@ RGB متحرك	Animiertes RGB
 ينحذف اسمك وصفحتك ونقاطك ومحادثتك مع المطوّر، وما ترجع.	Name, Seite, Punkte und der Chat mit dem Entwickler werden endgültig gelöscht.
 ينرسل معها: {d}	Wird mitgesendet: {d}
 يوصلك رابط تأكيد على إيميلك، وتاخذ 40 نقطة لما تفتحه.	Du bekommst einen Bestätigungslink per E-Mail und 40 Punkte, wenn du ihn öffnest.
-يوم	Tag
+يوم	1 Tag
 اختر صورة من جوالك	Foto vom Handy wählen
 حط صورة	Foto hinzufügen
 غيّر الصورة	Foto ändern
@@ -874,3 +874,371 @@ RGB متحرك	Animiertes RGB
 صرت المالك!	Du bist jetzt der Besitzer!
 لسه المالك حساب ثاني. تأكد إنك لصقت المعرّف وضغطت Enter	Besitzer ist noch ein anderes Konto. Hast du die ID eingefügt und Enter gedrückt?
 لا، خله مثل ما هو	Nein, so lassen
+أرقامك بصفحتك	Deine Zahlen im Profil
+أرقامي بصفحتي	Meine Zahlen im Profil zeigen
+أسمعك... تكلم	Ich höre... sprich
+أي لغة؟	Welche Sprache?
+إغلاق الترجمة	Übersetzung schließen
+إلى	Nach
+احذف	Löschen
+اختار اللغة	Sprache wählen
+اختياراتك	Deine Auswahl
+اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.	Zieh ein Symbol dorthin, wo du willst. Oben erscheint es in der Leiste, unten bleibt es hier. Tippe zum Öffnen darauf.
+اسمح	Erlauben
+اضغط المايك وتكلم	Tippe auf das Mikrofon und sprich
+اضغط هنا، دقيقة وحدة	Hier tippen, dauert eine Minute
+اضغط ⋯ بالكيبورد واسحبها	Drück ⋯ auf der Tastatur und zieh sie
+اكتب هنا وتنترجم	Hier schreiben und übersetzen
+الأداء	Leistung
+الإضاءة طافية لأن وضع الجوال الضعيف شغّال	Beleuchtung ist aus, weil der Modus für schwache Handys an ist
+الترجمة	Übersetzung
+الترجمة تصير داخل جوالك بمكتبة ML Kit من Google، ونصك ما ينرسل لأي مكان.	Übersetzt wird auf deinem Handy mit Googles ML Kit; dein Text wird nirgendwohin gesendet.
+الترجمة والمايك	Übersetzung und Mikrofon
+الجوال الضعيف	Schwaches Handy
+الكيبورد يحتاج إذن المايك	Die Tastatur braucht die Mikrofon-Berechtigung
+اللغات المنزّلة	Geladene Sprachen
+اللي تستخدمها	Zuletzt genutzt
+اللي تكتبه ما ينرسل لأي مكان. كلماتك المتعلّمة وعباراتك وحافظتك بجوالك فقط.	Was du tippst, wird nirgendwohin gesendet. Gelernte Wörter, Sätze und Zwischenablage bleiben auf deinem Handy.
+المايك	Mikrofon
+المايك يحتاج نت	Das Mikrofon braucht Internet
+الناس تشوف كم كلمة كتبت، مو كلامك	Andere sehen, wie viele Wörter du getippt hast, nicht was
+الناس تشوف كم كلمة كتبت، وتقدر تخفيها	Andere sehen deine Wortzahl, du kannst sie verbergen
+انتسخت	Kopiert
+انسخ الترجمة	Übersetzung kopieren
+انسخها واضغط «ترجم»	Kopiere sie und tippe auf „Übersetzen“
+بالكيبورد اضغط زر الترجمة، واكتب بلغتك، والترجمة تنكتب بالخانة وأنت تكتب	Tippe auf der Tastatur auf Übersetzen und schreib in deiner Sprache; die Übersetzung erscheint direkt im Feld
+بدّل اللغتين	Sprachen tauschen
+تبي ترتب الأزرار؟ اضغط ⋯ واسحبها وين ما تبي	Knöpfe anordnen? Tippe auf ⋯ und zieh sie, wohin du willst
+تتكلم ويصير كلامك كتابة	Sprich, und es wird zu Text
+تجي جاهزة	Schon dabei
+تحتاج تنزّل {l} (حوالي 30 ميجا، مرة وحدة)	Du musst {l} laden (ca. 30 MB, einmalig)
+تحذف {l}؟	{l} löschen?
+ترتيب أزرار الشريط	Reihenfolge der Leistenknöpfe
+ترتيب الأزرار	Knöpfe anordnen
+ترجم	Übersetzen
+ترجم الرسائل إلى	Nachrichten übersetzen in
+ترجم السكرين	Screenshot übersetzen
+ترجمة	Übersetzen
+ترجمة رسالة	Nachricht übersetzen
+ترجمة رسالة غيرك	Nachrichten anderer übersetzen
+تصير داخل جوالك ونصك ما ينرسل. تنزيل اللغة يحتاج نت، ومكتبة Google توصلها معلومات تشخيص (نوع الجهاز والتطبيق ولغتي الترجمة) بدون نصك.	Passiert auf deinem Handy, dein Text wird nicht gesendet. Sprachen laden braucht Internet, und Googles Bibliothek erhält Diagnosedaten (Gerät, App und die beiden Sprachen) ohne deinen Text.
+تغيير الكيبورد	Tastatur wechseln
+تقدر تنزّلها مرة ثانية بأي وقت.	Du kannst sie jederzeit wieder laden.
+تكتب بالعربي وتنرسل بالإنجليزي وغيره	Arabisch schreiben, Englisch und mehr senden
+تكتب بلغتك وتنرسل بلغة ثانية	In deiner Sprache schreiben, in anderer senden
+تكلم	Sprechen
+تم، القواعد الجديدة شغالة	Fertig, die neuen Regeln funktionieren
+جوالك ما فيه خدمة تحويل الكلام. ثبّت تطبيق Google أو حدّثه	Dein Handy hat keinen Sprachdienst. Installiere oder aktualisiere die Google-App
+حدّث قواعد Firebase	Firebase-Regeln aktualisieren
+رتّب أزرارك	Ordne deine Knöpfe
+رجع الترتيب الأصلي	Standardreihenfolge wiederhergestellt
+رجّع الترتيب الأصلي	Standardreihenfolge wiederherstellen
+رجّع ترتيب أزرار الشريط	Leistenknöpfe zurücksetzen
+رد عليه	Antworten
+رسالة بلغة ثانية: انسخها واضغط «ترجم» فوق الأزرار	Nachricht in anderer Sprache: kopieren und über den Tasten auf „Übersetzen“ tippen
+زر الترجمة	Übersetzen-Knopf
+زر المايك	Mikrofon-Knopf
+فيه ميزات جديدة تحتاج القواعد الجديدة. نفس الخطوات القديمة:	Neue Funktionen brauchen die neuen Regeln. Gleiche Schritte wie vorher:
+قواعد Firebase تحتاج تحديث	Firebase-Regeln müssen aktualisiert werden
+كل اللغات	Alle Sprachen
+كل لغة حوالي 30 ميجا، تنزل مرة وحدة وبعدها تترجم بدون نت. الكوردية والأذربيجانية مو متوفرة للترجمة.	Jede Sprache ist ca. 30 MB groß, wird einmal geladen und übersetzt dann offline. Kurdisch und Aserbaidschanisch gibt es nicht.
+كلمة كتبها	Getippte Wörter
+لحظة...	Einen Moment...
+لغات الترجمة والمايك	Sprachen für Übersetzung und Mikrofon
+لغات ثانية	Andere Sprachen
+لغة الكلام	Sprache beim Sprechen
+لهجة المايك	Mikrofon-Dialekt
+لهجتك بالمايك	Dein Dialekt beim Mikrofon
+لو دخلت الشات العام: اسمك وصورتك ونبذتك ورسائلك يشوفها الكل، وعدد كلماتك (تقدر تخفيه من الإعدادات). إيميلك ما يطلع لأحد.	Im öffentlichen Chat sehen alle Name, Bild, Info, Nachrichten und Wortzahl (die Zahl kannst du in den Einstellungen verbergen). Deine E-Mail sieht niemand.
+ما اشتغل المايك، جرّب مرة ثانية	Das Mikrofon ging nicht, versuch es erneut
+ما سمعت شي. اضغط المايك وجرّب	Nichts gehört. Tippe aufs Mikrofon und versuch es
+ما عرفت لغته. اختارها من فوق	Sprache nicht erkannt. Wähle sie oben
+ما قدر يترجم	Übersetzen fehlgeschlagen
+ما قدر يقرأ السكرين	Screenshot konnte nicht gelesen werden
+ما قدر ينزّلها. تأكد من النت	Download fehlgeschlagen. Prüfe dein Internet
+ما لقيت كتابة أقدر أقراها (يقرأ الحروف اللاتينية بس)	Kein lesbarer Text (liest nur lateinische Buchstaben)
+ما لقيت لغة بهذا الاسم	Keine Sprache mit diesem Namen
+ما يشتغل إلا لما تضغطه. صوتك يروح لخدمة تحويل الكلام بجوالك (غالباً من Google) وممكن ترسله لخوادمها.	Läuft nur, wenn du darauf tippst. Deine Stimme geht an den Sprachdienst des Handys (meist Google), der sie an seine Server senden kann.
+مسافة	Leertaste
+من	Von
+نزلت {l}	{l} heruntergeladen
+نزّل اللغات واختار لهجتك	Sprachen laden und Dialekt wählen
+نزّل اللغة أول	Lade zuerst die Sprache
+نزّل لغة	Sprache laden
+نزّلها	Laden
+هذا مكتوب فرانكو (عربي بحروف إنجليزية)، وما أقدر أترجمه	Das ist Arabizi (Arabisch in lateinischer Schrift), das kann ich nicht übersetzen
+هذي اللغة مو متوفرة بالمايك على جوالك	Diese Sprache gibt es beim Mikrofon auf deinem Handy nicht
+وضع التخفي شغال	Inkognitomodus ist an
+وضع الجوال الضعيف	Modus für schwache Handys
+وقف	Stopp
+يترجم...	Übersetzt...
+يخف التطبيق على الجوالات الضعيفة	Macht die App auf schwachen Handys leichter
+يطفي الحركات والإضاءة حتى يخف	Schaltet Animationen und Licht ab, damit es leichter läuft
+يطفي الحركات والإضاءة حتى يخف التطبيق والكيبورد	Schaltet Animationen und Licht ab, damit App und Tastatur leichter laufen
+يقرأ السكرين...	Screenshot wird gelesen...
+ينزّل اللغة... خلّ النت شغال	Sprache wird geladen... Internet anlassen
+ينزّل...	Wird geladen...
+رتّب الأسطر الطويلة	Lange Zeilen ordnen
+الكلام الطويل ينقرا من فوق لتحت	Langer Text liest sich von oben nach unten
+طول السطر	Zeilenlänge
+طريقة فصل الأسطر	Art des Zeilenumbruchs
+إذا الأسطر تلخبطت غيّر طول السطر، أو جرّب الطريقة الثانية	Wenn Zeilen durcheinandergeraten, Zeilenlänge ändern oder Methode 2 probieren
+طريقة 1	Methode 1
+طريقة 2	Methode 2
+{n} حرف	{n} Zeichen
+أسطر الألعاب	Zeilen in Spielen
+هذا التطبيق يعرض العربي صح، ما يحتاج وضع الألعاب	Diese App zeigt Arabisch richtig an, der Spielmodus ist nicht nötig
+أداة قراءة الصور تنزل أول مرة. خلّ النت شغال وانتظر	Die Texterkennung wird beim ersten Mal geladen. Lass das Internet an und warte
+ما قدرت أنزّل أداة القراءة. تأكد من النت وجرّب مرة ثانية	Die Texterkennung konnte nicht geladen werden. Prüfe das Internet und versuche es erneut
+المستخدمين	Nutzer
+متصلين هسة	Jetzt online
+دخلوا اليوم	Heute aktiv
+كل المستخدمين	Alle Nutzer
+المتصلين هسة	Wer ist online
+ما فيه أحد متصل هسة	Gerade ist niemand online
+زوار بدون حساب: {n}	Gäste ohne Konto: {n}
+أرقام ثانية	Weitere Zahlen
+الحسابات المسجلة	Registrierte Konten
+مرات تحميل التطبيق	App-Downloads
+من صفحة التحميل، وتشمل التحديثات	Von der Download-Seite, inklusive Updates
+«كل المستخدمين» تنحسب من اللي حدّثوا لنسخة 3.1 وفتحوا التطبيق. «متصل» يعني فاتح التطبيق بآخر 3 دقايق.	„Alle Nutzer“ zählt alle, die auf 3.1 aktualisiert und die App geöffnet haben. „Online“ heißt: App in den letzten 3 Minuten offen.
+حتى ينعدّ الزوار: شغّل «الدخول المجهول»	Um Gäste zu zählen, „anonyme Anmeldung“ einschalten
+اضغط Add new provider ثم Anonymous	Tippe auf Add new provider, dann Anonymous
+فعّل Enable واضغط Save	Enable einschalten und auf Save tippen
+حدّث القواعد	Regeln aktualisieren
+كم واحد، ومين متصل هسة	Wie viele, und wer online ist
+{n} مستخدم، و{m} متصل هسة	Nutzer: {n}, online: {m}
+أبين إني متصل	Zeigen, dass ich online bin
+المطوّر يشوف إنك فاتح التطبيق	Der Entwickler sieht, dass die App offen ist
+عدّ المستخدمين	Nutzerzählung
+وأنت فاتح التطبيق يوصلنا إن فيه جوال متصل ورقم النسخة، بدون اسمك. ولو مسجّل دخول، المطوّر يشوف إنك متصل. تقدر تطفيها من الإعدادات.	Solange die App offen ist, erfahren wir, dass ein Telefon online ist, und die Version, ohne deinen Namen. Angemeldet sieht der Entwickler, dass du online bist. In den Einstellungen abschaltbar.
+المتابعة	Folgen
+المتابعين	Follower
+يتابع	Folgt
+متابعة	Folgen
+تتابعه	Folge ich
+متابعيك واللي تتابعهم يشوفهم باقي المستخدمين.	Andere Nutzer sehen deine Follower und wem du folgst.
+اكتب ضحك، وتطلع 😂 فوق تضغطها	Tippe lol und dann oben auf 😂
+دور على أي ميزة	Funktion suchen
+اكتب اسمها ويوديك لها	Tipp den Namen ein und spring direkt hin
+الكيبورد يفتح على طول	Die Tastatur öffnet sofort
+بدون انتظار، حتى لو النظام طفّاه	Ohne Warten, auch wenn das System sie beendet hat
+{n} ميغا	{n} MB
+أرسل	Senden
+أرفق صورة	Foto anhängen
+حد دقيقة، وينضغط لحاله لو كبير	Bis zu einer Minute, wird bei Bedarf verkleinert
+اكتب شي معها (اختياري)	Text dazu (optional)
+الصورة كبيرة، جرّب غيرها	Das Foto ist zu groß, nimm ein anderes
+امسح الصور والفيديو	Fotos und Videos löschen
+تمسح الصور والفيديو؟	Fotos und Videos löschen?
+تنمسح من هالمحادثة حتى توفر مساحة، وما ترجع.	Sie werden aus diesem Chat entfernt, um Platz zu schaffen, und sind dann weg.
+فيديو	Video
+فيديو قصير	Kurzes Video
+ما تحمّلت. اضغط وجرّب	Nicht geladen. Zum Wiederholen tippen
+ما قدرت أفتح الفيديو	Video konnte nicht geöffnet werden
+وش تبي ترسل؟	Was möchtest du senden?
+وصلت حد الصور لليوم (20). جرّب بكرة	Tageslimit für Fotos erreicht (20). Versuch es morgen
+الصور لسه ما تشتغل. لازم المطوّر يحدّث القواعد	Fotos gehen noch nicht. Der Entwickler muss die Regeln aktualisieren
+ما لقينا الملف، يمكن انحذف	Datei nicht gefunden, vielleicht gelöscht
+التحديثات اللي قبل	Frühere Updates
+الإصدار {v}	Version {v}
+سجل التحديثات	Update-Verlauf
+صور وفيديو مع المطوّر	Fotos und Videos mit dem Entwickler
+أرسل صورة للمشكلة، وهو يرد بصور أو فيديو	Schick ein Foto vom Problem, er antwortet mit Fotos oder Video
+تابع الناس	Folge anderen
+تابع المطوّر وأي شخص، وشوف متابعينه	Folge dem Entwickler oder jedem und sieh seine Follower
+الشات العام وصفحات للناس	Öffentlicher Chat und Profile
+نقاط ومهام ومتجر إطارات	Punkte, Aufgaben und Rahmen-Shop
+لوحة إيموجي جديدة	Neues Emoji-Feld
+إضاءة تحت الأزرار	Licht unter den Tasten
+التطبيق بعشر لغات	Die App in zehn Sprachen
+إصلاح التعليق ومشكلة الاتصال	Hänger und Verbindungsproblem behoben
+إصلاح انهيار تسجيل Google على أندرويد 13 وأقدم	Absturz beim Google-Login ab Android 13 abwärts behoben
+ألعاب تدعم العربي ما ينعكس فيها الكلام	Kein verdrehter Text mehr in Spielen mit Arabisch
+ويسألك مرة وحدة لكل لعبة	Fragt nur einmal pro Spiel
+أول نسخة: العربي مشبّك داخل الألعاب	Erste Version: verbundenes Arabisch in Spielen
+آخر شي نسخته يطلع فوق الأزرار	Zuletzt Kopiertes erscheint über den Tasten
+لحظة، نضغط الفيديو حتى ينرسل بسرعة…	Video wird verkleinert, damit es schnell geht…
+الفيديو طويل. لازم أقل من دقيقة، قصّره من المعرض وجرّب	Das Video ist zu lang. Unter einer Minute: kürze es in der Galerie
+الفيديو كبير حتى بعد الضغط، قصّره وجرّب	Auch verkleinert noch zu groß, bitte kürzen
+غيّره لين تطلع الأسطر مرتبة بلعبتك	Ändere sie, bis die Zeilen in deinem Spiel richtig kommen
+ترجمة صورة	Bild übersetzen
+اضغط على الصورة حتى تترجمها	Tippe auf ein Bild, um es zu übersetzen
+خذ سكرين شوت للعبة وارجع هنا، يطلع لك على طول	Mach einen Screenshot vom Spiel und komm hierher zurück, er erscheint sofort
+سمحت لصور محددة بس، فالسكرينات الجديدة ما توصلني. خلّها كل الصور	Du hast nur ausgewählte Fotos erlaubt, neue Screenshots kommen nicht an. Erlaube alle Fotos
+حتى تطلع السكرينات هنا أول ما تاخذها، فعّلها مرة وحدة	Einmal aktivieren, dann erscheinen Screenshots hier sofort
+فعّل السكرينات	Screenshots aktivieren
+اختار صورة من المعرض	Bild aus der Galerie wählen
+يقرأ الإنكليزي والحروف اللاتينية من الصور، ما يقرأ العربي	Liest Englisch und lateinische Schrift in Bildern, kein Arabisch
+اضغط خانة الكتابة وتلقى الترجمة بالكيبورد	Tippe ins Textfeld, die Übersetzung ist auf der Tastatur
+ما قدرت أفتح الصورة	Bild konnte nicht geöffnet werden
+ترجمة أي صورة	Jedes Bild übersetzen
+زر ثابت بالكيبورد، للسكرين أو صورة من المعرض	Ein fester Knopf auf der Tastatur für Screenshots oder Galeriebilder
+تعديل الحجم	Größe ändern
+ضبط أسطر اللعبة	Spielzeilen anpassen
+أسطر اللعبة	Spielzeilen
+إعدادات سريعة أنظف	Aufgeräumte Schnelleinstellungen
+كلها بشاشة وحدة، والباقي داخل التطبيق	Alles auf einem Bildschirm, der Rest in der App
+وضع الألعاب	Spielmodus
+كل الإعدادات	Alle Einstellungen
+{n} تقييم	{n} Bewertungen
+{n} نجوم	{n} Sterne
+أحلى دعم إنك تشارك التطبيق مع ربعك وتقيّمه.	Am meisten hilfst du, wenn du die App teilst und bewertest.
+أرسل التقييم	Bewertung senden
+أضف إيميلك	E-Mail hinzufügen
+اختر عدد النجوم	Wähle die Sterne
+ادعم خيال	Khayal unterstützen
+ارجع لكيبوردك القديم	Zurück zur alten Tastatur
+افتح	Öffnen
+التسجيل قصير، تكلم أكثر	Aufnahme zu kurz, sprich länger
+الرابط مو من التطبيق. لا تكتب فيه كلمة سرك ولا تدفع شي.	Dieser Link gehört nicht zur App. Gib dort kein Passwort ein und zahle nichts.
+الصور والصوت للحسابات المؤكدة	Fotos und Sprache nur für bestätigte Konten
+الصور والصوت للكل	Fotos und Sprache für alle
+المايك يحتاج إذن. فعّله من إعدادات الجوال	Das Mikro braucht eine Berechtigung in den Einstellungen
+ترسل رابط التحميل لأصحابك	Schick Freunden den Download-Link
+تشغيل	Abspielen
+تفتح هذا الرابط؟	Diesen Link öffnen?
+تقييمات الناس	Bewertungen
+تقييمك {n} من 5، تقدر تغيّره	Deine Note: {n} von 5, änderbar
+تمام، اضغط المايك مرة ثانية	Gut, tippe noch einmal aufs Mikro
+جاهزة، اضغط إرسال	Fertig, auf Senden tippen
+حتى يبقى الشات نظيف. أكّد إيميلك أو ادخل عبر Google.	Damit der Chat sauber bleibt. Bestätige deine E-Mail oder nutze Google.
+رأيك (اختياري)	Deine Meinung (optional)
+رسالة صوتية	Sprachnachricht
+سوّ حسابك أول حتى يوصل تقييمك	Erstelle zuerst ein Konto
+شارك التطبيق	App teilen
+شارك التطبيق وقيّمه	App teilen und bewerten
+شكراً يا بطل، وصل تقييمك	Danke, deine Bewertung ist da
+طافي: للحسابات المؤكدة بس	Aus: nur bestätigte Konten
+غيّر الكيبورد	Tastatur wechseln
+قيّم SwiftType	SwiftType bewerten
+قيّم التطبيق	App bewerten
+كم نجمة يستاهل؟ تقييمك يوصل لخيال.	Wie viele Sterne? Khayal bekommt sie.
+لا ترسل روابط غش أو صور مو لائقة. التكرار والإزعاج يوقّف حسابك.	Keine Betrugslinks oder unpassenden Fotos. Spam sperrt dein Konto.
+لسه ما فيه تقييمات	Noch keine Bewertungen
+ما قدرت أسجّل، جرّب مرة ثانية	Aufnahme fehlgeschlagen
+ملصق: {x}	Sticker: {x}
+ملصقات وصور	Sticker und Fotos
+من معرض جوالك	Aus deiner Galerie
+من نجمة لخمس	Ein bis fünf Sterne
+يسجّل…	Aufnahme…
+{n} يوم	{n} T
+أدمن الشات	Chat-Admin
+أدمن الشات يسكّت السب والتكرار 10 دقايق تلقائياً.	Der Admin sperrt Beleidigungen und Spam 10 Minuten.
+أسكت {n}	{n} stummschalten
+أسكته	Stummschalten
+أسكته عن الكلام	Schreibverbot
+أنت ممنوع من الكلام	Du darfst nicht schreiben
+أهلاً {n} بالشات! صلّوا على النبي ﷺ	Willkommen {n}! Segen auf den Propheten ﷺ
+أو اكتب عدد الدقايق	Oder Minuten eingeben
+احترموا بعض، والسب والتكرار ممنوع	Respektiert euch. Keine Beleidigungen, kein Spam
+اضغط مطوّل على أي رسالة حتى تسكّت صاحبها	Nachricht lange drücken zum Stummschalten
+اكتب عدد صحيح	Gültige Zahl eingeben
+السبب: تكرار وإزعاج	Grund: Spam
+السبب: قرار المطوّر	Grund: Entscheidung des Entwicklers
+السبب: كلام سيئ	Grund: Beleidigung
+الممنوعين من الكلام	Stummgeschaltete
+باقي	Noch
+تم، ما يقدر يتكلم بالشات	Erledigt, kann nicht mehr schreiben
+راسل المطوّر واعتذر	Entschuldige dich beim Entwickler
+فك الإسكات	Aufheben
+محد ممنوع هسة	Niemand ist stumm
+انكتمت 10 دقايق بسبب الكلام السيئ	10 Minuten gesperrt wegen Beleidigung
+انكتمت 10 دقايق بسبب التكرار	10 Minuten gesperrt wegen Spam
+أنت ممنوع من الكلام حالياً	Du darfst gerade nicht schreiben
+10 دقايق	10 Minuten
+ساعة	1 Stunde
+أسبوع	1 Woche
+إعلان من خيال	Ankündigung von Khayal
+إعلانات خيال	Khayals Ankündigungen
+الإعلانات والتحديثات	Ankündigungen und Updates
+التطبيق يشيك كل ربع ساعة تقريباً، فممكن الإشعار يتأخر شوي.	Die App prüft etwa alle 15 Minuten, es kann etwas dauern.
+المتابعين والتقييمات	Follower und Bewertungen
+بلاغ جديد بالشات	Neue Meldung im Chat
+تشغيل الإشعارات	Benachrichtigungen an
+تقييم جديد للتطبيق	Neue App-Bewertung
+ردود خيال	Khayals Antworten
+سوّ حسابك حتى توصلك الإشعارات	Erstelle ein Konto für Hinweise
+شغالة	An
+شنو يوصلك	Was du bekommst
+صار عندك متابع جديد	Du hast einen neuen Follower
+طافية	Aus
+متابعين جدد	Neue Follower
+نزلت نسخة جديدة	Neue Version ist da
+نسخة جديدة من التطبيق	Neue App-Version
+ومنها اللي انكتموا تلقائياً	Inklusive automatischer Sperren
+يطلع لك إشعار لما يرد عليك خيال أو يصير شي يخصك. تختار الأنواع من الإعدادات.	Hinweise, wenn Khayal antwortet oder dich etwas betrifft. Arten in den Einstellungen.
+ذهبية	Golden
+محيط	Ozean
+نارية	Feurig
+ملكية	Königlich
+اكتب 2,000 كلمة هالأسبوع	Schreib 2.000 Wörter diese Woche
+5 اختبارات سرعة	5 Tempotests
+20 رسالة بالشات العام	20 Nachrichten im Chat
+بدون تكرار وإزعاج	Ohne Spam
+احضر 5 أيام هالأسبوع	5 Tage diese Woche dabei
+استلم حضور اليوم	Heutige Anwesenheit abholen
+حضورك يتضاعف كل يوم ورا الثاني لحد 160. لو فاتك يوم يرجع من 10.	Verdoppelt sich täglich in Folge bis 160. Ein Tag Pause: wieder ab 10.
+هالأسبوع	Diese Woche
+فقاعات	Blasen
+هلا والله	Hallo
+يرحّب بالجديد ويسكّت السب والتكرار	Begrüßt Neue und sperrt Beleidigungen und Spam
+إشعارات أكثر	Mehr Benachrichtigungen
+إعلانات ومتابعين ونسخة جديدة	Ankündigungen, Follower, neue Version
+فقاعات دردشة ومهام أسبوعية	Chatblasen und Wochenaufgaben
+وحضورك يتضاعف كل يوم	Und die Anwesenheit verdoppelt sich
+شكل الكيبورد	Tastatur-Look
+ألوان وصورتك	Farben und dein Foto
+إطارات وفقاعات	Rahmen und Blasen
+خلصت {n} من {m}	{n} von {m} erledigt
+أصوات التطبيق	App-Töne
+نغمة لما تدخل قسم أو تضغط خانة	Ein Ton beim Öffnen von Bereich oder Feld
+مستوى أصوات التطبيق	Lautstärke der App
+شكل جديد للتطبيق	Neues App-Design
+كل قسم صار زر كيبورد بلونه	Jeder Bereich ist eine farbige Taste
+النصوص	Texte
+تشتغل داخل الألعاب	Gehen in Spielen
+أشكال ثانية (أغلب الألعاب تطلعها مربعات)	Weitere (in Spielen oft Kästchen)
+ضحك وفرح	Fröhlich
+للأسماء واللعب	Für Namen und Spiele
+حساب	Rechnen
+ممكن تشتغل بأغلب الألعاب	In den meisten Spielen
+وجوه ورموز تشتغل بالألعاب	Gesichter und Symbole für Spiele
+وحافظة مرتبة: نصوص وسكرينات	Und Zwischenablage: Texte und Screenshots
+بدون سطر جديد	Ohne Zeilenumbruch
+لو اللعبة ترسل الرسالة لحالها	Wenn das Spiel von selbst sendet
+التحديث التلقائي	Automatische Updates
+فعّل التحديث التلقائي	Automatische Updates einschalten
+اضغط مرة وحدة، وبعدها يتحدث لحاله	Einmal tippen, danach geht es von selbst
+يتحدث لحاله	Aktualisiert sich selbst
+ما قدر يوصل للتحديث. تأكد من النت	Update nicht erreichbar. Prüfe dein Internet
+الذاكرة ممتلية. فضّي شوي وجرّب	Speicher voll. Mach Platz und versuch es erneut
+الملف ما نزل صح. جرّب مرة ثانية	Datei fehlerhaft geladen. Versuch es erneut
+جوالك رفض التحديث. حمّله من الموقع	Dein Handy hat das Update abgelehnt. Lade es von der Website
+وقفت التحديث	Update abgebrochen
+يركّب النسخة الجديدة…	Neue Version wird installiert…
+التطبيق يتسكر ثواني. افتحه من جديد	Die App schließt sich kurz. Öffne sie wieder
+نسختك {v}	Deine Version: {v}
+ينزل… {n}%	Wird geladen… {n} %
+حدّث هسة	Jetzt aktualisieren
+شوف إذا فيه جديد	Nach Updates suchen
+حمّله من الموقع	Von der Website laden
+بدون ما تسوي شي، والشاشة مطفية	Ohne dein Zutun, bei ausgeschaltetem Display
+شغال: يتحدث والشاشة مطفية	An: aktualisiert bei ausgeschaltetem Display
+شغال: ينزل لحاله، وجوالك يطلب ضغطة وحدة	An: lädt selbst, dein Handy fragt einmal nach
+بالواي فاي بس	Nur über WLAN
+حتى ما يخلص باقتك	Schont dein Datenvolumen
+إعداداتك وكلماتك وحسابك تبقى مثل ما هي بعد كل تحديث.	Einstellungen, Wörter und Konto bleiben nach jedem Update erhalten.
+باقي خطوة وحدة	Noch ein Schritt
+اضغط «افتح الإعدادات»	Tippe auf „Einstellungen öffnen“
+شغّل «السماح من هذا المصدر»	Schalte „Dieser Quelle vertrauen“ ein
+ارجع هنا، وخلاص	Komm hierher zurück, fertig
+أندرويد يطلبها مرة وحدة حتى يقدر SwiftType يحدّث نفسه.	Android fragt einmal, damit SwiftType sich selbst aktualisieren kann.
+تمام! التحديث التلقائي شغال	Fertig! Automatische Updates sind an
+اضغط هنا وحدّث	Zum Aktualisieren tippen
+النسخة الجديدة جاهزة	Die neue Version ist bereit
+تحدّث SwiftType إلى	SwiftType wurde aktualisiert auf
+اضغط وشوف وش الجديد	Tippe für die Neuigkeiten
+ينزل ويتركّب لحاله والشاشة مطفية	Lädt und installiert sich selbst bei ausgeschaltetem Display
+تحدّث التطبيق! شوف وش الجديد	App aktualisiert! Neues ansehen
+افتح الإعدادات	Einstellungen öffnen

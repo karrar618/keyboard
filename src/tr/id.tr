@@ -147,7 +147,7 @@ RGB متحرك	RGB bergerak
 اضبط الارتفاع والعرض بالسحب	Atur tinggi dan lebar dengan menyeret
 اضبط الصورة	Atur foto
 اضبط صورتك	Atur fotomu
-اضغط «افتح Firebase» وادخل بحسابك	Tekan “Buka Firebase” lalu masuk
+اضغط «افتح Firebase» وادخل بحسابك	Ketuk “Buka Firebase” lalu masuk
 اضغط «نسخ القواعد»	Tekan “Salin aturan”
 اضغط الرابط الأزرق وارجع هنا	Ketuk tautan biru lalu kembali ke sini
 اضغط على شكل ويتبدل مكان اللي كتبته	Ketuk gaya untuk mengganti yang kamu ketik
@@ -848,7 +848,7 @@ RGB متحرك	RGB bergerak
 ينحذف اسمك وصفحتك ونقاطك ومحادثتك مع المطوّر، وما ترجع.	Nama, halaman, poin, dan obrolanmu dengan pengembang akan dihapus selamanya.
 ينرسل معها: {d}	Ikut terkirim: {d}
 يوصلك رابط تأكيد على إيميلك، وتاخذ 40 نقطة لما تفتحه.	Kamu dapat tautan konfirmasi lewat email, plus 40 poin saat membukanya.
-يوم	Hari
+يوم	1 hari
 اختر صورة من جوالك	Pilih foto dari ponselmu
 حط صورة	Pasang foto
 غيّر الصورة	Ganti foto
@@ -874,3 +874,371 @@ RGB متحرك	RGB bergerak
 صرت المالك!	Kamu sekarang pemiliknya!
 لسه المالك حساب ثاني. تأكد إنك لصقت المعرّف وضغطت Enter	Pemiliknya masih akun lain. Pastikan ID sudah ditempel dan Enter ditekan
 لا، خله مثل ما هو	Tidak, biarkan saja
+أرقامك بصفحتك	Angkamu di profil
+أرقامي بصفحتي	Tampilkan angkaku di profil
+أسمعك... تكلم	Mendengarkan... bicaralah
+أي لغة؟	Bahasa apa?
+إغلاق الترجمة	Tutup terjemahan
+إلى	Ke
+احذف	Hapus
+اختار اللغة	Pilih bahasa
+اختياراتك	Pilihanmu
+اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.	Seret ikon ke mana saja. Yang di atas muncul di bilah, yang di bawah tetap di sini. Ketuk untuk membukanya.
+اسمح	Izinkan
+اضغط المايك وتكلم	Ketuk mikrofon lalu bicara
+اضغط هنا، دقيقة وحدة	Ketuk di sini, cuma semenit
+اضغط ⋯ بالكيبورد واسحبها	Tekan ⋯ di keyboard lalu seret
+اكتب هنا وتنترجم	Ketik di sini untuk diterjemahkan
+الأداء	Performa
+الإضاءة طافية لأن وضع الجوال الضعيف شغّال	Lampu mati karena mode HP lemah aktif
+الترجمة	Terjemahan
+الترجمة تصير داخل جوالك بمكتبة ML Kit من Google، ونصك ما ينرسل لأي مكان.	Terjemahan berlangsung di ponselmu dengan ML Kit Google; teksmu tidak dikirim ke mana pun.
+الترجمة والمايك	Terjemahan dan mikrofon
+الجوال الضعيف	HP lemah
+الكيبورد يحتاج إذن المايك	Keyboard perlu izin mikrofon
+اللغات المنزّلة	Bahasa terunduh
+اللي تستخدمها	Yang kamu pakai
+اللي تكتبه ما ينرسل لأي مكان. كلماتك المتعلّمة وعباراتك وحافظتك بجوالك فقط.	Yang kamu ketik tidak dikirim ke mana pun. Kata yang dipelajari, frasa, dan papan klip tetap di ponselmu.
+المايك	Mikrofon
+المايك يحتاج نت	Mikrofon butuh internet
+الناس تشوف كم كلمة كتبت، مو كلامك	Orang melihat jumlah kata yang kamu ketik, bukan isinya
+الناس تشوف كم كلمة كتبت، وتقدر تخفيها	Orang melihat jumlah katamu, dan bisa disembunyikan
+انتسخت	Disalin
+انسخ الترجمة	Salin terjemahan
+انسخها واضغط «ترجم»	Salin lalu ketuk “Terjemahkan”
+بالكيبورد اضغط زر الترجمة، واكتب بلغتك، والترجمة تنكتب بالخانة وأنت تكتب	Di keyboard, ketuk terjemah dan tulis dalam bahasamu; terjemahannya langsung tertulis di kolom
+بدّل اللغتين	Tukar bahasa
+تبي ترتب الأزرار؟ اضغط ⋯ واسحبها وين ما تبي	Mau menata tombol? Ketuk ⋯ lalu seret ke mana saja
+تتكلم ويصير كلامك كتابة	Bicara dan jadi tulisan
+تجي جاهزة	Sudah tersedia
+تحتاج تنزّل {l} (حوالي 30 ميجا، مرة وحدة)	Perlu mengunduh {l} (sekitar 30 MB, sekali saja)
+تحذف {l}؟	Hapus {l}?
+ترتيب أزرار الشريط	Urutan tombol bilah
+ترتيب الأزرار	Susun tombol
+ترجم	Terjemahkan
+ترجم الرسائل إلى	Terjemahkan pesan ke
+ترجم السكرين	Terjemahkan tangkapan layar
+ترجمة	Terjemah
+ترجمة رسالة	Terjemahan pesan
+ترجمة رسالة غيرك	Terjemahkan pesan orang lain
+تصير داخل جوالك ونصك ما ينرسل. تنزيل اللغة يحتاج نت، ومكتبة Google توصلها معلومات تشخيص (نوع الجهاز والتطبيق ولغتي الترجمة) بدون نصك.	Diproses di ponselmu; teksmu tidak dikirim. Mengunduh bahasa butuh internet, dan pustaka Google menerima data diagnostik (perangkat, aplikasi, dan kedua bahasa) tanpa teksmu.
+تغيير الكيبورد	Ganti keyboard
+تقدر تنزّلها مرة ثانية بأي وقت.	Bisa diunduh lagi kapan saja.
+تكتب بالعربي وتنرسل بالإنجليزي وغيره	Tulis bahasa Arab, kirim dalam Inggris dan lainnya
+تكتب بلغتك وتنرسل بلغة ثانية	Tulis dalam bahasamu, kirim dalam bahasa lain
+تكلم	Bicara
+تم، القواعد الجديدة شغالة	Selesai, aturan baru sudah aktif
+جوالك ما فيه خدمة تحويل الكلام. ثبّت تطبيق Google أو حدّثه	Ponselmu tidak punya layanan suara. Pasang atau perbarui aplikasi Google
+حدّث قواعد Firebase	Perbarui aturan Firebase
+رتّب أزرارك	Susun tombolmu
+رجع الترتيب الأصلي	Urutan asli dipulihkan
+رجّع الترتيب الأصلي	Kembalikan urutan asli
+رجّع ترتيب أزرار الشريط	Atur ulang tombol bilah
+رد عليه	Balas
+رسالة بلغة ثانية: انسخها واضغط «ترجم» فوق الأزرار	Pesan bahasa lain: salin lalu ketuk “Terjemahkan” di atas tombol
+زر الترجمة	Tombol terjemah
+زر المايك	Tombol mikrofon
+فيه ميزات جديدة تحتاج القواعد الجديدة. نفس الخطوات القديمة:	Fitur baru perlu aturan baru. Langkahnya sama seperti sebelumnya:
+قواعد Firebase تحتاج تحديث	Aturan Firebase perlu diperbarui
+كل اللغات	Semua bahasa
+كل لغة حوالي 30 ميجا، تنزل مرة وحدة وبعدها تترجم بدون نت. الكوردية والأذربيجانية مو متوفرة للترجمة.	Tiap bahasa sekitar 30 MB, diunduh sekali, lalu bisa menerjemahkan tanpa internet. Bahasa Kurdi dan Azerbaijan tidak tersedia.
+كلمة كتبها	Kata diketik
+لحظة...	Sebentar...
+لغات الترجمة والمايك	Bahasa terjemahan dan mikrofon
+لغات ثانية	Bahasa lain
+لغة الكلام	Bahasa ucapan
+لهجة المايك	Dialek mikrofon
+لهجتك بالمايك	Dialekmu di mikrofon
+لو دخلت الشات العام: اسمك وصورتك ونبذتك ورسائلك يشوفها الكل، وعدد كلماتك (تقدر تخفيه من الإعدادات). إيميلك ما يطلع لأحد.	Jika masuk obrolan umum, semua orang melihat nama, foto, bio, pesan, dan jumlah katamu (bisa disembunyikan di Pengaturan). Emailmu tidak ditampilkan.
+ما اشتغل المايك، جرّب مرة ثانية	Mikrofon gagal, coba lagi
+ما سمعت شي. اضغط المايك وجرّب	Tidak terdengar apa-apa. Ketuk mikrofon dan coba
+ما عرفت لغته. اختارها من فوق	Bahasanya tidak dikenali. Pilih di atas
+ما قدر يترجم	Gagal menerjemahkan
+ما قدر يقرأ السكرين	Gagal membaca tangkapan layar
+ما قدر ينزّلها. تأكد من النت	Gagal mengunduh. Periksa internetmu
+ما لقيت كتابة أقدر أقراها (يقرأ الحروف اللاتينية بس)	Tidak ada teks terbaca (hanya huruf Latin)
+ما لقيت لغة بهذا الاسم	Tidak ada bahasa dengan nama itu
+ما يشتغل إلا لما تضغطه. صوتك يروح لخدمة تحويل الكلام بجوالك (غالباً من Google) وممكن ترسله لخوادمها.	Hanya aktif saat kamu ketuk. Suaramu masuk ke layanan suara ponsel (biasanya Google), yang bisa mengirimnya ke servernya.
+مسافة	Spasi
+من	Dari
+نزلت {l}	{l} sudah diunduh
+نزّل اللغات واختار لهجتك	Unduh bahasa dan pilih dialekmu
+نزّل اللغة أول	Unduh bahasanya dulu
+نزّل لغة	Unduh bahasa
+نزّلها	Unduh
+هذا مكتوب فرانكو (عربي بحروف إنجليزية)، وما أقدر أترجمه	Ini tulisan Arabizi (Arab dengan huruf Latin), tidak bisa diterjemahkan
+هذي اللغة مو متوفرة بالمايك على جوالك	Bahasa ini tidak tersedia untuk mikrofon di ponselmu
+وضع التخفي شغال	Mode samaran aktif
+وضع الجوال الضعيف	Mode HP lemah
+وقف	Berhenti
+يترجم...	Menerjemahkan...
+يخف التطبيق على الجوالات الضعيفة	Aplikasi lebih ringan di HP lemah
+يطفي الحركات والإضاءة حتى يخف	Mematikan animasi dan lampu agar lebih ringan
+يطفي الحركات والإضاءة حتى يخف التطبيق والكيبورد	Mematikan animasi dan lampu agar aplikasi dan keyboard lebih ringan
+يقرأ السكرين...	Membaca tangkapan layar...
+ينزّل اللغة... خلّ النت شغال	Mengunduh bahasa... biarkan internet aktif
+ينزّل...	Mengunduh...
+رتّب الأسطر الطويلة	Urutkan baris panjang
+الكلام الطويل ينقرا من فوق لتحت	Teks panjang terbaca dari atas ke bawah
+طول السطر	Panjang baris
+طريقة فصل الأسطر	Cara pemisah baris
+إذا الأسطر تلخبطت غيّر طول السطر، أو جرّب الطريقة الثانية	Jika baris tercampur, ubah panjang baris atau coba cara 2
+طريقة 1	Cara 1
+طريقة 2	Cara 2
+{n} حرف	{n} karakter
+أسطر الألعاب	Baris di game
+هذا التطبيق يعرض العربي صح، ما يحتاج وضع الألعاب	Aplikasi ini menampilkan Arab dengan benar, tidak perlu mode game
+أداة قراءة الصور تنزل أول مرة. خلّ النت شغال وانتظر	Pembaca teks diunduh pertama kali. Biarkan internet menyala dan tunggu
+ما قدرت أنزّل أداة القراءة. تأكد من النت وجرّب مرة ثانية	Pembaca teks gagal diunduh. Cek internet lalu coba lagi
+المستخدمين	Pengguna
+متصلين هسة	Online sekarang
+دخلوا اليوم	Aktif hari ini
+كل المستخدمين	Semua pengguna
+المتصلين هسة	Siapa yang online
+ما فيه أحد متصل هسة	Tidak ada yang online saat ini
+زوار بدون حساب: {n}	Tamu tanpa akun: {n}
+أرقام ثانية	Angka lain
+الحسابات المسجلة	Akun terdaftar
+مرات تحميل التطبيق	Unduhan aplikasi
+من صفحة التحميل، وتشمل التحديثات	Dari halaman unduhan, termasuk pembaruan
+«كل المستخدمين» تنحسب من اللي حدّثوا لنسخة 3.1 وفتحوا التطبيق. «متصل» يعني فاتح التطبيق بآخر 3 دقايق.	“Semua pengguna” menghitung yang memperbarui ke 3.1 dan membuka aplikasi. “Online” berarti aplikasi terbuka dalam 3 menit terakhir.
+حتى ينعدّ الزوار: شغّل «الدخول المجهول»	Untuk menghitung tamu, nyalakan “masuk anonim”
+اضغط Add new provider ثم Anonymous	Ketuk Add new provider, lalu Anonymous
+فعّل Enable واضغط Save	Aktifkan Enable lalu ketuk Save
+حدّث القواعد	Perbarui aturan
+كم واحد، ومين متصل هسة	Berapa orang, dan siapa yang online
+{n} مستخدم، و{m} متصل هسة	Pengguna: {n}, online: {m}
+أبين إني متصل	Tampilkan bahwa saya online
+المطوّر يشوف إنك فاتح التطبيق	Pengembang melihat aplikasi sedang dibuka
+عدّ المستخدمين	Penghitungan pengguna
+وأنت فاتح التطبيق يوصلنا إن فيه جوال متصل ورقم النسخة، بدون اسمك. ولو مسجّل دخول، المطوّر يشوف إنك متصل. تقدر تطفيها من الإعدادات.	Saat aplikasi terbuka, kami tahu ada ponsel yang online dan versinya, tanpa namamu. Jika sudah masuk akun, pengembang melihat kamu online. Bisa dimatikan di pengaturan.
+المتابعة	Ikuti
+المتابعين	Pengikut
+يتابع	Mengikuti
+متابعة	Ikuti
+تتابعه	Diikuti
+متابعيك واللي تتابعهم يشوفهم باقي المستخدمين.	Pengguna lain bisa melihat pengikutmu dan siapa yang kamu ikuti.
+اكتب ضحك، وتطلع 😂 فوق تضغطها	Ketik lol lalu tekan 😂 di atas
+دور على أي ميزة	Cari fitur apa saja
+اكتب اسمها ويوديك لها	Ketik namanya dan langsung ke sana
+الكيبورد يفتح على طول	Keyboard langsung terbuka
+بدون انتظار، حتى لو النظام طفّاه	Tanpa menunggu, meski sistem menutupnya
+{n} ميغا	{n} MB
+أرسل	Kirim
+أرفق صورة	Lampirkan foto
+حد دقيقة، وينضغط لحاله لو كبير	Maksimal satu menit, dikompres otomatis jika besar
+اكتب شي معها (اختياري)	Tambahkan catatan (opsional)
+الصورة كبيرة، جرّب غيرها	Foto terlalu besar, coba yang lain
+امسح الصور والفيديو	Hapus foto dan video
+تمسح الصور والفيديو؟	Hapus foto dan video?
+تنمسح من هالمحادثة حتى توفر مساحة، وما ترجع.	Dihapus dari obrolan ini untuk menghemat ruang dan tidak bisa dikembalikan.
+فيديو	Video
+فيديو قصير	Video pendek
+ما تحمّلت. اضغط وجرّب	Gagal dimuat. Ketuk untuk mencoba lagi
+ما قدرت أفتح الفيديو	Video tidak bisa dibuka
+وش تبي ترسل؟	Mau kirim apa?
+وصلت حد الصور لليوم (20). جرّب بكرة	Batas foto hari ini tercapai (20). Coba besok
+الصور لسه ما تشتغل. لازم المطوّر يحدّث القواعد	Foto belum berfungsi. Pengembang perlu memperbarui aturan
+ما لقينا الملف، يمكن انحذف	Berkas tidak ditemukan, mungkin sudah dihapus
+التحديثات اللي قبل	Pembaruan sebelumnya
+الإصدار {v}	Versi {v}
+سجل التحديثات	Riwayat pembaruan
+صور وفيديو مع المطوّر	Foto dan video dengan pengembang
+أرسل صورة للمشكلة، وهو يرد بصور أو فيديو	Kirim foto masalahnya, dia bisa membalas dengan foto atau video
+تابع الناس	Ikuti orang lain
+تابع المطوّر وأي شخص، وشوف متابعينه	Ikuti pengembang atau siapa pun, dan lihat pengikutnya
+الشات العام وصفحات للناس	Obrolan umum dan profil
+نقاط ومهام ومتجر إطارات	Poin, tugas, dan toko bingkai
+لوحة إيموجي جديدة	Panel emoji baru
+إضاءة تحت الأزرار	Cahaya di bawah tombol
+التطبيق بعشر لغات	Aplikasi dalam sepuluh bahasa
+إصلاح التعليق ومشكلة الاتصال	Perbaikan macet dan masalah koneksi
+إصلاح انهيار تسجيل Google على أندرويد 13 وأقدم	Perbaikan crash login Google di Android 13 ke bawah
+ألعاب تدعم العربي ما ينعكس فيها الكلام	Teks tak lagi terbalik di game yang mendukung Arab
+ويسألك مرة وحدة لكل لعبة	Dan hanya bertanya sekali per game
+أول نسخة: العربي مشبّك داخل الألعاب	Versi pertama: huruf Arab tersambung di game
+آخر شي نسخته يطلع فوق الأزرار	Teks terakhir yang disalin muncul di atas tombol
+لحظة، نضغط الفيديو حتى ينرسل بسرعة…	Mengompres video agar cepat terkirim…
+الفيديو طويل. لازم أقل من دقيقة، قصّره من المعرض وجرّب	Video terlalu panjang. Harus di bawah satu menit, potong di galeri lalu coba lagi
+الفيديو كبير حتى بعد الضغط، قصّره وجرّب	Masih terlalu besar setelah dikompres, potong lalu coba lagi
+غيّره لين تطلع الأسطر مرتبة بلعبتك	Ubah sampai baris tampil berurutan di gim kamu
+ترجمة صورة	Terjemahkan gambar
+اضغط على الصورة حتى تترجمها	Ketuk gambar untuk menerjemahkan
+خذ سكرين شوت للعبة وارجع هنا، يطلع لك على طول	Ambil tangkapan layar game lalu kembali ke sini, langsung muncul
+سمحت لصور محددة بس، فالسكرينات الجديدة ما توصلني. خلّها كل الصور	Kamu hanya mengizinkan foto tertentu, jadi tangkapan layar baru tidak sampai. Izinkan semua foto
+حتى تطلع السكرينات هنا أول ما تاخذها، فعّلها مرة وحدة	Aktifkan sekali agar tangkapan layar langsung muncul di sini
+فعّل السكرينات	Aktifkan tangkapan layar
+اختار صورة من المعرض	Pilih gambar dari galeri
+يقرأ الإنكليزي والحروف اللاتينية من الصور، ما يقرأ العربي	Membaca bahasa Inggris dan huruf Latin di gambar, bukan Arab
+اضغط خانة الكتابة وتلقى الترجمة بالكيبورد	Ketuk kolom teks, terjemahannya ada di keyboard
+ما قدرت أفتح الصورة	Gambar tidak bisa dibuka
+ترجمة أي صورة	Terjemahkan gambar apa pun
+زر ثابت بالكيبورد، للسكرين أو صورة من المعرض	Tombol tetap di keyboard untuk tangkapan layar atau gambar galeri
+تعديل الحجم	Ubah ukuran
+ضبط أسطر اللعبة	Atur baris game
+أسطر اللعبة	Baris game
+إعدادات سريعة أنظف	Pengaturan cepat lebih rapi
+كلها بشاشة وحدة، والباقي داخل التطبيق	Semua di satu layar, sisanya di aplikasi
+وضع الألعاب	Mode game
+كل الإعدادات	Semua pengaturan
+{n} تقييم	{n} penilaian
+{n} نجوم	{n} bintang
+أحلى دعم إنك تشارك التطبيق مع ربعك وتقيّمه.	Dukungan terbaik: bagikan aplikasi ke teman dan beri nilai.
+أرسل التقييم	Kirim penilaian
+أضف إيميلك	Tambahkan email
+اختر عدد النجوم	Pilih jumlah bintang
+ادعم خيال	Dukung Khayal
+ارجع لكيبوردك القديم	Kembali ke keyboard lama
+افتح	Buka
+التسجيل قصير، تكلم أكثر	Rekaman terlalu pendek
+الرابط مو من التطبيق. لا تكتب فيه كلمة سرك ولا تدفع شي.	Tautan ini bukan dari aplikasi. Jangan isi kata sandi atau membayar apa pun.
+الصور والصوت للحسابات المؤكدة	Foto dan suara hanya untuk akun terverifikasi
+الصور والصوت للكل	Foto dan suara untuk semua
+المايك يحتاج إذن. فعّله من إعدادات الجوال	Mikrofon perlu izin di pengaturan ponsel
+ترسل رابط التحميل لأصحابك	Kirim tautan unduhan ke teman
+تشغيل	Putar
+تفتح هذا الرابط؟	Buka tautan ini?
+تقييمات الناس	Penilaian pengguna
+تقييمك {n} من 5، تقدر تغيّره	Nilaimu {n} dari 5, bisa diubah
+تمام، اضغط المايك مرة ثانية	Oke, tekan mikrofon lagi
+جاهزة، اضغط إرسال	Siap, tekan kirim
+حتى يبقى الشات نظيف. أكّد إيميلك أو ادخل عبر Google.	Agar obrolan tetap bersih. Verifikasi email atau masuk dengan Google.
+رأيك (اختياري)	Pendapatmu (opsional)
+رسالة صوتية	Pesan suara
+سوّ حسابك أول حتى يوصل تقييمك	Buat akun dulu agar penilaianmu terkirim
+شارك التطبيق	Bagikan aplikasi
+شارك التطبيق وقيّمه	Bagikan dan beri nilai
+شكراً يا بطل، وصل تقييمك	Makasih, penilaianmu sampai
+طافي: للحسابات المؤكدة بس	Mati: hanya akun terverifikasi
+غيّر الكيبورد	Ganti keyboard
+قيّم SwiftType	Nilai SwiftType
+قيّم التطبيق	Beri nilai aplikasi
+كم نجمة يستاهل؟ تقييمك يوصل لخيال.	Berapa bintang? Penilaianmu sampai ke Khayal.
+لا ترسل روابط غش أو صور مو لائقة. التكرار والإزعاج يوقّف حسابك.	Dilarang tautan penipuan atau foto tak pantas. Spam membuat akun dihentikan.
+لسه ما فيه تقييمات	Belum ada penilaian
+ما قدرت أسجّل، جرّب مرة ثانية	Gagal merekam, coba lagi
+ملصق: {x}	Stiker: {x}
+ملصقات وصور	Stiker dan foto
+من معرض جوالك	Dari galeri
+من نجمة لخمس	Satu sampai lima bintang
+يسجّل…	Merekam…
+{n} يوم	{n} hr
+أدمن الشات	Admin obrolan
+أدمن الشات يسكّت السب والتكرار 10 دقايق تلقائياً.	Admin membisukan hinaan dan spam 10 menit.
+أسكت {n}	Bisukan {n}
+أسكته	Bisukan
+أسكته عن الكلام	Larang bicara
+أنت ممنوع من الكلام	Kamu dilarang bicara
+أهلاً {n} بالشات! صلّوا على النبي ﷺ	Selamat datang {n}! Bershalawatlah ﷺ
+أو اكتب عدد الدقايق	Atau ketik jumlah menit
+احترموا بعض، والسب والتكرار ممنوع	Saling hormati. Tanpa hinaan dan spam
+اضغط مطوّل على أي رسالة حتى تسكّت صاحبها	Tekan lama pesan untuk membisukan
+اكتب عدد صحيح	Masukkan angka yang benar
+السبب: تكرار وإزعاج	Alasan: spam
+السبب: قرار المطوّر	Alasan: keputusan pengembang
+السبب: كلام سيئ	Alasan: kata kasar
+الممنوعين من الكلام	Yang dibisukan
+باقي	Sisa
+تم، ما يقدر يتكلم بالشات	Selesai, ia tak bisa bicara
+راسل المطوّر واعتذر	Minta maaf ke pengembang
+فك الإسكات	Buka bisu
+محد ممنوع هسة	Tak ada yang dibisukan
+انكتمت 10 دقايق بسبب الكلام السيئ	Dibisukan 10 menit karena kata kasar
+انكتمت 10 دقايق بسبب التكرار	Dibisukan 10 menit karena spam
+أنت ممنوع من الكلام حالياً	Saat ini kamu tak bisa bicara
+10 دقايق	10 menit
+ساعة	1 jam
+أسبوع	1 minggu
+إعلان من خيال	Pengumuman dari Khayal
+إعلانات خيال	Pengumuman Khayal
+الإعلانات والتحديثات	Pengumuman dan pembaruan
+التطبيق يشيك كل ربع ساعة تقريباً، فممكن الإشعار يتأخر شوي.	Aplikasi mengecek tiap 15 menit, jadi bisa agak terlambat.
+المتابعين والتقييمات	Pengikut dan penilaian
+بلاغ جديد بالشات	Laporan obrolan baru
+تشغيل الإشعارات	Aktifkan notifikasi
+تقييم جديد للتطبيق	Penilaian baru
+ردود خيال	Balasan Khayal
+سوّ حسابك حتى توصلك الإشعارات	Buat akun untuk notifikasi
+شغالة	Aktif
+شنو يوصلك	Yang kamu terima
+صار عندك متابع جديد	Kamu punya pengikut baru
+طافية	Mati
+متابعين جدد	Pengikut baru
+نزلت نسخة جديدة	Versi baru tersedia
+نسخة جديدة من التطبيق	Versi aplikasi baru
+ومنها اللي انكتموا تلقائياً	Termasuk bisu otomatis
+يطلع لك إشعار لما يرد عليك خيال أو يصير شي يخصك. تختار الأنواع من الإعدادات.	Dapat notifikasi saat Khayal membalas atau ada hal untukmu. Pilih di Setelan.
+ذهبية	Emas
+محيط	Samudra
+نارية	Api
+ملكية	Kerajaan
+اكتب 2,000 كلمة هالأسبوع	Ketik 2.000 kata minggu ini
+5 اختبارات سرعة	5 tes kecepatan
+20 رسالة بالشات العام	20 pesan di obrolan umum
+بدون تكرار وإزعاج	Tanpa spam
+احضر 5 أيام هالأسبوع	Hadir 5 hari minggu ini
+استلم حضور اليوم	Klaim kehadiran hari ini
+حضورك يتضاعف كل يوم ورا الثاني لحد 160. لو فاتك يوم يرجع من 10.	Berlipat tiap hari berturut-turut hingga 160. Terlewat sehari kembali ke 10.
+هالأسبوع	Minggu ini
+فقاعات	Gelembung
+هلا والله	Halo
+يرحّب بالجديد ويسكّت السب والتكرار	Menyambut anggota baru, membisukan hinaan dan spam
+إشعارات أكثر	Lebih banyak notifikasi
+إعلانات ومتابعين ونسخة جديدة	Pengumuman, pengikut, versi baru
+فقاعات دردشة ومهام أسبوعية	Gelembung obrolan dan tugas mingguan
+وحضورك يتضاعف كل يوم	Dan kehadiran berlipat tiap hari
+شكل الكيبورد	Tampilan keyboard
+ألوان وصورتك	Warna dan fotomu
+إطارات وفقاعات	Bingkai dan gelembung
+خلصت {n} من {m}	{n} dari {m} selesai
+أصوات التطبيق	Suara aplikasi
+نغمة لما تدخل قسم أو تضغط خانة	Nada saat membuka bagian atau kolom
+مستوى أصوات التطبيق	Volume suara aplikasi
+شكل جديد للتطبيق	Desain aplikasi baru
+كل قسم صار زر كيبورد بلونه	Tiap bagian kini tombol berwarna
+النصوص	Teks
+تشتغل داخل الألعاب	Berfungsi di gim
+أشكال ثانية (أغلب الألعاب تطلعها مربعات)	Lainnya (di gim sering jadi kotak)
+ضحك وفرح	Senang
+للأسماء واللعب	Untuk nama dan gim
+حساب	Hitung
+ممكن تشتغل بأغلب الألعاب	Di sebagian besar gim
+وجوه ورموز تشتغل بالألعاب	Wajah dan simbol untuk gim
+وحافظة مرتبة: نصوص وسكرينات	Dan papan klip: teks dan tangkapan layar
+بدون سطر جديد	Tanpa baris baru
+لو اللعبة ترسل الرسالة لحالها	Jika gim mengirim pesan sendiri
+التحديث التلقائي	Pembaruan otomatis
+فعّل التحديث التلقائي	Aktifkan pembaruan otomatis
+اضغط مرة وحدة، وبعدها يتحدث لحاله	Ketuk sekali, lalu memperbarui sendiri
+يتحدث لحاله	Memperbarui sendiri
+ما قدر يوصل للتحديث. تأكد من النت	Tidak bisa mengambil pembaruan. Cek internet
+الذاكرة ممتلية. فضّي شوي وجرّب	Penyimpanan penuh. Kosongkan lalu coba lagi
+الملف ما نزل صح. جرّب مرة ثانية	File tidak terunduh benar. Coba lagi
+جوالك رفض التحديث. حمّله من الموقع	Ponselmu menolak. Unduh dari situs
+وقفت التحديث	Pembaruan dibatalkan
+يركّب النسخة الجديدة…	Memasang versi baru…
+التطبيق يتسكر ثواني. افتحه من جديد	Aplikasi tertutup beberapa detik. Buka lagi
+نسختك {v}	Versimu: {v}
+ينزل… {n}%	Mengunduh… {n}%
+حدّث هسة	Perbarui sekarang
+شوف إذا فيه جديد	Cek pembaruan
+حمّله من الموقع	Unduh dari situs
+بدون ما تسوي شي، والشاشة مطفية	Tanpa melakukan apa pun, saat layar mati
+شغال: يتحدث والشاشة مطفية	Aktif: memperbarui saat layar mati
+شغال: ينزل لحاله، وجوالك يطلب ضغطة وحدة	Aktif: mengunduh sendiri, ponsel minta satu ketukan
+بالواي فاي بس	Hanya Wi-Fi
+حتى ما يخلص باقتك	Hemat kuota data
+إعداداتك وكلماتك وحسابك تبقى مثل ما هي بعد كل تحديث.	Pengaturan, kata, dan akunmu tetap sama setelah pembaruan.
+باقي خطوة وحدة	Tinggal satu langkah
+اضغط «افتح الإعدادات»	Ketuk “Buka pengaturan”
+شغّل «السماح من هذا المصدر»	Aktifkan “Izinkan dari sumber ini”
+ارجع هنا، وخلاص	Kembali ke sini, selesai
+أندرويد يطلبها مرة وحدة حتى يقدر SwiftType يحدّث نفسه.	Android memintanya sekali agar SwiftType bisa memperbarui diri.
+تمام! التحديث التلقائي شغال	Siap! Pembaruan otomatis aktif
+اضغط هنا وحدّث	Ketuk untuk memperbarui
+النسخة الجديدة جاهزة	Versi baru siap
+تحدّث SwiftType إلى	SwiftType diperbarui ke
+اضغط وشوف وش الجديد	Ketuk untuk melihat yang baru
+ينزل ويتركّب لحاله والشاشة مطفية	Terunduh dan terpasang sendiri saat layar mati
+تحدّث التطبيق! شوف وش الجديد	Aplikasi diperbarui! Lihat yang baru
+افتح الإعدادات	Buka pengaturan

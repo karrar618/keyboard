@@ -2,12 +2,16 @@ package com.mykb;
 
 import android.util.Log;
 import android.content.ClipData;
+import android.content.Context;
 import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.inputmethodservice.InputMethodService;
@@ -20,6 +24,9 @@ import android.os.PersistableBundle;
 import android.os.SystemClock;
 import android.text.InputType;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.InputDevice;
+import android.view.MotionEvent;
 import android.view.KeyEvent;
 import android.view.PixelCopy;
 import android.view.View;
@@ -34,9 +41,13 @@ import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.core.content.FileProvider;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -54,9 +65,20 @@ public class Kb extends InputMethodService {
   private WebView w;
   private TextView cover;
   private boolean loaded, opened, again;
+  /** الصفحة انرسمت من بعد ما ظهرت النافذة: يعني اللي قدامه كيبورد شغال، وما يصير نغطيه */
+  private boolean drawn;
+  /** نتأكد من لون الشاشة نفسها بعد ما يظهر الكيبورد أو ينبني، مو كل ما تنعاد خانة الكتابة */
+  private boolean needLook = true;
+  /** صورة آخر كيبورد، تبان فوراً لين الصفحة تجهز */
+  private ImageView still;
+  private final Bitmap[] stills = new Bitmap[2];
+  private final List<float[]> taps = new ArrayList<>();
+  private int stillCut, back = Color.BLACK;
+  private long died = -60_000;
   private int ping, tries;
   private final int[] lastDp = {310, 235};
   private String field = "";
+  private final Mic mic = new Mic();
 
   private int px(int dp) { return Math.round(dp * getResources().getDisplayMetrics().density); }
   private Configuration conf() { return getResources().getConfiguration(); }
@@ -73,27 +95,49 @@ public class Kb extends InputMethodService {
     ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).addPrimaryClipChangedListener(onClip);
     shots = new Shots(this, bg, this::newShot);
     syncShots();
+    // نبني صفحة الكيبورد من الحين، حتى تكون جاهزة قبل ما تنضغط أي خانة
+    main.post(this::warm);
+  }
+  private void warm() { if (live == this && w == null && !Web.old()) make(); }
+
+  @Override public void onStartInput(EditorInfo i, boolean restarting) {
+    super.onStartInput(i, restarting);
+    if (i != null && i.inputType != InputType.TYPE_NULL) warm();
   }
 
   @Override public void onDestroy() {
     live = null;
+    mic.stop();
+    Tr.end();
     main.removeCallbacksAndMessages(null);
     ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).removePrimaryClipChangedListener(onClip);
     bg.post(shots::stop);
     io.quitSafely();
     box = null;
     cover = null;
+    still = null;
     drop();
     super.onDestroy();
   }
 
   void syncShots() { bg.post(shots::sync); }
   private void newShot() { main.post(() -> js("window.onShot&&onShot()")); }
-
   // ===== شاشة الكيبورد: WebView واحد يبقى حي، ولو مات أو صار أسود ينبني من جديد =====
   @Override public View onCreateInputView() {
     box = new FrameLayout(this);
-    box.setBackgroundColor(Color.BLACK);
+    box.setBackgroundColor(back);
+    still = new ImageView(this);
+    still.setScaleType(ImageView.ScaleType.FIT_XY);
+    still.setVisibility(View.GONE);
+    still.setOnTouchListener((v, e) -> {
+      // الضغطات قبل ما تجهز الصفحة تنحفظ وتنكتب أول ما تجهز
+      int a = e.getActionMasked();
+      if ((a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_POINTER_UP) && taps.size() < 40) {
+        int n = e.getActionIndex();
+        if (e.getY(n) >= stillCut) { taps.add(new float[]{e.getX(n), v.getHeight() - e.getY(n)}); v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP); }
+      }
+      return true;
+    });
     cover = new TextView(this);
     cover.setBackgroundColor(Color.BLACK);
     cover.setTextColor(Color.WHITE);
@@ -101,6 +145,7 @@ public class Kb extends InputMethodService {
     cover.setGravity(Gravity.CENTER);
     cover.setPadding(px(24), 0, px(24), 0);
     cover.setOnClickListener(v -> { if (Web.old()) { Web.update(this); return; } tries = 0; rebuild(); });
+    box.addView(still, new FrameLayout.LayoutParams(-1, px(lastDp[side()]), Gravity.BOTTOM));
     box.addView(cover, new FrameLayout.LayoutParams(-1, px(lastDp[side()])));
     cover(null);
     if (w == null) make(); else attach();
@@ -114,7 +159,7 @@ public class Kb extends InputMethodService {
   }
   private void cover(String text) {
     if (cover == null) return;
-    if (text != null) cover.setText(text);
+    if (text != null) { cover.setText(text); hideStill(false); }
     cover.setVisibility(text != null ? View.VISIBLE : View.GONE);
   }
   private String tapText() { return Web.text(this, "tap", "اضغط هنا لتشغيل الكيبورد"); }
@@ -143,10 +188,18 @@ public class Kb extends InputMethodService {
         if (v == w && !loaded) { loaded = true; if (opened) open(false); }
       }
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-        if (v == w) { drop(); if (opened) main.post(() -> rebuild()); }
+        if (v == w) {
+          drop();
+          long now = SystemClock.uptimeMillis();
+          if (opened) main.post(() -> rebuild());
+          else if (now - died > 30_000) main.postDelayed(Kb.this::warm, 1500); // مات وهو مخفي: نبنيه من الحين
+          died = now;
+        }
         return true;
       }
     });
+    drawn = false;
+    needLook = true;
     attach();
     w.loadUrl("file:///android_asset/keyboard.html");
   }
@@ -162,7 +215,7 @@ public class Kb extends InputMethodService {
   }
   private void rebuild() {
     drop();
-    cover(waitText());
+    if (!showStill()) cover(waitText());
     make();
     if (w != null) watch(++ping, 6000);
   }
@@ -177,6 +230,7 @@ public class Kb extends InputMethodService {
       w.onPause();
       attach();
       w.onResume();
+      drawn = false;
       w.invalidate();
       open(true);
     } else if (tries <= 4) {
@@ -199,7 +253,11 @@ public class Kb extends InputMethodService {
     main.post(() -> {
       if (id != ping || !opened) return;
       int k = ++ping;
+      drawn = true;
       cover(null);
+      main.postDelayed(() -> { if (ping == k) hideStill(true); }, 60);
+      // قراءة لون الشاشة توقف كرت الشاشة لحظة، فما نسويها وهو يكتب
+      if (!needLook) return;
       main.postDelayed(() -> look(k, 0), 150);
       main.postDelayed(() -> look(k, 1), 1500);
     });
@@ -217,11 +275,97 @@ public class Kb extends InputMethodService {
           int c = b.getPixel(x, q);
           if (Math.abs(Color.red(c) - Color.red(first)) + Math.abs(Color.green(c) - Color.green(first)) + Math.abs(Color.blue(c) - Color.blue(first)) > 24) diff++;
         }
-        if (diff > 8) tries = 0;
+        if (diff > 8) { tries = 0; needLook = false; }
         else if (n < 2) main.postDelayed(() -> look(id, 2), 250);
         else recover(true);
       }, main);
     } catch (Exception e) { }
+  }
+
+  // ===== الصورة الفورية: آخر شكل للكيبورد، تبان بدل «لحظة، الكيبورد يفتح» =====
+  /** خانة كتابة عادية، يعني نفس صفحة الحروف اللي بالصورة (مو أرقام ولا إيميل ولا كلمة سر) */
+  private static boolean plain(EditorInfo i) {
+    if (i == null || (i.imeOptions & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0) return false;
+    if (i.inputType == InputType.TYPE_NULL) return true;
+    int v = i.inputType & InputType.TYPE_MASK_VARIATION;
+    return (i.inputType & InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_TEXT
+        && v != InputType.TYPE_TEXT_VARIATION_PASSWORD && v != InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD && v != InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+        && v != InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS && v != InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS && v != InputType.TYPE_TEXT_VARIATION_URI;
+  }
+  private File stillFile(int side) { return new File(getCacheDir(), "still" + side + ".jpg"); }
+  private boolean showStill() {
+    if (still == null) return false;
+    if (still.getVisibility() == View.VISIBLE) return true;
+    int side = side(), dp = prefs().getInt("stillH" + side, 0);
+    if (dp == 0 || prefs().getInt("stillW" + side, 0) != conf().screenWidthDp || !plain(getCurrentInputEditorInfo())) return false;
+    if (stills[side] == null) stills[side] = BitmapFactory.decodeFile(stillFile(side).getPath());
+    if (stills[side] == null) return false;
+    stillCut = prefs().getInt("stillT" + side, 0);
+    lastDp[side] = dp;
+    still.setImageBitmap(stills[side]);
+    still.getLayoutParams().height = px(dp);
+    if (w != null && w.getLayoutParams() != null) { w.getLayoutParams().height = px(dp); w.setLayoutParams(w.getLayoutParams()); }
+    cover(null);
+    still.setVisibility(View.VISIBLE);
+    still.requestLayout();
+    Log.i("SwiftType", "still shown");
+    return true;
+  }
+  private void hideStill(boolean type) {
+    if (still == null || still.getVisibility() != View.VISIBLE) return;
+    still.setVisibility(View.GONE);
+    if (type) for (int n = 0; n < taps.size(); n++) { float[] t = taps.get(n); main.postDelayed(() -> poke(t[0], t[1]), 20 + n * 35L); }
+    if (type && !taps.isEmpty()) Log.i("SwiftType", "still taps " + taps.size());
+    taps.clear();
+  }
+  /** ضغطة محفوظة نعيدها على الصفحة بنفس مكانها (المسافة محسوبة من تحت) */
+  private void poke(float x, float up) {
+    if (w == null || !opened) return;
+    long t = SystemClock.uptimeMillis();
+    for (int a : new int[]{MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
+      MotionEvent.PointerProperties p = new MotionEvent.PointerProperties();
+      p.toolType = MotionEvent.TOOL_TYPE_FINGER;
+      MotionEvent.PointerCoords c = new MotionEvent.PointerCoords();
+      c.x = x; c.y = w.getHeight() - up; c.pressure = 1; c.size = 1;
+      MotionEvent e = MotionEvent.obtain(t, a == MotionEvent.ACTION_DOWN ? t : t + 10, a, 1, new MotionEvent.PointerProperties[]{p}, new MotionEvent.PointerCoords[]{c},
+          0, 0, 1, 1, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0);
+      w.dispatchTouchEvent(e);
+      e.recycle();
+    }
+  }
+  /** الصفحة تطلب صورة لما تكون الأزرار نظيفة. الشريط اللي فوقها ينمسح: فيه كلامك ونسخك. */
+  @JavascriptInterface public void snap(float top) {
+    main.post(() -> {
+      if (!opened || w == null || w.getWidth() == 0 || w.getHeight() == 0 || (still != null && still.getVisibility() == View.VISIBLE) || !plain(getCurrentInputEditorInfo())) return;
+      int side = side(), dp = lastDp[side], wide = conf().screenWidthDp, cut = Math.round(top * getResources().getDisplayMetrics().density);
+      if (cut <= 0 || cut >= w.getHeight() || Math.abs(w.getHeight() - px(dp)) > 2) return;
+      try {
+        int[] at = new int[2];
+        w.getLocationInWindow(at);
+        Bitmap b = Bitmap.createBitmap(w.getWidth(), w.getHeight(), Bitmap.Config.ARGB_8888);
+        PixelCopy.request(getWindow().getWindow(), new Rect(at[0], at[1], at[0] + w.getWidth(), at[1] + w.getHeight()), b, r -> {
+          if (r == PixelCopy.SUCCESS && opened) bg.post(() -> keepStill(b, side, dp, wide, cut));
+        }, main);
+      } catch (Exception e) { }
+    });
+  }
+  private void keepStill(Bitmap b, int side, int dp, int wide, int cut) {
+    Paint p = new Paint();
+    p.setColor(b.getPixel(1, 1));
+    new Canvas(b).drawRect(0, 0, b.getWidth(), cut, p);
+    // صورة سوداء أو لون واحد ما تنحفظ
+    int first = b.getPixel(0, b.getHeight() - 1), diff = 0;
+    for (int x = 0; x < b.getWidth(); x += Math.max(1, b.getWidth() / 60))
+      for (int y = cut; y < b.getHeight(); y += Math.max(1, (b.getHeight() - cut) / 40)) {
+        int c = b.getPixel(x, y);
+        if (Math.abs(Color.red(c) - Color.red(first)) + Math.abs(Color.green(c) - Color.green(first)) + Math.abs(Color.blue(c) - Color.blue(first)) > 24) diff++;
+      }
+    if (diff <= 8) return;
+    File f = stillFile(side), t = new File(f.getPath() + ".new");
+    try (FileOutputStream o = new FileOutputStream(t)) { b.compress(Bitmap.CompressFormat.JPEG, 90, o); } catch (Exception e) { return; }
+    if (!t.renameTo(f)) return;
+    prefs().edit().putInt("stillH" + side, dp).putInt("stillW" + side, wide).putInt("stillT" + side, cut).apply();
+    main.post(() -> { stills[side] = b; js("window.onSnap&&onSnap()"); });
   }
 
   // ===== فتح الكيبورد وتبديل الخانات =====
@@ -250,17 +394,22 @@ public class Kb extends InputMethodService {
   private void open(boolean keep) {
     if (w == null) { rebuild(); return; }
     int id = ++ping;
-    main.postDelayed(() -> { if (id == ping && opened) cover(waitText()); }, 600);
+    if (keep) needLook = true;
+    if (!loaded) showStill();
+    // الصورة والغطاء بس للصفحة اللي لسه ما انرسمت. لو غطينا كيبورد شغال، يضغط وما يبان شي وبعدين تنكتب كلها مرة وحدة
+    main.postDelayed(() -> { if (id == ping && opened && !drawn && !showStill()) cover(waitText()); }, 600);
     if (!loaded) { watch(id, 6000); return; }
     w.onResume();
     w.setVisibility(View.VISIBLE);
     EditorInfo i = getCurrentInputEditorInfo();
     String pkg = i == null || i.packageName == null ? "" : i.packageName, kind = "";
     int act = 0;
-    boolean priv = false, raw = false, img = false;
+    boolean priv = false, raw = false, img = false, one = false;
     if (i != null) {
       int c = i.inputType & InputType.TYPE_MASK_CLASS, v = i.inputType & InputType.TYPE_MASK_VARIATION;
       if ((i.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) == 0) act = i.imeOptions & EditorInfo.IME_MASK_ACTION;
+      // خانة من سطر واحد: أي سطر جديد فيها يرسل الرسالة
+      one = c == InputType.TYPE_CLASS_TEXT && (i.inputType & (InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_IME_MULTI_LINE)) == 0;
       if (c == InputType.TYPE_CLASS_TEXT) {
         priv = v == InputType.TYPE_TEXT_VARIATION_PASSWORD || v == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD || v == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD;
         if (v == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS || v == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS) kind = "email";
@@ -274,11 +423,12 @@ public class Kb extends InputMethodService {
     }
     JSONObject o = new JSONObject();
     try {
-      o.put("w", conf().screenWidthDp).put("h", conf().screenHeightDp).put("act", act).put("priv", priv ? 1 : 0).put("kind", kind).put("raw", raw ? 1 : 0).put("img", img ? 1 : 0)
+      o.put("w", conf().screenWidthDp).put("h", conf().screenHeightDp).put("act", act).put("priv", priv ? 1 : 0).put("kind", kind).put("raw", raw ? 1 : 0).put("img", img ? 1 : 0).put("one", one ? 1 : 0)
         .put("keep", keep ? 1 : 0).put("game", Games.is(this, pkg) ? 1 : 0).put("pkg", pkg).put("name", Games.name(this, pkg)).put("soft", soft() ? 1 : 0).put("re", again ? 1 : 0);
     } catch (JSONException e) { }
     w.evaluateJavascript("(function(){try{onOpen(" + o + ");requestAnimationFrame(function(){requestAnimationFrame(function(){Android.painted(" + id + ")})})}catch(e){console.error(e)}})()", null);
-    watch(id, 1800);
+    // إعادة الخانة وهو يكتب: الصفحة أصلاً ظاهرة، فنعطيها وقت أطول قبل ما نحكم إنها علقت
+    watch(id, drawn ? 4000 : 1800);
     if (!keep && !priv && !raw) around(200, (a, b) -> js("window.onAround&&onAround(" + JSONObject.quote(a) + ")"));
   }
 
@@ -286,8 +436,16 @@ public class Kb extends InputMethodService {
     super.onFinishInputView(f);
     opened = false;
     ping++;
+    mic.stop();
     js("onHide()");
+    hideStill(false);
+    taps.clear();
     cover(null);
+  }
+  @Override public void onWindowHidden() {
+    super.onWindowHidden();
+    needLook = true;
+    drawn = false;
   }
   @Override public void onConfigurationChanged(Configuration c) {
     super.onConfigurationChanged(c);
@@ -339,6 +497,7 @@ public class Kb extends InputMethodService {
       try {
         Window x = getWindow().getWindow();
         int c = Color.parseColor(color);
+        back = c;
         x.setNavigationBarColor(c);
         if (box != null) box.setBackgroundColor(c);
         View d = x.getDecorView();
@@ -402,6 +561,14 @@ public class Kb extends InputMethodService {
   @JavascriptInterface public void picker() {
     main.post(() -> ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker());
   }
+  @JavascriptInterface public boolean weak() { return Boot.weak(this); }
+  /** شعار «powered by Google Translate» لازم يفتح موقعها */
+  @JavascriptInterface public void gt() {
+    main.post(() -> {
+      requestHideSelf(0);
+      try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://translate.google.com")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
+    });
+  }
   @JavascriptInterface public void openApp(String page) {
     main.post(() -> {
       requestHideSelf(0);
@@ -426,7 +593,7 @@ public class Kb extends InputMethodService {
       if (t != null && t.length() > 0) {
         if (t.length() <= 100000) { queue(t.toString()); main.post(() -> js("window.clipNow&&clipNow()")); }
       } else if (u != null && d.getDescription().hasMimeType("image/*") && !"com.mykb.files".equals(u.getAuthority())) {
-        if (Shots.save(this, u, getContentResolver().getType(u))) newShot();
+        if (Shots.save(this, u, getContentResolver().getType(u)) != null) newShot();
       }
     } catch (Exception e) { }
   }
@@ -457,8 +624,35 @@ public class Kb extends InputMethodService {
     } catch (Exception e) { return ""; }
   }
 
+  // ===== الترجمة والمايك: الجواب يرجع للصفحة برقم الطلب =====
+  private void job(int id, String a, String b) {
+    main.post(() -> js("window.onJob&&onJob(" + id + "," + JSONObject.quote(a == null ? "" : a) + "," + JSONObject.quote(b == null ? "" : b) + ")"));
+  }
+  @JavascriptInterface public void translate(int id, String from, String to, String text) { main.post(() -> Tr.run(from, to, text, (r, e) -> job(id, r, e))); }
+  @JavascriptInterface public void trGet(int id, String lang) { main.post(() -> Tr.get(lang, e -> job(id, "", e))); }
+  @JavascriptInterface public void trModels(int id) { main.post(() -> Tr.models(a -> job(id, a, ""))); }
+  @JavascriptInterface public void trEnd() { main.post(Tr::end); }
+  @JavascriptInterface public void identify(int id, String text) { main.post(() -> Tr.identify(text, l -> job(id, l, ""))); }
+  @JavascriptInterface public void copy(String s) {
+    main.post(() -> { try { ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("SwiftType", s)); } catch (Exception e) { } });
+  }
+  @JavascriptInterface public void micStart(String tag) {
+    main.post(() -> { if (opened) mic.start(this, tag, (k, d) -> js("window.onMic&&onMic(" + JSONObject.quote(k) + "," + JSONObject.quote(d) + ")")); });
+  }
+  @JavascriptInterface public void micDone() { main.post(mic::done); }
+  @JavascriptInterface public void micStop() { main.post(mic::stop); }
+  @JavascriptInterface public void micAllow() {
+    main.post(() -> {
+      requestHideSelf(0);
+      try { startActivity(new Intent(this, Perm.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
+    });
+  }
+
   // ===== السكرين شوت =====
   @JavascriptInterface public String shots(int max, double since) { return Shots.list(this, max, (long) since); }
+  @JavascriptInterface public String shotsState() { return Shots.state(this); }
+  /** يفتح الحافظة: ندوّر من جديد، لو أندرويد ما بلّغ عن سكرين */
+  @JavascriptInterface public void shotScan() { bg.post(shots::catchUp); }
   @JavascriptInterface public void shotPin(String id, boolean on) { Shots.pin(this, id, on); }
   @JavascriptInterface public void shotDel(String id) { Shots.remove(this, id); }
   private static boolean accepts(EditorInfo e, String mime) {

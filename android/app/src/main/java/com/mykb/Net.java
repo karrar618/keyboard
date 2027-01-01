@@ -19,18 +19,22 @@ final class Net {
   interface Event { void on(String type, String data); }
 
   static final String RELEASES = "https://github.com/karrar618/keyboard/releases/";
+  static final String COUNTS = "https://api.github.com/repos/karrar618/keyboard/releases?";
   private static final ExecutorService pool = Executors.newFixedThreadPool(6);
   private static final Map<String, Stream> streams = new ConcurrentHashMap<>();
 
-  /** خوادم Firebase وصفحة التحديثات فقط. */
+  /** خوادم Firebase وصفحة التحديثات وعدد التحميلات فقط. */
   static boolean allowed(URL u) {
     String h = u.getHost();
     if (!BuildConfig.TEST_HOST.isEmpty() && h.equals(BuildConfig.TEST_HOST)) return true;
     if (!"https".equals(u.getProtocol())) return false;
-    return h.equals("identitytoolkit.googleapis.com") || h.equals("securetoken.googleapis.com") || h.endsWith(".firebaseio.com") || h.endsWith(".firebasedatabase.app") || u.toString().startsWith(RELEASES);
+    return h.equals("identitytoolkit.googleapis.com") || h.equals("securetoken.googleapis.com") || h.endsWith(".firebaseio.com") || h.endsWith(".firebasedatabase.app") || u.toString().startsWith(RELEASES) || u.toString().startsWith(COUNTS);
   }
 
-  private static HttpURLConnection open(String url) throws IOException {
+  /** آخر نسخة منشورة. الفحص الآلي يعطيها من خادم على نفس الجهاز */
+  static String latest() { return BuildConfig.TEST_HOST.isEmpty() ? RELEASES + "latest/download/" : "http://" + BuildConfig.TEST_HOST + ":8123/"; }
+
+  static HttpURLConnection open(String url) throws IOException {
     URL u = new URL(url);
     if (!allowed(u)) throw new IOException("blocked " + u.getHost());
     HttpURLConnection c = (HttpURLConnection) u.openConnection();
@@ -42,7 +46,9 @@ final class Net {
     HttpURLConnection c = null;
     try {
       c = open(url);
-      c.setReadTimeout(15000);
+      // صور وفيديو المراسلة أكبر من باقي الطلبات
+      boolean media = url.contains("/mm/") || body.length() > 500_000;
+      c.setReadTimeout(media ? 90000 : 15000);
       c.setRequestProperty("X-Firebase-Locale", Boot.prefs(x).getString("ui", "ar"));
       if (!"GET".equals(method)) {
         boolean patch = "PATCH".equals(method);
@@ -55,7 +61,8 @@ final class Net {
       InputStream in = st < 400 ? c.getInputStream() : c.getErrorStream();
       ByteArrayOutputStream b = new ByteArrayOutputStream();
       byte[] q = new byte[16384];
-      if (in != null) for (int n; (n = in.read(q)) > 0 && b.size() < 6_000_000; ) b.write(q, 0, n);
+      int max = media ? 9_000_000 : 6_000_000;
+      if (in != null) for (int n; (n = in.read(q)) > 0 && b.size() < max; ) b.write(q, 0, n);
       return new String[] {String.valueOf(st), b.toString("UTF-8")};
     } catch (Throwable e) {
       // نرجع نوع المشكلة، حتى تكون رسالة الخطأ صادقة

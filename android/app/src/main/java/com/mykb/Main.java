@@ -40,7 +40,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public class Main extends Activity {
-  private static final int FILE = 1, SHOTS = 2, NOTES = 3;
+  private static final int FILE = 1, SHOTS = 2, NOTES = 3, VIDEO = 4;
   private static final int NIGHT = 0xFF0D0A10;
   private ValueCallback<Uri[]> cb;
   private WebView w;
@@ -140,8 +140,9 @@ public class Main extends Activity {
     if (w != null) { w.destroy(); w = null; }
     super.onDestroy();
   }
-  @Override protected void onStop() { super.onStop(); js("window.onAway&&onAway()"); }
-  @Override protected void onResume() { super.onResume(); js("window.onBack&&onBack()"); }
+  @Override protected void onStop() { super.onStop(); Rec.cancel(); js("window.onAwayRec&&onAwayRec()"); js("window.onAway&&onAway()"); }
+  @Override protected void onPause() { super.onPause(); if (Up.front == this) Up.front = null; }
+  @Override protected void onResume() { super.onResume(); Up.front = this; js("window.onBack&&onBack()"); }
   @SuppressWarnings("deprecation")
   @Override public void onBackPressed() {
     if (w == null) { finish(); return; }
@@ -150,6 +151,10 @@ public class Main extends Activity {
   @Override protected void onActivityResult(int code, int r, Intent d) {
     super.onActivityResult(code, r, d);
     if (code == FILE && cb != null) { cb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); cb = null; }
+    if (code == VIDEO) {
+      if (r == RESULT_OK && d != null && d.getData() != null) Vid.start(this, d.getData(), this::js);
+      else js("window.onVideo&&onVideo({st:'cancel'})");
+    }
   }
   @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) {
     super.onRequestPermissionsResult(code, p, r);
@@ -157,7 +162,43 @@ public class Main extends Activity {
       if (Shots.has(this, Shots.permission())) setShots(true);
       js("window.onShots&&onShots(" + q(Shots.state(this)) + "," + (!shouldShowRequestPermissionRationale(Shots.permission())) + ")");
     }
+    if (code == MIC_REC) js("window.onRec&&onRec('" + (r.length > 0 && r[0] == 0 ? "granted" : "denied") + "')");
     if (code == NOTES) js("window.onNotes&&onNotes(" + (r.length > 0 && r[0] == 0) + ")");
+  }
+
+  // ===== فيديو المطوّر: يختاره وينضغط لو كبير =====
+  @JavascriptInterface public void pickVideo() {
+    runOnUiThread(() -> {
+      try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("video/*").addCategory(Intent.CATEGORY_OPENABLE), VIDEO); }
+      catch (Exception e) { js("window.onVideo&&onVideo({st:'err'})"); }
+    });
+  }
+  @JavascriptInterface public void cancelVideo() { runOnUiThread(Vid::stop); }
+  /** للفحص الآلي فقط: نفس طريق الملف المختار */
+  @JavascriptInterface public void testVideo(String path) {
+    if (!BuildConfig.TEST_HOST.isEmpty()) runOnUiThread(() -> Vid.start(this, Uri.fromFile(new java.io.File(path)), this::js));
+  }
+
+  // ===== رسالة صوتية للشات =====
+  private static final int MIC_REC = 77;
+  @JavascriptInterface public void recStart() {
+    runOnUiThread(() -> {
+      if (checkSelfPermission("android.permission.RECORD_AUDIO") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+        requestPermissions(new String[] {"android.permission.RECORD_AUDIO"}, MIC_REC);
+        return;
+      }
+      js("window.onRec&&onRec('" + (Rec.start(this) ? "on" : "err") + "')");
+    });
+  }
+  @JavascriptInterface public void recStop(boolean keep) {
+    runOnUiThread(() -> {
+      if (!keep) { Rec.cancel(); return; }
+      int secs = Rec.seconds();
+      String d = Rec.stop();
+      if (d == null) js("window.onRec&&onRec('err')");
+      else if (d.isEmpty()) js("window.onRec&&onRec('short')");
+      else js("window.onRec&&onRec('ok'," + q(d) + "," + secs + ")");
+    });
   }
 
   // ===== الكيبورد =====
@@ -200,6 +241,18 @@ public class Main extends Activity {
     runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { } });
   }
 
+  /** الجوال صامت أو هزاز: أصوات التطبيق تسكت */
+  @JavascriptInterface public boolean quiet() {
+    try { return ((android.media.AudioManager) getSystemService(AUDIO_SERVICE)).getRingerMode() != android.media.AudioManager.RINGER_MODE_NORMAL; } catch (Exception e) { return false; }
+  }
+  @JavascriptInterface public boolean weak() { return Boot.weak(this); }
+
+  // ===== الترجمة: اللغات المنزّلة =====
+  private void job(int id, String a, String b) { js("window.onJob&&onJob(" + id + "," + q(a) + "," + q(b) + ")"); }
+  @JavascriptInterface public void trModels(int id) { runOnUiThread(() -> Tr.models(s -> job(id, s, ""))); }
+  @JavascriptInterface public void trGet(int id, String lang) { runOnUiThread(() -> Tr.get(lang, e -> job(id, "", e))); }
+  @JavascriptInterface public void trDelete(int id, String lang) { runOnUiThread(() -> Tr.delete(lang, e -> job(id, "", e))); }
+
   // ===== أدوات =====
   @JavascriptInterface public void copy(String s) {
     runOnUiThread(() -> ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("SwiftType", s)));
@@ -239,6 +292,13 @@ public class Main extends Activity {
     Net.stream(id, url, (type, data) -> js("onStream(" + q(id) + "," + q(type) + "," + q(data) + ")"));
   }
   @JavascriptInterface public void unstream(String id) { Net.unstream(id); }
+
+  // ===== التحديث التلقائي =====
+  void up(String what, int pct) { js("window.onUp&&onUp(" + q(what) + "," + pct + ")"); }
+  @JavascriptInterface public String upState() { return Up.state(this); }
+  @JavascriptInterface public void upSet(boolean auto, boolean wifi) { Up.set(this, auto, wifi); }
+  @JavascriptInterface public void upAllow() { runOnUiThread(() -> Up.allow(this)); }
+  @JavascriptInterface public void upNow() { Up.now(this); }
 
   // ===== إشعار الردود =====
   @JavascriptInterface public boolean canNote() { return Build.VERSION.SDK_INT < 33 || Shots.has(this, "android.permission.POST_NOTIFICATIONS"); }

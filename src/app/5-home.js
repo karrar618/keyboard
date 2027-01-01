@@ -5,7 +5,7 @@ function langPick(v,done){let c=v;const t=h('h1',{dir:UIS[c][1]},PICK[c]),b=btn(
   for(const k in UIS)g.append(h('button',{'data-l':k,dir:UIS[k][1],lang:k,cls:k===c?'on':'',onclick:e=>{c=k;[...g.children].forEach(x=>x.classList.toggle('on',x.dataset.l===k));t.textContent=PICK[k];t.dir=UIS[k][1];b.lastChild.textContent=YES[k]}},h('i',{ar:'ع',ckb:'ک',fa:'ف',ru:'Я'}[k]||k.toUpperCase()),UIS[k][0]));
   return {t,g,b}}
 /* نصوص الجافا القليلة تنحفظ مترجمة مع اللغة */
-const JTX=()=>JSON.stringify({wait:T('لحظة، الكيبورد يفتح'),tap:T('اضغط هنا لتشغيل الكيبورد'),old:T('جوالك يحتاج تحديث Android System WebView حتى يشتغل الكيبورد. اضغط هنا للتحديث'),newmsg:T('رسالة جديدة من مستخدم'),reply:T('رد عليك خيال'),replies:T('الردود')});
+const JTX=()=>JSON.stringify({wait:T('لحظة، الكيبورد يفتح'),tap:T('اضغط هنا لتشغيل الكيبورد'),old:T('جوالك يحتاج تحديث Android System WebView حتى يشتغل الكيبورد. اضغط هنا للتحديث'),news:T('إعلان من خيال'),upTap:T('اضغط هنا وحدّث'),upReady:T('النسخة الجديدة جاهزة'),upDone:T('تحدّث SwiftType إلى'),upNews:T('اضغط وشوف وش الجديد'),follow:T('صار عندك متابع جديد'),update:T('نزلت نسخة جديدة'),report:T('بلاغ جديد بالشات'),rating:T('تقييم جديد للتطبيق'),chNews:T('الإعلانات والتحديثات'),chSocial:T('المتابعين والتقييمات'),newmsg:T('رسالة جديدة من مستخدم'),reply:T('رد عليك خيال'),replies:T('الردود'),});
 function setLang(v){const first=S.get('ui',null)===null;S.set('ui',v);
   if(first&&v!=='ar'&&S.get('langs',null)===null&&L[v]){S.put('langs',v==='en'?['en']:[v,'en']);S.set('lastLang',v);S.set('ar',v==='ckb'||v==='fa'?'1':'0')}
   if(v===UI){App.lang(v,JTX());return false}location.reload();return true}
@@ -21,8 +21,6 @@ const steps=s=>[h('button.step',{cls:s>0?'ok':'',onclick:()=>App.enable()},h('i'
 
 /* ===== الرئيسية ===== */
 const week=()=>[6,5,4,3,2,1,0].map(n=>{const d=new Date();d.setDate(d.getDate()-n);return {n:wordsDay(dayKey(d)),d}});
-const EQC=['#f0233f','#ff4343','#ff6f3c','#ff9d3a','#ffc857'];
-function equalizer(rows,cls){const w=week(),m=Math.max(20,...w.map(x=>x.n)),g=h('div.eqg'+(cls||''));for(let r=rows;r>0;r--)w.forEach(x=>{const on=x.n>0&&Math.ceil(x.n/m*rows)>=r;g.append(h('i',{cls:on?'l':'',style:on?'--c:'+EQC[Math.floor((r-1)*EQC.length/rows)]:null}))});w.forEach((x,i)=>g.append(h('u',{cls:i===6?'t':''},when(x.d,{weekday:'narrow'}))));return g}
 const pill=()=>h('button.pts',{'aria-label':T('نقاطي'),onclick:()=>open_('tasks')},coin(),num(coins()));
 const TIPS=['اضغط مطوّل على أي حرف وتطلع لك أشكاله وأرقامه الصغيرة','اضغط مطوّل على المسافة وحرّك إصبعك، والمؤشر يمشي معك','اكتب 25×4= بأي مكان ويطلع لك الجواب فوق الأزرار','اسحب على زر المسافة يمين أو يسار وتتبدل اللغة','اضغط مطوّل على أي اقتراح وينساه الكيبورد','مسحت شي بالغلط؟ يطلع لك زر «تراجع» فوق الأزرار','اضغط مطوّل على أي إيموجي عليه علامة وتطلع ألوانه وأشكاله','اكتب اسمك وافتح الإيموجي ثم «زخرفة» ويصير بأشكال كثيرة'];
 function taskRow(x,after){const g=got(x),ok=!g&&x.done(),pr=x.prog&&!g?x.prog():null,b=h(x.go&&!g&&!ok?'button.row':'div.row',{onclick:x.go&&!g&&!ok?x.go:null});
@@ -31,20 +29,35 @@ function taskRow(x,after){const g=got(x),ok=!g&&x.done(),pr=x.prog&&!g?x.prog():
   if(ok)b.append(btn(T('استلم'),e=>{const n=claim(x);if(!n)return after();const r=e.currentTarget.getBoundingClientRect();rain(r.left+r.width/2,r.top);toast('+'+n+' '+T('نقطة'));after()},'sm gd'));else b.append(h('span.pr',{style:g?'opacity:.45':null},'+'+x.p,coin()));return b}
 /* نقاط تطير لفوق لما تستلم */
 function rain(x,y){if(calm)return;for(let i=0;i<9;i++){const c=coin();c.style.cssText=`position:fixed;left:${x-9}px;top:${y}px;font-size:${14+Math.random()*8}px;z-index:50;pointer-events:none`;document.body.append(c);c.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*190}px,${-90-Math.random()*150}px) rotate(${Math.random()*400}deg)`,opacity:1,offset:.6},{transform:`translate(${(Math.random()-.5)*210}px,${40+Math.random()*80}px)`,opacity:0}],{duration:900+Math.random()*350,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>c.remove()}}
-PAGE.home={r(m){const top=h('div.brand',h('img',{src:'icon.png',alt:''}),h('div.tx',h('h1','Swift',h('span','Type')),h('button.by',{onclick:()=>open_('maker')},T('من صنع')+' ',h('b.red',MN[0])))),slot=h('div'),body=h('div');m.append(top,slot,body);
-  const tryIt=h('textarea.in',{rows:2,placeholder:T('اكتب هنا وشوف كيف يطلع'),'aria-label':T('جرّب الكتابة'),dir:'auto'});let tip_=Math.floor(Math.random()*TIPS.length);
+/* آخر سبع أيام أعمدة، واليوم بالأخير */
+const weekBars=()=>{const w=week(),m=Math.max(20,...w.map(x=>x.n));return h('div.ws',w.map((x,i)=>h('div',{cls:(x.n?'l':'')+(i===6?' t':'')},h('i',{style:`height:${Math.max(8,Math.round(x.n/m*56))}px`}),when(x.d,{weekday:'narrow'}))))};
+const TILES=[['talk','الشات العام','سولف مع الناس','#1b2a52',()=>open_('chat')],['theme','شكل الكيبورد','ألوان وصورتك','#4a1a36',()=>go('look')],['bag','المتجر','إطارات وفقاعات','#4a3310',()=>open_('shop')],['bolt','اختبار السرعة','كم كلمة بالدقيقة؟','#0f3d2f',()=>open_('speed')],['wand','زخرفة الأسماء','أشكال لاسمك باللعبة','#32215e',()=>open_('decor')],['heart','ادعم خيال','شارك التطبيق وقيّمه','#4a1420',()=>supportSheet()]];
+/* مهام اليوم بسطر: زر واحد يستلم كل الجاهز */
+function dailyCard(after){const rd=DAILY.filter(x=>!got(x)&&x.done()),dn=DAILY.filter(x=>got(x)||x.done()).length,sum=rd.reduce((a,x)=>a+(x.id==='d1'?loginPts(streak()+1):x.p),0);
+  return h('div.day1',h('button',{onclick:()=>open_('tasks')},h('b',T('مهام اليوم')),h('small',T('خلصت {n} من {m}',{n:dn,m:DAILY.length}))),rd.length?h('button.btn.sm.gd',{onclick:e=>{const r=e.currentTarget.getBoundingClientRect(),n=rd.reduce((a,x)=>a+claim(x),0);if(n){rain(r.left+r.width/2,r.top);toast('+'+n+' '+T('نقطة'))}after()}},T('استلم'),coin(),num(sum)):h('button.btn.sm.s',{onclick:()=>open_('tasks')},T('كل المهام')))}
+PAGE.home={r(m){const top=h('div.brand',h('img',{src:'icon.png',alt:''}),h('div.tx',h('h1','Swift',h('span','Type')),h('button.by',{onclick:()=>open_('maker')},T('من صنع')+' ',h('b.red',MN[0]))),h('button.find',{'aria-label':T('دور على أي ميزة'),onclick:()=>open_('search')},ic('search'))),slot=h('div'),body=h('div'),tr=h('div.try'),tail=h('div');m.append(top,slot,body,tr,tail);
+  const tryIt=h('textarea.in',{rows:2,placeholder:T('اكتب هنا وشوف كيف يطلع'),'aria-label':T('جرّب الكتابة'),dir:'auto',hidden:true}),sp=h('button.spb',{onclick:()=>{sp.hidden=true;tryIt.hidden=false;tryIt.focus()}},h('span',T('جرّب الكتابة')));tr.append(sp,tryIt);tryIt.onblur=()=>{if(!tryIt.value)setTimeout(()=>{if(document.activeElement!==tryIt&&!tryIt.value){tryIt.hidden=true;sp.hidden=false}},150)};
+  let tip_=Math.floor(Math.random()*TIPS.length);
   const draw=()=>{const s=App.state(),w=wordsDay();
     const old=top.querySelector('.pts');if(old)old.remove();top.append(pill());
     clear(slot);if(s<2)slot.append(h('div.steps',...steps(s)));slot.append(...notices(draw));
-    clear(body).append(h('button.eq',{onclick:()=>open_('stats'),'aria-label':T('إحصائياتي')},h('div.n',h('b',{style:'--n:'+Math.floor(Math.min(innerWidth,600)*.6/Math.max(3,num(w).length))+'px'},num(w)),h('span',T('كلمة كتبتها اليوم'))),equalizer(5)),
-      h('h2',T('جرّب الكتابة')),tryIt,
-      h('h2',T('مهام اليوم'),h('button.lk.end',{onclick:()=>open_('tasks')},T('كل المهام'))),list(DAILY.map(x=>taskRow(x,draw))),
-      h('h2',T('على السريع')),h('div.tiles',[['people','الشات العام','سولف مع الناس',()=>open_('chat')],['bolt','اختبار السرعة','كم كلمة بالدقيقة؟',()=>open_('speed')],['wand','زخرفة الأسماء','أشكال لاسمك باللعبة',()=>open_('decor')],['bag','متجر الإطارات','إطارات لصورتك بالنقاط',()=>open_('shop')]].map(([i,t,x,f])=>h('button.tile',{onclick:f},ki(i),h('span',h('b',T(t)),h('small',T(x)))))),
-      h('button.ban',{style:'margin:18px 0 0;background:var(--plate);box-shadow:none',onclick:e=>{tip_=(tip_+1)%TIPS.length;e.currentTarget.querySelector('small').textContent=T(TIPS[tip_])}},ki('bulb'),tx(T('تعرف؟'),T(TIPS[tip_]))))};
+    clear(body).append(h('button.eq',{onclick:()=>open_('stats'),'aria-label':T('إحصائياتي')},h('div.n',h('b',{style:'--n:'+Math.floor(Math.min(innerWidth,600)*.5/Math.max(3,num(w).length))+'px'},num(w)),h('span',T('كلمة كتبتها اليوم'))),weekBars()),
+      h('div.tiles',TILES.map(([i,t,x,c,f])=>h('button.tile',{onclick:f,style:'background:'+c},h('b',T(t)),h('small',T(x)),cap(i,84)))));
+    clear(tail).append(dailyCard(draw),isOwner()&&LIVE?crowdCard():'',list(row({i:'kbd',t:T('غيّر الكيبورد'),s:T('ارجع لكيبوردك القديم'),go:()=>App.pick()})),
+      h('button.ban',{style:'margin:12px 0 0;background:var(--plate);box-shadow:none',onclick:e=>{tip_=(tip_+1)%TIPS.length;e.currentTarget.querySelector('small').textContent=T(TIPS[tip_])}},ki('bulb'),tx(T('تعرف؟'),T(TIPS[tip_]))))};
   return {show:draw,wake:draw}}};
+/* للمالك: العدد بنظرة، ويتحدث كل ما فتحت الصفحة */
+let crowdT=0,crowdP=null;
+function crowdCard(){const line=()=>{const n=S.json('crowdN',null);return n?T('{n} مستخدم، و{m} متصل هسة',{n:num(n.t),m:num(n.o)}):T('كم واحد، ومين متصل هسة')};
+  const s=h('small',line()),c=h('button.ban',{cls:'m crowd',onclick:()=>open_('crowd')},ki('people','g'),h('span.tx',h('b',T('المستخدمين')),s),ic('go','fl'));
+  if(Date.now()-crowdT>6e4){crowdT=Date.now();crowdP=new Promise(r=>setTimeout(r,800)).then(crowd).catch(()=>{crowdT=0})}
+  if(crowdP)crowdP.then(()=>{s.textContent=line()}); /* الصفحة تنرسم أكثر من مرة، فكل بطاقة تحدّث نفسها */
+  return c}
 /* أشياء مهمة تطلع فوق: تحديث، مشكلة، خطوة ناقصة */
-function notices(again){const o=[],u=S.json('upd',null),B=(c,i,ic_,t,s,f,x)=>h('button.ban',{cls:c,onclick:f},ki(i,ic_),tx(t,s),x||ic('go','fl'));
-  if(u&&newer(u.v))o.push(B('m','load','m',T('نزلت نسخة {v}',{v:u.v}),u.n&&(u.n[UI]||u.n.ar)||T('اضغط هنا وحمّلها، وإعداداتك ما تضيع'),()=>App.open(MAKER.site)));
+function notices(again){const o=[],u=S.json('upd',null),up=upState(),B=(c,i,ic_,t,s,f,x)=>h('button.ban',{cls:c,onclick:f},ki(i,ic_),tx(t,s),x||ic('go','fl'));
+  if(u&&newer(u.v))o.push(B('m','load','m',T('نزلت نسخة {v}',{v:u.v}),u.n&&(u.n[UI]||u.n.ar)||T('اضغط هنا وحمّلها، وإعداداتك ما تضيع'),()=>open_('update')));
+  else if(up.auto&&!up.can&&S.get('upHint','')!=='x')o.push(B('m','load','m',T('فعّل التحديث التلقائي'),T('اضغط مرة وحدة، وبعدها يتحدث لحاله'),()=>open_('update')));
+  if(isOwner()&&(RQ===0||RM===0||RT===0))o.push(B('r','shield','r',T('قواعد Firebase تحتاج تحديث'),T('اضغط هنا، دقيقة وحدة'),()=>rulesSheet(1)));
   const c=App.crash();if(c)o.push(B('r','bug','r',T('التطبيق تعلّق أو طلع آخر مرة'),T('أرسل السبب للمطوّر حتى يصلحه'),()=>crashSheet(c,again)));
   if(ME&&!ME.u)o.push(B('','user','g',T('كمّل حسابك'),T('باقي تختار اسم المستخدم'),()=>open_('name')));
   else if(ME&&!ME.ok&&!isQuick()&&!isOwner())o.push(B('','mail','g',T('أكّد إيميلك'),T('افتح الرابط اللي أرسلناه لك وخذ 40 نقطة'),()=>open_('verify')));
@@ -52,6 +65,32 @@ function notices(again){const o=[],u=S.json('upd',null),B=(c,i,ic_,t,s,f,x)=>h('
 const newer=v=>{const a=String(v).split('.').map(Number),b=VER.split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d>0}return false};
 function checkUpdate(force){const u=S.json('upd',null);if(!force&&u&&Date.now()-u.t<6*36e5)return Promise.resolve(u);
   return http('GET','https://github.com/karrar618/keyboard/releases/latest/download/version.json').then(j=>{const x={t:Date.now(),v:String(j&&j.v||''),n:j&&j.n};S.put('upd',x);const e=now();if(e&&e.name==='home')e.show();return x})}
+/* ===== صفحة التحديثات ===== */
+const upState=()=>{try{return JSON.parse(App.upState())||{}}catch(e){return {}}};
+let upMsg=null;
+PAGE.update={sub:1,t:'التحديثات',r(m){S.set('upHint','x');const box=h('div');m.append(box);let st='',pc=-1,tried=false;
+  const ERR={net:'ما قدر يوصل للتحديث. تأكد من النت',space:'الذاكرة ممتلية. فضّي شوي وجرّب',bad:'الملف ما نزل صح. جرّب مرة ثانية',fail:'جوالك رفض التحديث. حمّله من الموقع',stop:'وقفت التحديث'};
+  const start=()=>{if(!upState().can){tried=true;return App.upAllow()}st='load';pc=0;draw();App.upNow()};
+  const draw=()=>{const s=upState(),u=S.json('upd',null),nw=u&&newer(u.v),busy_=st==='load'||st==='install';
+    clear(box).append(
+      h('div.card.c',{style:'padding:24px 16px'},h('img',{src:'icon.png',alt:'',style:'width:72px;height:72px;border-radius:20px;display:block;margin:0 auto 12px'}),
+        h('b',{style:'display:block;font-size:20px'},st==='install'?T('يركّب النسخة الجديدة…'):nw?T('نزلت نسخة {v}',{v:u.v}):T('عندك آخر نسخة')),
+        h('p.dim',{style:'margin:4px 0 0'},st==='install'?T('التطبيق يتسكر ثواني. افتحه من جديد'):T('نسختك {v}',{v:VER})),
+        nw&&!busy_?h('p',{style:'margin:12px 0 0;line-height:1.7'},u.n&&(u.n[UI]||u.n.ar)||''):null,
+        st==='load'?h('div',{style:'margin-top:16px'},h('div.bar',h('i',{style:'width:'+Math.max(3,pc)+'%'})),h('p.dim',{style:'margin:8px 0 0'},T('ينزل… {n}%',{n:Math.max(0,pc)}))):null,
+        ERR[st]?h('p.red',{style:'margin:12px 0 0'},T(ERR[st])):null),
+      h('div',{style:'height:12px'}),
+      busy_?'':nw?btn(T('حدّث هسة'),start,'','load'):btn(T('شوف إذا فيه جديد'),(e,b)=>busy(b,async()=>{await checkUpdate(true);st='';draw();if(!newer(S.json('upd',{}).v))toast(T('عندك آخر نسخة'))}),'s','load'),
+      st==='fail'?h('div',{style:'margin-top:12px'},btn(T('حمّله من الموقع'),()=>App.open(MAKER.site),'s','globe')):'',
+      h('h2',T('التحديث التلقائي')),
+      list(tog({i:'load',t:T('يتحدث لحاله'),s:!s.auto||!s.can?T('بدون ما تسوي شي، والشاشة مطفية'):s.quiet?T('شغال: يتحدث والشاشة مطفية'):T('شغال: ينزل لحاله، وجوالك يطلب ضغطة وحدة'),on:!!(s.auto&&s.can),set:v=>{App.upSet(v,s.wifi!==false);if(v&&!s.can){allow();return false}setTimeout(draw,60)}}),
+        s.auto&&s.can?tog({i:'globe',t:T('بالواي فاي بس'),s:T('حتى ما يخلص باقتك'),on:s.wifi!==false,set:v=>App.upSet(true,v)}):null),
+      h('p.note',T('إعداداتك وكلماتك وحسابك تبقى مثل ما هي بعد كل تحديث.')),
+      list(row({i:'star',t:T('سجل التحديثات'),go:whatsNew})))};
+  const allow=()=>sheet(h('h2',T('باقي خطوة وحدة')),h('div.how',h('div',h('span',T('اضغط «افتح الإعدادات»'))),h('div',h('span',T('شغّل «السماح من هذا المصدر»'))),h('div',h('span',T('ارجع هنا، وخلاص')))),h('p.note',{style:'margin:0 4px 14px'},T('أندرويد يطلبها مرة وحدة حتى يقدر SwiftType يحدّث نفسه.')),btn(T('افتح الإعدادات'),()=>{shut();tried=true;App.upAllow()},'','gear'));
+  upMsg=(k,n)=>{if(k==='load'){if(n>=0)pc=n;st='load'}else st=k==='none'||k==='ask'?'':k;if(k==='none'){S.del('upd');toast(T('عندك آخر نسخة'))}if(k==='ask')allow();draw()};
+  return {show(f){draw();if(f&&!DEMO)checkUpdate().then(draw).catch(()=>{})},kill(){upMsg=null},wake(){if(tried&&upState().can){tried=false;App.upSet(true,upState().wifi!==false);toast(T('تمام! التحديث التلقائي شغال'));if(!App.canNote()&&App.askNote)App.askNote()}if(st==='install')st='';draw()}}}};
+window.onUp=(k,n)=>{if(upMsg)upMsg(k,n)};
 function crashSheet(c,again){sheet(h('h2',T('وش صار؟')),h('p.lead',T('هذا التقرير فيه نوع جوالك وسبب المشكلة فقط، بدون أي شي كتبته.')),h('div.in.ltr',{style:'max-height:150px;overflow:auto;font-size:12px;white-space:pre-wrap;margin-bottom:14px'},App.device()+'\n'+c.slice(0,900)),
   btn(T('أرسله للمطوّر'),(e,b)=>busy(b,async()=>{if(!ME){shut();return open_('auth')}await sendOwner(T('تقرير مشكلة')+':\n'+App.device()+'\n'+c.slice(0,820));App.crashDone();shut();toast(T('وصل التقرير، شكراً لك'));again()}),'','send'),btn(T('تجاهل'),()=>{App.crashDone();shut();again()},'s'))}
 

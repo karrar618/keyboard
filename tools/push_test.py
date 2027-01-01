@@ -14,6 +14,20 @@ b=b[:b.index('      - name: Publish')].replace('name: build\n','name: test\n',1)
 b=re.sub(r"on:\n.*?permissions:\n  contents: write","on:\n  push:\n    branches: [test-google]\npermissions:\n  contents: read",b,flags=re.S)
 if mode=='e2e':
     b=b.replace('        run: python3 tools/fb.py','        run: FB_EMU=10.0.2.2 python3 tools/fb.py').replace('gradle -p android :app:assembleRelease','gradle -p android :app:assembleRelease -PtestHost=10.0.2.2')
+    if script=='up.py':
+        b=b.rstrip()+'''
+      - name: Newer build
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk /tmp/old.apk
+          sed -i "s/const VER='3.1'/const VER='9.9'/" android/app/src/main/assets/home.html android/app/src/main/assets/keyboard.html
+          sleep 61
+          gradle -p android :app:assembleRelease -PtestHost=10.0.2.2 -PverName=9.9
+          mkdir -p /tmp/up && cp android/app/build/outputs/apk/release/app-release.apk /tmp/up/SwiftType.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: newer
+          path: /tmp/up
+'''
     os.makedirs(f'{R}/t',exist_ok=True)
     for f in os.listdir(f'{W}/t'):
         if os.path.isfile(f'{W}/t/{f}'):shutil.copy(f'{W}/t/{f}',f'{R}/t/')
@@ -52,6 +66,11 @@ if mode=='e2e':
         with:
           name: SwiftType-apk
           path: t
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: newer
+          path: t/up
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

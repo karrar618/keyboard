@@ -16,9 +16,11 @@ HEAD='''<!doctype html>
 </head>
 <body>
 '''
+V=json.load(open(R+'/version.json',encoding='utf-8'))['v'];LV=re.search(r"const LOG=\[\s*\['([\d.]+)'",rd('app/9-me.js'))[1]
+assert V==LV==re.search(r"const VER='([\d.]+)'",rd('shared.js'))[1]==re.search(r"versionName '([\d.]+)'",open(R+'/android/app/build.gradle').read())[1],('رقم النسخة مختلف، أو قائمة «وش الجديد» ناقصة',V,LV)
 shared=num(rd('shared.js'));decor=rd('decor.js')
-kbhtml='<div id="kb"><div id="fx" hidden></div><div id="in"><div id="bar"></div><div id="res" hidden></div><div id="body"><div id="k"></div><div id="panel" hidden></div></div></div><div id="side" hidden></div><div id="rz" hidden></div><div id="tip"></div><div id="toast" role="status"></div></div>\n'
-kb=HEAD%rd('kb/kb.css')+kbhtml+'<script>\n'+rd('kb/words.js')+'\n'+shared+decor+num(rd('kb/kb.js')).replace('/*EMOJI*/',rd('kb/emoji.js'))+'</script>\n</body>\n</html>\n'
+kbhtml='<div id="kb"><div id="fx" hidden></div><div id="in"><div id="bar"></div><div id="res" hidden></div><div id="trb" hidden></div><div id="body"><div id="k"></div><div id="panel" hidden></div></div></div><div id="side" hidden></div><div id="rz" hidden></div><div id="tip"></div><div id="toast" role="status"></div></div>\n'
+kb=HEAD%rd('kb/kb.css')+kbhtml+'<script>\n'+rd('kb/words.js')+'\n'+shared+decor+num(rd('kb/kb.js')).replace('/*EMOJI*/',rd('kb/emoji.js')).replace('/*TOOLS*/',rd('kb/tools.js'))+'</script>\n</body>\n</html>\n'
 open(R+'/keyboard.html','w',encoding='utf-8').write(kb)
 if os.path.exists(S+'app/app.html'):
     js=''.join(num(open(f,encoding='utf-8').read()) for f in sorted(glob.glob(S+'app/*.js')))
@@ -31,7 +33,7 @@ if os.path.exists(S+'app/app.html'):
 print('keyboard.html',len(kb.encode()))
 # الترجمات: src/tr/<lang>.txt كل سطر: عربي ثم Tab ثم الترجمة
 keys=set()
-for f in ['shared.js','decor.js','kb/kb.js','kb/emoji.js']+['app/'+os.path.basename(x) for x in glob.glob(S+'app/*.js')]:
+for f in ['shared.js','decor.js','kb/kb.js','kb/emoji.js','kb/tools.js']+['app/'+os.path.basename(x) for x in glob.glob(S+'app/*.js')]:
     if os.path.exists(S+f):
         t=rd(f)
         for m in re.finditer(r"\bT\(",t):                    # أول معامل كامل، حتى لو كان شرط: T(a?'…':'…')
@@ -52,6 +54,11 @@ for f in ['shared.js','decor.js','kb/kb.js','kb/emoji.js']+['app/'+os.path.basen
                 if re.search('[\u0600-\u06ff]',x):keys.add(x.replace("\\'","'"))
 extra=S+'tr/keys.txt'                                     # نصوص تنترجم من جداول (أسماء السمات والأقسام)
 if os.path.exists(extra):keys|={l for l in open(extra,encoding='utf-8').read().split('\n') if l.strip() and not l.startswith('#')}
+# نصوص داخل جداول (مثل سجل التحديثات): أي نص عربي بالكود وله ترجمة يدخل، حتى لو ما ينادى T عليه مباشرة
+have={ln.split('\t',1)[0].strip() for f in glob.glob(S+'tr/*.tr') for ln in open(f,encoding='utf-8') if '\t' in ln and not ln.startswith('#')}
+for f in [S+'shared.js']+glob.glob(S+'app/*.js')+glob.glob(S+'kb/*.js'):
+    t=re.sub(r'/\*[\s\S]*?\*/','',open(f,encoding='utf-8').read())
+    keys|={x for x in re.findall(r"'((?:[^'\\\n]|\\.)*)'",t) if x in have and re.search('[\u0600-\u06ff]',x)}
 os.makedirs(R+'/assets/l',exist_ok=True)
 for f in sorted(glob.glob(S+'tr/*.tr')):
     l=os.path.basename(f)[:-3];d={}
