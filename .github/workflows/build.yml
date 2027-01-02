@@ -1,13 +1,7 @@
-name: build
+name: trial
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: انشر هذه النسخة للناس في صفحة Releases
-        type: boolean
-        default: false
+    branches: [trial-build]
 permissions:
   contents: write
 jobs:
@@ -50,15 +44,12 @@ jobs:
       - name: Dictionaries
         run: python3 tools/words.py android/app/src/main/assets/w
       - run: gradle -p android :app:assembleRelease
-      - uses: actions/upload-artifact@v4
-        with:
-          name: SwiftType-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
-      - name: Publish
-        if: ${{ inputs.publish }}
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Trial file
         run: |
-          V=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
-          cp android/app/build/outputs/apk/release/app-release.apk SwiftType.apk
-          gh release create "v$V-${{ github.run_number }}" SwiftType.apk version.json --latest --target "$GITHUB_SHA" --title "SwiftType $V" --notes "كيبورد عربي يشبّك الكلام داخل الألعاب. من صنع خيال."
+          cp android/app/build/outputs/apk/release/app-release.apk /tmp/trial.apk
+          git checkout -q --orphan trial-apk
+          git rm -rqf . > /dev/null
+          cp /tmp/trial.apk SwiftType-trial.apk
+          git add SwiftType-trial.apk
+          git -c user.name=ci -c user.email=ci@local commit -qm trial
+          git push -qf origin trial-apk
