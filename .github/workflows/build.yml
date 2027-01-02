@@ -1,15 +1,9 @@
-name: build
+name: test
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: انشر هذه النسخة للناس في صفحة Releases
-        type: boolean
-        default: false
+    branches: [test-old]
 permissions:
-  contents: write
+  contents: read
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -46,19 +40,73 @@ jobs:
           FB_KEY: ${{ secrets.FB_KEY }}
           FB_URL: ${{ secrets.FB_URL }}
           FB_GOOGLE: ${{ secrets.FB_GOOGLE }}
-        run: python3 tools/fb.py android/app/src/main/assets/home.html
+        run: FB_EMU=10.0.2.2 python3 tools/fb.py android/app/src/main/assets/home.html
       - name: Dictionaries
         run: python3 tools/words.py android/app/src/main/assets/w
-      - run: gradle -p android :app:assembleRelease
+      - run: gradle -p android :app:assembleRelease -PtestHost=10.0.2.2
       - uses: actions/upload-artifact@v4
         with:
           name: SwiftType-apk
           path: android/app/build/outputs/apk/release/app-release.apk
-      - name: Publish
-        if: ${{ inputs.publish }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          V=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
-          cp android/app/build/outputs/apk/release/app-release.apk SwiftType.apk
-          gh release create "v$V-${{ github.run_number }}" SwiftType.apk version.json --latest --target "$GITHUB_SHA" --title "SwiftType $V" --notes "كيبورد عربي يشبّك الكلام داخل الألعاب. من صنع خيال."
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: |
+          npm i -g firebase-tools@14 > /dev/null 2>&1
+          cp firebase-rules.json t/rules.json
+          (cd t && nohup firebase emulators:start --only auth,database --project swifttype-bd50e > fb.log 2>&1 &) ; sleep 25; tail -8 t/fb.log
+          python3 t/rules_t.py || { tail -30 t/fb.log; tail -20 t/database-debug.log; exit 1; }
+          python3 t/rules_old.py
+
+  phone:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [31]
+        case: [x]
+    env:
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SwiftType-apk
+          path: t
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: newer
+          path: t/up
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: |
+          ls -la t; mv t/*.apk t/app.apk
+          pip install websocket-client pillow
+          npm i -g firebase-tools@14 > /dev/null 2>&1
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          cp firebase-rules.json t/rules.json
+          cd t && (nohup firebase emulators:start --only auth,database --project swifttype-bd50e > fb.log 2>&1 &) ; sleep 30; tail -8 fb.log || true
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: ${{ matrix.api > 31 }}
+          ram-size: 4096M
+          cores: 3
+          emulator-boot-timeout: 900
+          script: python3 t/speed.py
