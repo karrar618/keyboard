@@ -28,7 +28,7 @@ const coin=()=>h('i.coin');
 
 /* ===== أصوات التطبيق: نغمات قصيرة بالكود بدون ملفات. تسكت مع الصامت ومع تسجيل الصوت ===== */
 let UAC=null,sndAt=0;
-const TUNE={home:[523],kbd:[587],look:[659],social:[784],me:[880],blue:[587,784],pink:[659,880],green:[523,784],violet:[698,1047],gold:[784,988],red:[523,659],back:[494,392],on:[659,988],off:[659,440],tick:[740],send:[440,880,1175],recv:[988,784],coin:[988,1319,1568,2093],buy:[523,659,784,1047,1319],err:[220,175]};
+const TUNE={home:[523],kbd:[587],look:[659],social:[784],me:[880],blue:[587,784],pink:[659,880],green:[523,784],violet:[698,1047],gold:[784,988],red:[523,659],mint:[659,988],back:[494,392],on:[659,988],off:[659,440],tick:[740],send:[440,880,1175],recv:[988,784],coin:[988,1319,1568,2093],buy:[523,659,784,1047,1319],err:[220,175]};
 function snd(k){if(!S.on('appSnd')||!own(TUNE,k)||document.hidden)return;
   const a=navigator.userActivation;if(a&&!a.hasBeenActive)return;
   const t=Date.now();if(t-sndAt<(k==='coin'||k==='buy'||k==='err'||k==='send'?0:70))return;sndAt=t;
@@ -38,9 +38,9 @@ function snd(k){if(!S.on('appSnd')||!own(TUNE,k)||document.hidden)return;
     f.forEach((hz,i)=>{const o=UAC.createOscillator(),g=UAC.createGain(),s=n+i*step,d=k==='tick'?.05:k==='buy'||k==='coin'?.24:.14;o.type=k==='err'?'triangle':'sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(Math.max(.0002,(k==='tick'?.12:.3)*v),s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(UAC.destination);o.start(s);o.stop(s+d+.02)})}catch(e){}}
 document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=range]):not([type=file]),textarea'))snd('tick')});
 /* ===== لكل قسم زر ولون ===== */
-const SECN={blue:1,pink:1,green:1,violet:1,gold:1,red:1};
-const SEC={social:['people','blue'],chat:['talk','blue'],talk:['talk','blue'],inbox:['talk','blue'],user:['people','blue'],fol:['people','blue'],crowd:['people','blue'],reports:['shield','blue'],modset:['tune','blue'],muted:['people','blue'],
-  look:['theme','pink'],bg:['theme','pink'],speed:['bolt','green'],top:['cup','green'],stats:['stats','green'],decor:['wand','violet'],shop:['bag','gold'],tasks:['tasks','gold'],
+const SECN={blue:1,pink:1,green:1,violet:1,gold:1,red:1,mint:1};
+const SEC={social:['people','blue'],chat:['talk','blue'],talk:['talk','blue'],inbox:['talk','blue'],user:['people','blue'],fol:['people','blue'],crowd:['people','blue'],reports:['shield','blue'],modset:['tune','blue'],ask:['talk','mint'],bot:['talk','mint'],muted:['people','blue'],
+  look:['theme','pink'],vip:['kbd','pink'],bg:['theme','pink'],speed:['bolt','green'],top:['cup','green'],stats:['stats','green'],decor:['wand','violet'],shop:['bag','gold'],tasks:['tasks','gold'],
   kbd:['kbd','red'],tr:['tr','red'],langs:['text','red'],phr:['text','red'],short:['text','red'],dict:['text','red'],games:['game','red'],shots:['clip','red'],size:['size','red'],press:['sound','red'],search:['search','red'],
   settings:['gear','red'],notes:['bell','red'],privacy:['shield','red'],about:['heart','red'],ratings:['heart','red'],edit:['user','red'],maker:['crown','red'],backup:['clip','red']};
 const cap=(n,w=48)=>h('img.cp',{src:`k/${n}.webp`,width:w,alt:''});

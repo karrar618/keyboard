@@ -29,7 +29,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);font-family:"ST Sans"
 .off #fx i{animation-play-state:paused}
 
 /* ===== الشريط العلوي ===== */
-#bar{height:var(--bar);flex:none;display:flex;align-items:center;gap:2px;direction:ltr;position:relative}
+#bar{height:var(--bar);flex:none;display:flex;align-items:center;gap:2px;direction:ltr;position:relative;contain:layout style;will-change:transform}
 #bar .ib{flex:1;height:calc(var(--bar) - 8px);max-width:64px;margin:0 auto;border-radius:12px;display:grid;place-items:center;opacity:.84}
 #bar .ib.on{color:var(--hi);opacity:1;background:var(--hi16)}
 #bar .ib:active,#bar .ib.dn{background:var(--soft)}
@@ -132,20 +132,19 @@ html[dir=ltr] #bar .fq{direction:ltr}
 .key.send{background:var(--hi);color:var(--hiink)}
 .key.on{color:var(--hi)}
 .key[data-h]::after{content:attr(data-h);position:absolute;top:3px;left:5px;font-size:11.5px;opacity:.5;font-family:"Segoe UI",Roboto,Tahoma,sans-serif}
-.key.dn{filter:brightness(1.45)}
-.lt .key.dn{filter:brightness(.86)}
+.key.dn{background:var(--keyd)}.key.fn.dn{background:var(--fnd)}.key.send.dn{background:var(--hid)}
 /* أشكال الأزرار */
 [data-ks=cap] .key{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -7px 9px -6px rgba(0,0,0,.35),0 3px 0 rgba(0,0,0,.5);margin-bottom:3px}
 [data-ks=cap].lt .key{box-shadow:inset 0 1px 0 #fff,inset 0 -7px 9px -6px rgba(0,0,0,.12),0 3px 0 rgba(0,0,0,.24)}
 [data-ks=cap] .key.dn{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 rgba(0,0,0,.5)}
 [data-ks=line] .key:not(.send){background:var(--keyl);box-shadow:inset 0 0 0 1.5px var(--line2)}
 [data-ks=line] .key.fn:not(.send){background:none}
-[data-ks=line] .key.dn:not(.send){background:var(--key);filter:none}
+[data-ks=line] .key.dn:not(.send){background:var(--key)}
 [data-ks=bare] .key:not(.send){background:none;box-shadow:none}
 [data-ks=bare] .key.space{background:var(--soft)}
-[data-ks=bare] .key.dn:not(.send){background:var(--key);filter:none}
+[data-ks=bare] .key.dn:not(.send){background:var(--key)}
 .num .key{font-size:calc(var(--fs)*1.15)}.num .key.fn{font-size:calc(var(--fs)*.74)}
-#tip{position:fixed;pointer-events:none;z-index:8;width:52px;height:58px;display:none;place-items:center;font-size:32px;border-radius:14px;background:var(--tipc);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 0 0 1px var(--line);font-family:var(--kf)}
+#tip{position:fixed;left:0;top:0;pointer-events:none;z-index:8;width:52px;height:58px;display:grid;opacity:0;will-change:transform,opacity;contain:strict;place-items:center;font-size:32px;border-radius:14px;background:var(--tipc);color:var(--ink);border:1px solid var(--line2);font-family:var(--kf)}
 #pop{position:fixed;z-index:9;display:grid;gap:4px;direction:ltr;padding:6px;border-radius:16px;background:var(--pop);border:1px solid var(--line2);box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;font-family:var(--kf)}
 #pop span{display:grid;place-items:center;width:44px;height:46px;font-size:25px;border-radius:11px}
 #pop span.on{background:var(--hi);color:var(--hiink)}
@@ -173,13 +172,16 @@ html[dir=ltr] #panel{direction:ltr}
 .seg{display:flex;gap:4px;padding:4px;background:var(--fnx,var(--fn));border-radius:14px}
 #kb .seg button{flex:1;height:38px;border-radius:10px;font-size:14px}
 #kb .seg button.on{background:var(--hi);color:var(--hiink)}
-.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.clip{background:var(--fnx,var(--fn));border-radius:14px;height:80px;display:flex;flex-direction:column}
-#kb .clip>button{flex:1;min-height:0;padding:9px 12px 0;font-size:14px;line-height:1.45;overflow:hidden;white-space:pre-wrap;word-break:break-word;text-align:start}
+.clips.ms{display:flex;gap:8px;align-items:flex-start}.clips.ms>div{flex:1;min-width:0}
+.clip{background:var(--fnx,var(--fn));border-radius:14px;margin-bottom:8px;display:flex;flex-direction:column;overflow:hidden}
+#kb .clip>button{padding:10px 12px 2px;text-align:start;min-height:0;touch-action:pan-y}
+#kb .clip>button:active{background:var(--soft)}
+.clip span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}
 .clip div{display:flex;justify-content:flex-end;flex:none}
-#kb .clip div button{width:40px;height:32px;display:grid;place-items:center;opacity:.6}
+#kb .clip div button{width:38px;height:34px;display:grid;place-items:center;opacity:.6}
 #kb .clip div svg{width:17px;height:17px}
 #kb .clip div button.on{color:var(--hi);opacity:1}
+.clip.tiny{flex-direction:row;align-items:center}#kb .clip.tiny>button{flex:1;min-width:0;padding:0 12px;min-height:44px;display:flex;align-items:center}.clip.tiny span{display:block;white-space:nowrap;text-overflow:ellipsis;min-width:0}#kb .clip.tiny div button{width:32px;height:44px}
 /* السكرينات */
 .sh{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
 .sh div{position:relative;height:124px;border-radius:12px;overflow:hidden;background:var(--fn)}
@@ -252,3 +254,40 @@ html[dir=ltr] #rz .fr{direction:ltr}
 .seg2{display:flex;flex:none;gap:3px;padding:3px;border-radius:12px;background:var(--fnx,var(--fn))}
 #bar .seg2 button{height:calc(var(--bar) - 16px);padding:0 12px;border-radius:9px;font-size:13.5px;white-space:nowrap;color:var(--mut)}
 #bar .seg2 button.on{background:var(--hi);color:var(--hiink);font-weight:600}
+
+/* كل جزء يترتب لحاله: تغيير الشريط ما يعيد ترتيب الأزرار */
+#k{contain:layout style}.key{contain:layout style}
+/* زر اللغة وفوقه علامة الإيموجي: المطوّل يفتحها */
+.key.ge::after{content:"";position:absolute;top:3px;left:4px;width:12px;height:12px;background:currentColor;opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M7.5 14.500a5 5 0 0 0 9 0M8.800 9v.1M15.200 9v.1'/%3E%3C/svg%3E") center/contain no-repeat}
+#kb .key.ge svg{width:20px;height:20px;transform:translate(3px,4px)}
+/* الرقم على الحرف */
+.key.dg::after{left:auto;right:5px;font-size:12px;opacity:.72}.key.dg,.wk .key[data-h]{padding-top:calc(var(--k)*.15)}.land .key.dg,.land.wk .key[data-h]{padding-top:0}
+
+/* ===== الكيبورد الأبيض الخاص ===== */
+.land.wk{--kg:6px}
+.wk #in{padding:0}.wk #body{margin-inline:5px}
+.wk #bar{gap:0}.wk #bar::before{content:"";position:absolute;inset:0 -50vw;background:#e7e9e7;box-shadow:0 1px 0 #b3b5b4;z-index:-1}
+.wk #bar .ib{max-width:none;height:100%;margin:0;border-radius:0;opacity:1;color:#4b4d4c}
+.wk #bar .ib.on{color:var(--hi);background:none}
+.wk #bar .tg{flex:0 0 42px}
+.wk #bar svg{width:24px;height:24px;stroke-width:1.45}
+.wk #bar .lt{flex:1;height:100%;font:400 21px/1 "Segoe UI",Roboto,Tahoma,sans-serif;color:#4b4d4c}
+.wk #bar .lt.on{background:#c7c9c7;color:var(--hi)}
+.wk #bar .ib.dn,.wk #bar .lt.dn{background:#d5d7d5}
+.wk #bar .sg{border-radius:0}
+.wk .key{box-shadow:0 1px 0 #989a99,0 0 0 .5px rgba(0,0,0,.1)}
+.wk .key.fn{color:#fff}
+.land.wk .key.w{flex:1.82}.wk .key.space{flex:3.55;color:#737574}.wk .row:last-child .key.send{flex:1.82}
+.wk .key[data-h]::after{left:auto;right:5px;opacity:.78;font-size:12px}
+.wk .key[data-g]::before{content:attr(data-g);position:absolute;top:3px;left:5px;font-size:11.5px;opacity:.78;font-family:"Segoe UI",Roboto,Tahoma,sans-serif}
+.wk .key.fn.ge::after{left:0;right:0;margin:auto;top:4px;width:13px;height:13px;opacity:.9}.wk .key.fn.ge{padding-top:9px}
+.wk .key.space{display:flex;align-items:center;justify-content:center;gap:7px}
+.wk #kb .key.space svg{width:21px;height:21px}
+.wk .key.space b{font:500 13px/1 Roboto,Tahoma,sans-serif;align-self:flex-start;margin-top:7px;margin-inline-start:-5px}
+.wk .key.space .ar{border:5px solid transparent}.wk .key.space .ar.l{border-right-color:#8a8c8b;margin-right:12px}.wk .key.space .ar.r{border-left-color:#8a8c8b;margin-left:12px}
+.wk #tip,.wk #pop{background:#f6f7f6;border-color:#b3b5b4;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.wk .tog{background:#a2a4a3}.wk .on>.tog{background:var(--hi)}
+.wk #kb .mc:not(.act):not(.on){color:var(--ink)}
+.land.wk .key.space b{margin-top:5px}
+.land.wk .key.fn.ge{padding-top:0}.land.wk .key.fn.ge::after{left:auto;right:6px;margin:0;top:4px;width:11px;height:11px}
+.wk .num .key.fn:not(.send):not(.w){font-size:calc(var(--fs)*.95)}

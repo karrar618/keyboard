@@ -10,8 +10,8 @@ const TOOLS={
   hand:{i:'hand',n:'يد واحدة',on:()=>Math.max(sz().l,sz().r)>=14,run:()=>{if(panel)open_('');oneHand()}},
   deco:{i:'wand',n:'زخرفة',run:()=>{emoTab='deco';open_('emoji')}},
   inc:{i:'mask',n:'وضع التخفي',on:()=>cfg.inc,run:()=>setInc(!cfg.inc)},
-  pick:{i:'kbd',n:'تغيير الكيبورد',run:()=>Android.picker()},
-  app:{i:'gear',n:'فتح التطبيق',run:()=>Android.openApp('')}};
+  pick:{i:'kbd',n:'تغيير الكيبورد',run:()=>CMD('picker')},
+  app:{i:'gear',n:'فتح التطبيق',run:()=>CMD('openApp','')}};
 const BARDEF=['tr','mic','clip','phr','emoji','set'],BARMAX=6;
 const usable=id=>!TOOLS[id].can||TOOLS[id].can(),lit=id=>TOOLS[id].on&&TOOLS[id].on()?' on':'';
 function toolsLayout(){
@@ -89,7 +89,7 @@ function trOpen(o={}){
   const from=o.from||lay||(TL[f]?f:'ar'),to=o.to&&o.to!==from?o.to:[t,f].find(x=>TL[x]&&x!==from)||(from==='en'?'ar':'en');
   let text='';
   /* باللعبة السطر كله لسه ما انرسل: ندخله بالمربع حتى ينترجم */
-  if(buf){if(cfg.fix){text=buf;Android.compose('')}else{Android.finish();ctx=(ctx+buf).slice(-2000)}buf=''}
+  if(buf){if(cfg.fix){text=buf;CMD('compose','')}else{CMD('finish');ctx=(ctx+buf).slice(-2000)}buf=''}
   stale=0;autoSp=false;undo=null;bar='auto';
   tm={from,to,text,out:'',src:'',shown:'',stale:0,send:false,need:null,busy:false,err:''};
   S.set('trFrom',from);S.set('trTo',to);
@@ -97,7 +97,7 @@ function trOpen(o={}){
 /* الترجمة تقلب لوحة الحروف مؤقتاً للغة اللي تكتب منها، ولما تتسكر نرجّع لوحتك */
 function trLayout(){const m=tm,f=m.from;if((f==='ar'||L[f])&&f!==lastLetters&&order().includes(f)){m.back=m.back||lastLetters;go(f,1)}}
 function trClose(){const m=tm;if(!m)return;if(mc&&mc.tr)micStop();tm=null;clearTimeout(trT);
-  if(m.shown){Android.finish();if(!cfg.fix)ctx=(ctx+m.shown).slice(-2000)}
+  if(m.shown){CMD('finish');if(!cfg.fix)ctx=(ctx+m.shown).slice(-2000)}
   else if(m.text){buf=m.text;show()} /* ما انترجم: اللي كتبه ما يضيع */
   Android.trEnd();drawTr();layout();later();
   if(m.back&&m.back!==lastLetters&&order().includes(m.back))go(m.back)}
@@ -124,14 +124,14 @@ function trAsk(){const m=tm;if(!m||!m.text||m.busy)return;const text=m.text,from
     m.need=null;m.err='';m.out=out;m.src=text;trWrite(out);drawTr();
     if(m.send)trDoSend()})}
 function trWrite(out){const m=tm,s=convert(out);
-  if(m.stale){Android.recompose(m.stale,s);m.stale=0}else if(s!==m.shown)Android.compose(s);
+  if(m.stale){CMD('recompose',m.stale,s);m.stale=0}else if(s!==m.shown)CMD('compose',s);
   m.shown=s}
 function trSend(){const m=tm;if(mc&&mc.tr&&mc.on)micStop();
-  if(!m.text){if(m.shown)Android.finish();Android.send();return trClear()}
+  if(!m.text){if(m.shown)CMD('finish');CMD('send');return trClear()}
   if(m.src===m.text)return trDoSend();
   if(m.need||m.busy){toast(T('نزّل اللغة أول'));return}
   m.send=true;trSoon(0)}
-function trDoSend(){const m=tm;m.send=false;Android.finish();askAfter(m.out);Android.send();trClear()}
+function trDoSend(){const m=tm;m.send=false;CMD('finish');askAfter(m.out);CMD('send');trClear()}
 function trClear(){const m=tm;if(!m)return;m.text=m.out=m.src=m.shown='';m.stale=0;m.send=false;clearTimeout(trT);ctx='';buf='';drawTr();later()}
 function trDownload(){const m=tm;if(!m||!m.need||m.busy)return;const need=m.need;m.need=null;m.err='';m.busy=true;drawTr();
   trFetch(need,ok=>{if(tm!==m)return;m.busy=false;if(ok){if(m.text)trSoon(0)}else{m.need=need;m.err='dl'}drawTr()})}
@@ -216,7 +216,7 @@ function micStop(){const m=mc;if(!m||!m.on)return;m.on=false;m.state='';Android.
 function micPut(m,text,final){
   if(m.tr){if(tm){tm.text=joinSay(m.base,text);trChanged()}return}
   const s=joinSay(m.base,text,m.sep);
-  if(final){buf=s;autoSp=false;undo=null;bar='auto';show()}else Android.compose(convert(s))}
+  if(final){buf=s;autoSp=false;undo=null;bar='auto';show()}else CMD('compose',convert(s))}
 function onMic(k,d){const m=mc;if(!m)return;
   if(k==='rms'){const b=document.querySelector('.micb');if(b)b.style.setProperty('--lv',clamp((+d+2)/10,0,1));return}
   if(!m.on)return;

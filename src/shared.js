@@ -1,7 +1,7 @@
 'use strict';
 /* ===== مشترك بين صفحة الكيبورد وصفحة التطبيق ===== */
 if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-const VER='3.1.1';
+const VER='3.2';
 const MAKER={n:'خيال',r:'كرار',role:'OWNER',u:'https://github.com/karrar618',site:'https://karrar618.github.io/keyboard/'};
 const $=i=>document.getElementById(i),root=document.documentElement;
 const S={get(n,d){try{const v=localStorage.getItem(n);return v===null?d:v}catch(e){return d}},
@@ -147,6 +147,7 @@ hand:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 5v14M17.500 
 tools:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m13.500 9-3 3 3 3"/>',text:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.500 9 3 3-3 3"/>',
 del:'<path d="M9 5h9.500A2.500 2.500 0 0 1 21 7.500v9a2.500 2.500 0 0 1-2.500 2.500H9l-6-7zM11.500 9.500l5 5M16.500 9.500l-5 5"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/>',
+hide:'<path d="M6 5.500h12M6 9.500h12M6.500 14.500l5.500 5 5.500-5"/>',
 move:'<path d="M12 3v18M3 12h18M9.500 5.500 12 3l2.500 2.500M9.500 18.500 12 21l2.500-2.500M5.500 9.500 3 12l2.500 2.500M18.500 9.500 21 12l-2.500 2.500"/>',
 send:'<path d="M4 12 20 4.500 15.500 20l-4-6.500zM11.500 13.500 20 4.500"/>',enter:'<path d="M19 5v6a3 3 0 0 1-3 3H5M9 10l-4 4 4 4"/>',
 search:'<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',fly:'<path d="M12 19.500V5M5.800 11.200 12 5l6.200 6.200"/>',next:'<path d="M4 12h15M13 6l6 6-6 6"/>',prev:'<path d="M20 12H5M11 6l-6 6 6 6"/>',done:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',

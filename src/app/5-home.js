@@ -43,7 +43,7 @@ PAGE.home={r(m){const top=h('div.brand',h('img',{src:'icon.png',alt:''}),h('div.
     clear(slot);if(s<2)slot.append(h('div.steps',...steps(s)));slot.append(...notices(draw));
     clear(body).append(h('button.eq',{onclick:()=>open_('stats'),'aria-label':T('إحصائياتي')},h('div.n',h('b',{style:'--n:'+Math.floor(Math.min(innerWidth,600)*.5/Math.max(3,num(w).length))+'px'},num(w)),h('span',T('كلمة كتبتها اليوم'))),weekBars()),
       h('div.tiles',TILES.map(([i,t,x,c,f])=>h('button.tile',{onclick:f,style:'background:'+c},h('b',T(t)),h('small',T(x)),cap(i,84)))));
-    clear(tail).append(dailyCard(draw),isOwner()&&LIVE?crowdCard():'',list(row({i:'kbd',t:T('غيّر الكيبورد'),s:T('ارجع لكيبوردك القديم'),go:()=>App.pick()})),
+    clear(tail).append(h('div',{style:'margin-bottom:12px'},list(askRow())),dailyCard(draw),isOwner()&&LIVE?crowdCard():'',list(row({i:'kbd',t:T('غيّر الكيبورد'),s:T('ارجع لكيبوردك القديم'),go:()=>App.pick()})),
       h('button.ban',{style:'margin:12px 0 0;background:var(--plate);box-shadow:none',onclick:e=>{tip_=(tip_+1)%TIPS.length;e.currentTarget.querySelector('small').textContent=T(TIPS[tip_])}},ki('bulb'),tx(T('تعرف؟'),T(TIPS[tip_]))))};
   return {show:draw,wake:draw}}};
 /* للمالك: العدد بنظرة، ويتحدث كل ما فتحت الصفحة */

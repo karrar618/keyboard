@@ -1,10 +1,14 @@
 /* ===== صفحة الكيبورد ===== */
 const PV=/^#preview/.test(location.hash); /* معاينة داخل التطبيق: نفس الكيبورد بالضبط، بس ما يكتب */
 if(!window.Android)window.Android={};
-for(const k of 'height tint del compose commit finish recompose send cursor edit picker openApp shotPin shotDel shotPaste painted translate trGet trModels trEnd identify copy gt micStart micDone micStop micAllow snap shotScan'.split(' '))if(!Android[k])Android[k]=()=>{};
+for(const k of 'height tint del compose commit finish recompose send cursor edit picker hide openApp shotPin shotDel shotPaste painted translate trGet trModels trEnd identify copy gt micStart micDone micStop micAllow snap shotScan'.split(' '))if(!Android[k])Android[k]=()=>{};
 for(const k of ['clips','shots'])if(!Android[k])Android[k]=()=>'[]';
 if(!Android.clip)Android.clip=()=>'';
 if(!Android.shotsState)Android.shotsState=()=>'ask';
+/* أوامر الكتابة تروح لأندرويد كرسائل بالترتيب، بدون ما توقف الصفحة تنتظر الرد مع كل حرف */
+let PORT=null;
+const CMD=(k,...a)=>{if(PORT)PORT.postMessage(JSON.stringify([k,...a]));else Android[k](...a)};
+if(!PV)addEventListener('message',e=>{if(e.data==='port'&&e.ports&&e.ports[0])PORT=e.ports[0]});
 function el(tag,cls,txt,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;if(parent)parent.append(e);return e}
 function script(src,cb){const s=document.createElement('script');s.src=src;s.onload=s.onerror=()=>{s.remove();if(cb)cb()};document.head.append(s)}
 
@@ -26,30 +30,35 @@ function loadCfg(){
   const sz=(n,d)=>{const v=S.json(n,d)||d;return {k:+v.k||d.k,l:+v.l||0,r:+v.r||0}};
   const ov=own(S.json('apps',{}),app.pkg);
   let th=look?look.theme:S.json('theme',TH[0][1]);if(!goodTheme(th))th=TH[0][1];
-  cfg={fix:!SOCIAL.test(app.pkg)&&(ov===undefined?app.game:!!ov),rev:on('rev'),wrap:on('wrap'),wrapN:clamp(+S.get('wrapN',22)||22,12,40),brk:own({u:1,s:1},S.get('brk',''))?S.get('brk',''):'n',snd:on('snd'),vib:on('vib'),sug:on('sug'),learn:on('learn'),emo:on('emo'),caps:on('caps'),calc:on('calc'),spc:on('spc'),inc:on('inc','0'),dig:on('dig','0'),
+  cfg={fix:!SOCIAL.test(app.pkg)&&(ov===undefined?app.game:!!ov),rev:on('rev'),wrap:on('wrap'),wrapN:clamp(+S.get('wrapN',22)||22,12,40),brk:own({u:1,s:1},S.get('brk',''))?S.get('brk',''):'n',snd:on('snd'),vib:on('vib'),sug:on('sug'),learn:on('learn'),emo:on('emo'),caps:on('caps'),calc:on('calc'),spc:on('spc'),inc:on('inc','0'),dig:on('dig','0'),emk:on('emk','0'),emg:on('emg','0'),nk:on('nk','0'),
     lite:lite(),ar:on('ar'),trOn:on('trOn'),micOn:on('micOn'),chip:on('chip'),chipT:clamp(+S.get('chipT',120)||0,0,3600),delay:clamp(+S.get('delay',250)||250,100,600),layout:AR[S.get('layout','')]?S.get('layout',''):'',
     langs:(S.json('langs',['tr','en'])||[]).filter(x=>L[x]),theme:th,dim:clamp(+S.get('bgdim',25),0,85),ka:clamp(+G('keya',62),10,100),rad:clamp(+G('rad',9),0,24),fs:clamp(+G('fscale',100),80,125),
     fx:G('fx',''),ks:G('ks','flat'),kf:G('kf',''),sndt:S.get('sndt','click'),vol:clamp(+S.get('vol',60),5,100),vibs:clamp(+S.get('vibs',1)||1,.5,3),num:on('num'),tip:on('tip'),abbr:S.json('abbr',{})||{},
     szP:sz('szP',{k:old,l:0,r:0}),szL:sz('szL',{k:36,l:4,r:4})};
-  if(PV){cfg.szP={k:46,l:0,r:0};cfg.num=on('num')}
+  cfg.wk=look?look.skin==='white':S.get('skin','')==='white'&&S.get('vip','')!=='';if(cfg.wk)Object.assign(cfg,WK);
+  if(PV){cfg.szP={k:46,l:0,r:0};cfg.num=!cfg.wk&&on('num')}
   paint();
 }
+/* الكيبورد الأبيض الخاص: ألوانه وترتيبه ثابتة، والحجم والصوت وباقي الإعدادات على كيف صاحبه */
+const WK={theme:['#c7c9c7','#eceded','#a2a4a3','#2b2d2c','#0775ca'],fx:'',ks:'flat',kf:'',rad:5,num:false,layout:'alt',emk:false,emg:false};
 
 /* ===== الألوان ===== */
 let bgLast=null,tintLast='';
+/* كل تغيير على الصفحة كلها يعيد حساب كل الأزرار، فما نكتب إلا اللي تغيّر فعلاً */
+const PROP={};function prop(k,v){if(PROP[k]===v)return;PROP[k]=v;root.style.setProperty('--'+k,v)}
 function paint(){
-  const c=cfg.theme,img=look?'':S.get('bgimg',''),st=root.style,set=(k,v)=>st.setProperty('--'+k,v),light=lum(c[0])>.4,fx=!soft&&!cfg.lite&&cfg.fx&&FX.some(x=>x[0]===cfg.fx)?cfg.fx:'';
-  root.classList.toggle('lite',cfg.lite);
+  const c=cfg.theme,img=look||cfg.wk?'':S.get('bgimg',''),set=prop,light=lum(c[0])>.4,fx=!soft&&!cfg.lite&&cfg.fx&&FX.some(x=>x[0]===cfg.fx)?cfg.fx:'';
+  root.classList.toggle('lite',cfg.lite);root.classList.toggle('wk',cfg.wk);
   /* مع الإضاءة لازم الزر يكون معتم، حتى يطلع اللون من الفراغات بس */
   const solid=x=>{const m=rgba(x);return m[3]>=.99&&!img?x:mix(css([m[0],m[1],m[2],1]),img?'#101014':c[0],Math.max(m[3],.12))};
   let key=c[1],fn=c[2];
   if(fx){key=alpha(solid(key),.93);fn=alpha(solid(fn),.93)}
   else if(img){key=alpha(key,cfg.ka/100);fn=alpha(fn,Math.min(1,cfg.ka/100+.06))}
-  set('bg',c[0]);set('key',key);set('fn',fn);set('ink',c[3]);set('hi',c[4]);set('hiink',lum(c[4])>.5?'#111':'#fff');
-  const pop=mix(solid(c[2]),c[0],.9);set('pop',pop);set('tipc',solid(c[1]));set('fnx',img||c[5]?alpha(light?'#fff':'#000',light?.5:.42):c[2]);
+  set('bg',c[0]);set('key',key);set('fn',fn);set('ink',c[3]);set('keyd',light?mix(key,'#000',.86):mix(key,'#fff',.82));set('fnd',light?mix(fn,'#000',.86):mix(fn,'#fff',.84));set('hid',light?mix(c[4],'#000',.86):mix(c[4],'#fff',.78));set('hi',c[4]);set('hiink',lum(c[4])>.5?'#111':'#fff');
+  const pop=mix(solid(c[2]),c[0],.9);set('pop',pop);set('tipc',solid(c[1]));set('fnx',cfg.wk?'#dfe1df':img||c[5]?alpha(light?'#fff':'#000',light?.5:.42):c[2]);
   set('soft',alpha(c[3],.1));set('line',alpha(c[3],.09));set('line2',alpha(c[3],.24));set('mut',alpha(c[3],light?.72:.66));set('hi16',alpha(c[4],light?.16:.24));set('hi50',alpha(c[4],.62));set('keyl',alpha(c[3],.05));set('veil',alpha(c[0],.8));
   const f=FONTS.find(x=>x[0]===cfg.kf)||FONTS[0];set('kf',(f[0]?f[2]+',':'')+FONTS[0][2]);set('rad',cfg.rad+'px');
-  root.dataset.ks=cfg.ks;root.classList.toggle('lt',light);
+  if(root.dataset.ks!==cfg.ks)root.dataset.ks=cfg.ks;root.classList.toggle('lt',light);
   const F=$('fx');if(F.className!==fx){F.className=fx;F.textContent='';F.hidden=!fx;if(fx)for(let i=0;i<(fx==='touch'?6:1);i++)el('i','','',F)}
   const gr=!img&&c[5]||'',bg=img?cfg.dim+img:gr;
   if(bg!==bgLast){bgLast=bg;const s=$('kb').style,d=`rgba(0,0,0,${cfg.dim/100})`;s.backgroundImage=img?`linear-gradient(${d},${d}),url(${img})`:gr}
@@ -58,7 +67,7 @@ function paint(){
   if(hex!==tintLast){tintLast=hex;Android.tint(hex,light)}
 }
 let burst=0;
-function glow(k){if(cfg.fx!=='touch'||soft)return;const a=$('fx').children;if(!a.length)return;const r=k.el.getBoundingClientRect(),o=$('fx').getBoundingClientRect(),e=a[burst++%a.length],t=`translate(${r.left+r.width/2-o.left}px,${r.top+r.height/2-o.top}px) `;
+function glow(k){if(cfg.fx!=='touch'||soft)return;const a=$('fx').children;if(!a.length)return;const r=rectOf(k),o=$('fx').getBoundingClientRect(),e=a[burst++%a.length],t=`translate(${r.left+r.width/2-o.left}px,${r.top+r.height/2-o.top}px) `;
   e.animate([{transform:t+'scale(.25)',opacity:1},{transform:t+'scale(1)',opacity:.75,offset:.35},{transform:t+'scale(1.5)',opacity:0}],{duration:620,easing:'ease-out'})}
 
 /* ===== المقاس: يُحسب من مقاس الشاشة الحقيقي فقط، وليس من ارتفاع النافذة ===== */
@@ -67,11 +76,11 @@ function dims(){const land=isLand(),b=land?38:46,g=land?4:6,pad=land?4:8,max=scr
   const lo=land?24:34,hi=Math.max(lo,Math.min(land?54:68,Math.floor((max-b-pad-R*g)/R)));
   return {land,b,g,pad,lo,hi,R,total:k=>Math.round(b+R*g+R*k+pad)}}
 function layout(){
-  const d=dims(),s=sz(),k=clamp(s.k,d.lo,d.hi),st=root.style,total=d.total(k)+(find?50:0)+(tm?trH():0);
+  const d=dims(),s=sz(),k=clamp(s.k,d.lo,d.hi),total=d.total(k)+(find?50:0)+(tm?trH():0);
   root.classList.toggle('land',d.land);
-  st.setProperty('--k',k+'px');st.setProperty('--gap',d.g+'px');st.setProperty('--kbpad',d.pad+'px');st.setProperty('--bar',d.b+'px');st.setProperty('--total',total+'px');st.setProperty('--trh',trH()+'px');
-  st.setProperty('--fs',(Math.min(k*.54,scr.w*(1-(s.l+s.r)/100)/11*.62)*cfg.fs/100).toFixed(1)+'px');
-  st.setProperty('--ml',s.l+'%');st.setProperty('--mr',s.r+'%');
+  prop('k',k+'px');prop('gap',d.g+'px');prop('kbpad',d.pad+'px');prop('bar',d.b+'px');prop('total',total+'px');prop('trh',trH()+'px');
+  prop('fs',(Math.min(k*.54,scr.w*(1-(s.l+s.r)/100)/11*.62)*cfg.fs/100).toFixed(1)+'px');
+  prop('ml',s.l+'%');prop('mr',s.r+'%');
   rects=null;
   const side=$('side'),big=Math.max(s.l,s.r)>=14;side.hidden=!big||resizing;
   if(big){const left=s.l>=s.r;side.style.left=left?0:'auto';side.style.right=left?'auto':0;side.style.width=Math.max(s.l,s.r)+'%'}
@@ -97,7 +106,7 @@ const flip0=x=>graphemes(x).reverse().join('').replace(/[\p{Script=Latin}\p{Scri
 /* اللعبة تلف الكلام الطويل بنفسها، ولأنه مقلوب يطلع آخر الكلام فوق. عشان كذا نقسمه أسطر إحنا قبل ما نقلبه */
 const vlen=s=>s.replace(/\p{M}/gu,'').length;
 /* الطول يقاس بعرض الحروف الحقيقي بخط الجوال العربي (أغلب الألعاب تعرض بيه)، و«الحرف» = متوسط عرض حرف */
-const MC=document.createElement('canvas').getContext('2d'),wid=s=>{MC.font='40px sans-serif';return MC.measureText(s).width};
+const MC=document.createElement('canvas').getContext('2d'),WID=new Map(),wid=s=>{let v=WID.get(s);if(v===undefined){if(WID.size>800)WID.clear();if(MC.font!=='40px sans-serif')MC.font='40px sans-serif';WID.set(s,v=MC.measureText(s).width)}return v};
 const REF='شلونك اخبارك انت اعز صديق عندي خيال واحبك بس الكلام اذا صار طويل';
 let MU=null;const unit=()=>MU||(MU={u:wid(shape(REF))/vlen(REF),sp:wid(' ')});
 function rows(l){if(!cfg.wrap)return [l];const max=wN()*unit().u,fits=x=>wid(shape(x.trimEnd()))<=max;if(fits(l))return [l];const out=[];let cur='';
@@ -137,16 +146,16 @@ let ST=S.json('stats',{t:0,s:0,d:{}});
 function count(){const k=dayKey();ST.t=(ST.t||0)+1;ST.d=ST.d||{};ST.d[k]=(ST.d[k]||0)+1;const o=Object.keys(ST.d).sort();while(o.length>60)delete ST.d[o.shift()];saveUser()}
 /* في التطبيقات العادية تتثبت كل كلمة أول ما تخلص، مثل أي كيبورد. في الألعاب يبقى السطر كله حتى ينقلب صح */
 function show(){
-  if(stale){const n=stale;stale=0;Android.recompose(n,convert(buf));later();return}
-  if(!cfg.fix&&!autoSp){const m=buf.match(/^[\s\S]*\s/);if(m){Android.commit(m[0]);ctx=(ctx+m[0]).slice(-2000);buf=buf.slice(m[0].length);if(!buf){later();return}}}
-  const c=convert(buf),n=c.split('\n').length-1;if(n>brN)brT=Date.now();brN=n;Android.compose(c);later()}
-function onMoved(){if(tm){if(tm.shown){Android.finish();tm.text=tm.out=tm.src=tm.shown='';ctx='';drawTr()}return}if(!cfg.fix&&buf){Android.finish();buf='';ctx='';autoSp=false;stale=0;later()}}
+  if(stale){const n=stale;stale=0;CMD('recompose',n,convert(buf));later();return}
+  if(!cfg.fix&&!autoSp){const m=buf.match(/^[\s\S]*\s/);if(m){CMD('commit',m[0]);ctx=(ctx+m[0]).slice(-2000);buf=buf.slice(m[0].length);if(!buf){later();return}}}
+  const c=convert(buf),n=c.split('\n').length-1;if(n>brN)brT=Date.now();brN=n;CMD('compose',c);later()}
+function onMoved(){if(tm){if(tm.shown){CMD('finish');tm.text=tm.out=tm.src=tm.shown='';ctx='';drawTr()}return}if(!cfg.fix&&buf){CMD('finish');buf='';ctx='';autoSp=false;stale=0;later()}}
 function type(s){
   if(find){fq+=s;drawFind();later();return}
   if(PV)return;
   if(tm){tm.text+=s;bar='auto';trChanged();return}
   undo=null;
-  if(raw){Android.commit(s);ctx=(ctx+s).slice(-200);bar='auto';later();return}
+  if(raw){CMD('commit',s);ctx=(ctx+s).slice(-200);bar='auto';later();return}
   const letter=/^[\p{L}\p{M}ـ'’]/u.test(s);
   if(!letter){expand();learn()}
   if(autoSp&&/^[.،,؟?!؛:)]/.test(s)&&buf.endsWith(' '))buf=buf.slice(0,-1)+s+' ';else{buf+=s;autoSp=false}
@@ -157,9 +166,9 @@ let wiped='';
 function back(){
   if(find){fq=graphemes(fq).slice(0,-1).join('');drawFind();later();return}
   if(PV)return;
-  if(tm){if(tm.text){tm.text=graphemes(tm.text).slice(0,-1).join('');trChanged()}else{const g=graphemes(ctx);g.pop();ctx=g.join('');Android.del()}return}
+  if(tm){if(tm.text){tm.text=graphemes(tm.text).slice(0,-1).join('');trChanged()}else{const g=graphemes(ctx);g.pop();ctx=g.join('');CMD('del')}return}
   autoSp=false;bar='auto';
-  if(!buf){const g=graphemes(ctx),l=g.pop()||'';wiped=l+wiped;ctx=g.join('');Android.del();later();return}
+  if(!buf){const g=graphemes(ctx),l=g.pop()||'';wiped=l+wiped;ctx=g.join('');CMD('del');later();return}
   const g=graphemes(buf),l=g.pop(),keep=/^\p{L}\p{M}+$/u.test(l)?[...l].slice(0,-1).join(''):''; /* التشكيل يُحذف وحده قبل الحرف */
   wiped=l.slice(keep.length)+wiped;buf=g.join('')+keep;show()}
 function backWord(){if(find||PV)return back();if(tm){if(!tm.text)return back();tm.text=tm.text.replace(/\s*\S+\s*$/u,'');trChanged();return}if(!buf){const w=(ctx.match(/\S*\s*$/)||[''])[0];if(w.length<2)return back();for(const _ of graphemes(w).slice(0,24))back();return}
@@ -174,7 +183,7 @@ const newVer=()=>!priv&&!raw&&S.get('ob','')==='x'&&S.get('seenV','')!==''&&S.ge
 const asking=()=>cfg.fix&&app.game&&!priv&&app.pkg&&own(S.json('apps',{}),app.pkg)===undefined&&own(ask,app.pkg)>0;
 function askAfter(t){if(!cfg.fix||!app.game||!app.pkg||priv||!/[\u0621-\u064A]{2}/.test(t)||own(S.json('apps',{}),app.pkg)!==undefined)return;ask[app.pkg]=1;S.put('ask',ask)}
 function answer(ok){const a=S.json('apps',{});a[app.pkg]=ok?1:0;S.put('apps',a);delete ask[app.pkg];S.put('ask',ask);cfg.fix=ok;bar='auto';drawBar();toast(ok?T('تمام، حفظتها لهذي اللعبة'):T('عدّلتها. أرسل مرة ثانية وشوف'))}
-function send(){if(find){closeFind();return}if(PV)return;if(tm){trSend();return}const b0=buf;expand();if(buf!==b0)Android.compose(convert(buf));learn();askAfter(full());Android.send();clearLine()}
+function send(){if(find){closeFind();return}if(PV)return;if(tm){trSend();return}const b0=buf;expand();if(buf!==b0)CMD('compose',convert(buf));learn();askAfter(full());CMD('send');clearLine()}
 function clearLine(){sentBy();buf='';ctx='';stale=0;autoSp=false;undo=null;bar='auto';later()}
 
 /* ===== الاقتراحات ===== */
@@ -188,26 +197,43 @@ function dict(lang){
   (WORDS[lang]||'').split(/\s+/).forEach(add);
   (PAIRS[lang]||'').split('|').forEach(p=>{const [a,b]=p.split('>');if(b)(d.nx[norm(a)]=d.nx[norm(a)]||[]).push(b)});
   /* القاموس الكبير يدخل على دفعات صغيرة حتى ما يثقل أول فتحة */
-  if(!PV)setTimeout(()=>script('w/'+lang+'.js',()=>{const a=(WX[lang]||'').split(' ');WX[lang]='';let i=0;(function some(){const e=Math.min(a.length,i+1500);for(;i<e;i++)add(a[i]);if(i<a.length)setTimeout(some,30)})()}),250);
+  if(!PV)setTimeout(()=>script('w/'+lang+'.js',()=>{const a=(WX[lang]||'').split(' ');WX[lang]='';let i=0;(function some(){ /* شوي شوي، ونوقف لو يكتب */
+    if(Date.now()-downAt<400)return setTimeout(some,160);const t=performance.now();while(i<a.length&&performance.now()-t<5)for(let e=Math.min(a.length,i+60);i<e;i++)add(a[i]);if(i<a.length)setTimeout(some,24)})()}),250);
   return d}
 let U=S.json('user',{}),B=S.json('pairs',{}),saveT=0;
 const curLang=()=>L[lastLetters]?lastLetters:'ar';
-function saveUser(now){if(PV)return;clearTimeout(saveT);const f=()=>{saveT=0;S.put('user',U);S.put('pairs',B);S.put('stats',ST)};if(now)f();else saveT=setTimeout(f,1500)}
+/* الحفظ يكتب كل الكلمات مرة وحدة، فما نسويه وهو يكتب: ننتظر لين يوقف شوي، أو يسكّر الكيبورد */
+let dirtyAt=0,RAW={};
+const keepRaw=(k,o)=>{const s=JSON.stringify(o);if(s!==RAW[k]&&S.set(k,s))RAW[k]=s};
+function saveUser(now){if(PV)return;clearTimeout(saveT);if(!dirtyAt)dirtyAt=Date.now();
+  const f=()=>{if(!now&&Date.now()-downAt<2500&&Date.now()-dirtyAt<45e3){saveT=setTimeout(f,2600);return}saveT=0;dirtyAt=0;for(const g in U)trim(U[g],1500);for(const g in B)trim(B[g],800);UXI={};keepRaw('user',U);keepRaw('pairs',B);keepRaw('stats',ST)};
+  if(now){if(saveT||now==='force')f();dirtyAt=0}else saveT=setTimeout(f,2600)}
+/* نقرأ الكلمات من جديد بس لو تغيّرت من صفحة التطبيق */
+function loadUser(){const r={user:S.get('user','{}'),pairs:S.get('pairs','{}'),stats:S.get('stats','')};if(r.user===RAW.user&&r.pairs===RAW.pairs&&r.stats===RAW.stats)return;RAW=r;
+  const j=(s,d)=>{try{return JSON.parse(s)||d}catch(e){return d}};U=j(r.user,{});B=j(r.pairs,{});ST=j(r.stats,{t:0,s:0,d:{}});UXI={}}
+/* كلمات المستخدم مرتبة بأول حرف */
+let UXI={};
+function userBy(g,c){let m=UXI[g];if(!m){m=UXI[g]=new Map();for(const x in U[g]||{}){const n=nc(x);if(!n)continue;let l=m.get(n[0]);if(!l)m.set(n[0],l=[]);l.push(x)}}return m.get(c)||[]}
 function trim(o,max){const k=Object.keys(o);if(k.length>max){k.sort((a,b)=>score(o[a])-score(o[b]));k.slice(0,k.length-max*.8|0).forEach(x=>delete o[x])}}
 const score=v=>typeof v==='number'?v:Object.values(v).reduce((a,b)=>a+b,0);
 function learn(n=1){
   const w=lastWord();if(!w||midWord()||quiet())return;count();if(!cfg.learn||w.length<2||w.length>24||/(.)\1\1\1/u.test(w))return;
   const g=curLang(),u=U[g]=U[g]||{},b=B[g]=B[g]||{};
-  u[w]=Math.min(999,(own(u,w)||0)+n);trim(u,1500);
+  if(own(u,w)===undefined&&UXI[g]){const q=nc(w);if(q){let l=UXI[g].get(q[0]);if(!l)UXI[g].set(q[0],l=[]);l.push(w)}}
+  u[w]=Math.min(999,(own(u,w)||0)+n);
   const p=(full().slice(0,-w.length).match(/([\p{L}\p{M}]+)\s+$/u)||[])[1];
-  if(p){const q=norm(p);b[q]=own(b,q)||{};b[q][w]=Math.min(999,(own(b[q],w)||0)+1);trim(b[q],12);trim(b,800)}
+  if(p){const q=norm(p);b[q]=own(b,q)||{};b[q][w]=Math.min(999,(own(b[q],w)||0)+1);trim(b[q],12)}
   saveUser()}
 const midWord=()=>/\p{L}$/u.test(ctx); /* يكمل كلمة مثبّتة بعد المسح */
 function near(a,b){ /* فرق حرف واحد كحد أقصى */
   const x=a.length,y=b.length;if(Math.abs(x-y)>1)return false;let i=0;while(i<x&&i<y&&a[i]===b[i])i++;
   let p=x-1,q=y-1;while(p>=i&&q>=i&&a[p]===b[q]){p--;q--}
   return (p-i<=0&&q-i<=0)||(p-i===1&&q-i===1&&a[i]===b[i+1]&&a[i+1]===b[i])}
-function suggest(){
+/* deep=false وقت الكتابة: النتيجة السريعة أول، والبحث عن الكلمات المكتوبة غلط بعد ما يوقف لحظة */
+let PX={g:'',n:'',a:[],z:-1},deepT=0;
+function byPrefix(d,g,n){const b=d.by.get(n[0])||[];if(!(PX.g===g&&PX.z===b.length&&PX.n&&n.startsWith(PX.n)))PX={g,n:'',a:b,z:b.length};
+  if(PX.n!==n)PX={g,n,a:n.length>1?PX.a.filter(i=>d.n[i].startsWith(n)):b,z:b.length};return PX.a}
+function suggest(deep=true){
   const g=curLang(),d=dict(g),u=U[g]||{},b=B[g]||{},w=lastWord();
   if(!w){
     const p=(full().match(/([\p{L}\p{M}]+)\s+$/u)||[])[1],out=[];
@@ -217,19 +243,23 @@ function suggest(){
   const sc=new Map(),put=(x,s)=>{if(x!==w&&(!sc.has(x)||sc.get(x)<s))sc.set(x,s)};
   const p=(full().slice(0,-w.length).match(/([\p{L}\p{M}]+)\s+$/u)||[])[1],pb=p?own(b,norm(p))||{}:{},pn=p?own(d.nx,norm(p))||[]:[];
   const bonus=x=>1.6*Math.log(1+(own(u,x)||0))+(own(pb,x)?3:0)+(pn.includes(x)?2.5:0);
-  let c=0;for(const i of d.by.get(n[0])||[]){const m=d.n[i];if(m.startsWith(n)){const x=d.w[i];put(x,-Math.log(i+12)+(m===n?2.5:0)+bonus(x));if(++c>400)break}}
-  for(const x in u)if(u[x]>1&&nc(x).startsWith(n))put(x,-7+bonus(x));
+  const A=byPrefix(d,g,n);for(let c=0;c<A.length&&c<140;c++){const i=A[c],x=d.w[i];put(x,-Math.log(i+12)+(d.n[i]===n?2.5:0)+bonus(x))}
+  for(const x of userBy(g,n[0]))if(own(u,x)>1&&nc(x).startsWith(n))put(x,-7+bonus(x));
+  for(const x of [...Object.keys(pb),...pn])if(nc(x).startsWith(n))put(x,-8+bonus(x));
   if(sc.size<2&&g==='ar'){ /* حروف متصلة بأول الكلمة: و، ف، ب، ل، ال... */
     const m=w.match(/^(وال|بال|فال|كال|ال|لل|و|ف|ب|ل)(.{3,})$/u);
     if(m){const r=norm(m[2]);let z=0;for(const i of d.by.get(r[0])||[])if(d.n[i].startsWith(r)&&!d.w[i].startsWith('ال')){put(m[1]+d.w[i],-Math.log(i+12)-3);if(++z>5)break}}}
-  if(sc.size<2&&n.length>3){let z=0;for(let i=0,e=Math.min(d.n.length,9000);i<e&&z<4;i++)if(near(n,d.n[i])){z++;put(d.w[i],-Math.log(i+12)-5)}}
+  clearTimeout(deepT);if(sc.size<2&&n.length>3&&!deep)deepT=setTimeout(()=>{if(lastWord()===w&&!panel)drawBar(true)},140);
+  else if(sc.size<2&&n.length>3){let z=0;for(let i=0,e=Math.min(d.n.length,9000);i<e&&z<4;i++)if(near(n,d.n[i])){z++;put(d.w[i],-Math.log(i+12)-5)}}
   if(own(cfg.abbr,w))put(cfg.abbr[w],99);
-  const seen=new Set();let list=[...sc].sort((x,y)=>y[1]-x[1]).map(x=>x[0]).filter(x=>{const q=norm(x);if(seen.has(q))return false;seen.add(q);return true}).slice(0,3);
+  const seen=new Set();let list=[];for(const [x] of [...sc].sort((x,y)=>y[1]-x[1])){const q=nc(x);if(seen.has(q))continue;seen.add(q);list.push(x);if(list.length>2)break}
   if(!CASELESS[g]&&g!=='ar'&&w[0]!==w[0].toLocaleLowerCase(g)){const all=w.length>1&&w===w.toLocaleUpperCase(g);list=list.map(x=>all?x.toLocaleUpperCase(g):x[0].toLocaleUpperCase(g)+x.slice(1))}
   return {typed:w,list}}
 function choose(x,typed){const w=lastWord();if(w)buf=buf.slice(0,-w.length);buf+=x;learn(typed?2:1);if(!typed&&!quiet())ST.s=(ST.s||0)+1;buf+=' ';autoSp=true;bar='auto';undo=null;show()}
-function forget(x){const g=curLang();if(U[g])delete U[g][x];for(const k in B[g]||{})delete B[g][k][x];saveUser(true);toast(T('نسيت كلمة «{x}»',{x}));later()}
-let raf=0;function later(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;autoShift();drawBar()})}
+function forget(x){const g=curLang();if(U[g])delete U[g][x];for(const k in B[g]||{})delete B[g][k][x];UXI={};saveUser('force');toast(T('نسيت كلمة «{x}»',{x}));later()}
+/* أول شي يبان الزر المضغوط، والشريط اللي فوق يتحدث بعده بلحظة */
+let raf=0;const mcq=new MessageChannel();mcq.port1.onmessage=()=>{raf=0;autoShift();drawBar()};
+function later(){if(!raf)raf=requestAnimationFrame(()=>mcq.port2.postMessage(0))}
 
 /* كلمة ← إيموجي، تطلع آخر الاقتراحات */
 const EMS={'😂':'ضحك ضحكتني ضحكت اضحك lol haha hahaha lmao komik güldüm',"❤️":'حب احبك احبج احبكم حبيبي حبيبتي قلبي قلب love aşk aşkım seviyorum kalp','😍':'جميل جميله يجنن تجنن حلو حلوه beautiful güzel','🔥':'نار حماس اسطوري رهيب خرافي fire lit ateş efsane','👍':'تمام اوكي طيب زين موافق ok okay good tamam olur','🙏':'شكرا مشكور مشكوره تسلم يسلمو بليز رجاء thanks thank please teşekkürler sağol lütfen','😭':'ابكي بكيت دموع حزين حزينه زعلان cry crying ağladım üzgün','😡':'معصب معصبه غضب angry mad kızgın sinir','👋':'هلا مرحبا اهلا هاي hi hello hey selam merhaba','🤝':'اتفقنا صفقه deal anlaştık','💀':'متت dead rip öldüm','😴':'نوم نايم نعسان sleep uyku','🌙':'ليل تصبح تصبحون رمضان night gece ramazan','☀️':'صباح شمس morning günaydın güneş','🎉':'مبروك congratulations congrats tebrikler','🎂':'ميلاد birthday doğum','🎮':'لعبه العب نلعب game play oyun oynayalım','🏆':'فزنا فوز win won kazandık','😔':'خسرنا خساره lose lost kaybettik','🤔':'افكر ليش لماذا why think neden','😎':'كفو cool','👑':'ملك king kral','💪':'قوه اقوي strong güç','⚽':'كره مباراه football futbol maç','🍔':'جوعان اكل hungry food açım yemek','☕':'قهوه coffee kahve','🍵':'شاي tea çay','🚗':'سياره car araba','🏠':'بيت home house ev','⏰':'وقت time saat','💰':'فلوس money para','🌹':'ورد ورده rose gül','🥺':'اسف اسفه sorry özür تكفي','👀':'شوف look bak','🤫':'سر اسكت secret','🌧️':'مطر rain yağmur','❄️':'ثلج snow kar','👏':'برافو احسنت bravo aferin','🎁':'هديه gift hediye','📸':'صوره سكرين photo foto screenshot','🎵':'اغنيه موسيقي song music şarkı müzik','✈️':'سفر مسافر travel flight uçak','📚':'دراسه امتحان study exam sınav ders','😱':'خوف خفت scary korktum','🤡':'مهرج clown palyaço','🐺':'ذيب ذئب wolf kurt','🇮🇶':'العراق iraq ırak','🇸🇦':'السعوديه saudi','🇹🇷':'تركيا turkey türkiye','🇪🇬':'مصر egypt mısır','🇸🇾':'سوريا syria suriye','🇵🇸':'فلسطين palestine filistin','🇰🇼':'الكويت kuwait','🇦🇪':'الامارات','🇶🇦':'قطر qatar','🇯🇴':'الاردن jordan','🇱🇧':'لبنان lebanon','🇲🇦':'المغرب morocco','🇩🇿':'الجزائر algeria','🇹🇳':'تونس tunisia','🇱🇾':'ليبيا libya','🇾🇪':'اليمن yemen','🇸🇩':'السودان sudan','🇴🇲':'عمان oman','🇧🇭':'البحرين bahrain'};
@@ -261,17 +291,18 @@ function tap(b,fn,hold){let t=0,held=false,down=false;
   b.onclick=e=>{if(e.detail===0)fn()};b.oncontextmenu=e=>e.preventDefault();return b}
 function ib(icon,label,fn,cls=''){const b=el('button','ib '+cls,'',$('bar'));b.innerHTML=svg(icon);b.setAttribute('aria-label',label);return tap(b,fn)}
 const TITLES={lines:'أسطر اللعبة',clip:'الحافظة',set:'إعدادات سريعة',theme:'لون الكيبورد',phr:'عبارات جاهزة',rx:'ترجمة رسالة',trl:'اختار اللغة',mic:'المايك',micl:'لغة الكلام',more:'ترتيب الأزرار'};
-let chipT=0;
-function drawBar(){
+let chipT=0,SB=null;
+function drawBar(deep){
   if(drag)return; /* لا نعيد الرسم وهو يسحب أيقونة */
-  const B0=$('bar');B0.textContent='';clearTimeout(chipT);
+  const B0=$('bar'),wipe=()=>{B0.textContent='';SB=null};clearTimeout(chipT);
+  if(find||panel||tm)wipe();
   if(find)return findBar(B0);
   if(panel==='emoji')return emojiBar(B0);
   if(panel==='more')return moreBar(B0);
   if(tm&&!panel)return trBar(B0);
   if(panel){ib('go',T('رجوع'),()=>open_({theme:'set',micl:'mic',trl:rx&&!tm?'rx':'',lines:'set'}[panel]||''),'tg');el('div','ti',T(TITLES[panel]),B0);
     if(panel==='clip'&&(clips.length||shotN))ib('trash',T('مسح غير المثبت'),()=>{clips=[];S.put('clips',clips);Android.shotDel('');setFresh(null);drawPanel();drawBar();toast(T('انمسحت الحافظة'))},'tg');else el('div','tg','',B0).style.flex='0 0 42px';return}
-  const none=!full()&&!PV,tl=()=>ib('tools',T('الأدوات'),()=>{bar='tools';drawBar()},'tg'),mid=()=>el('div','mid','',B0);
+  const none=!full()&&!PV,tl=()=>{wipe();return ib('tools',T('الأدوات'),()=>{bar='tools';drawBar()},'tg')},mid=()=>el('div','mid','',B0);
   if((bar==='paste'||bar==='auto'&&none)&&freshOn()){
     tl();const f=fresh,w=mid(),can=!f.id||canImg&&!raw,left=cfg.chipT*1000-(Date.now()-f.t);
     if(cfg.chipT)chipT=setTimeout(()=>{setFresh(null);bar='auto';later()},Math.max(50,left+30));
@@ -283,13 +314,13 @@ function drawBar(){
     ib('x',T('إخفاء'),()=>{setFresh(null);bar='auto';drawBar()},'tg');return}
   if(undo&&Date.now()-undo.t<8000&&bar==='auto'){tl();const b=el('button','pst','',mid());b.innerHTML=svg('undo');el('span','',T('تراجع عن المسح'),b);tap(b,doUndo);el('div','tg','',B0).style.flex='0 0 42px';return}
   if(bar==='auto'&&none&&newVer()){
-    tl();const b=el('button','pst','',mid());b.innerHTML=svg('star');el('span','',T('تحدّث التطبيق! شوف وش الجديد'),b);tap(b,()=>{S.set('newHide',VER);Android.openApp('new')});
+    tl();const b=el('button','pst','',mid());b.innerHTML=svg('star');el('span','',T('تحدّث التطبيق! شوف وش الجديد'),b);tap(b,()=>{S.set('newHide',VER);CMD('openApp','new')});
     ib('x',T('إخفاء'),()=>{S.set('newHide',VER);drawBar()},'tg');return}
   if(bar==='auto'&&none&&asking()){
     tl();const w=el('div','ask','',B0);w.dir=UIS[UI][1];el('span','',T('كيف طلع الكلام؟'),w);
     tap(el('button','',T('مضبوط'),w),()=>answer(true));tap(el('button','',T('معكوس'),w),()=>answer(false));return}
   if(bar==='auto'&&cfg.calc&&!priv&&/=\s*$/.test(buf.slice(-3)||ctx.slice(-3))){const r=calc(full());if(r){tl();const b=el('button','pst','',mid());b.dir='ltr';el('span','','= '+r,b).style.fontWeight=700;tap(b,()=>type(r));el('div','tg','',B0).style.flex='0 0 42px';return}}
-  const s=cfg.sug&&!priv&&!raw&&kind!=='num'&&kind!=='phone'&&bar!=='tools'&&(L[page]||page==='ar'||isSym(page))?suggest():null;
+  const s=cfg.sug&&!priv&&!raw&&kind!=='num'&&kind!=='phone'&&bar!=='tools'&&(L[page]||page==='ar'||isSym(page))?suggest(!!deep):null;
   /* الكلام طال بخانة ما تقبل سطر جديد: يختار عرضها بضغطة، والكلام يترتب قدامه */
   if(bar!=='tools'&&longNow()){tl();const w=el('div','wsw','',B0);w.dir=UIS[UI][1];
     const em=s&&s.typed&&!isLand()?null:s;if(em)for(const x of [s.typed,...s.list].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,isLand()?3:1)){const o=el('button','sg',x,w);o.dir='auto';tap(o,()=>choose(x,x===s.typed))}
@@ -299,11 +330,15 @@ function drawBar(){
   let show_=s&&(s.typed||s.list.length);
   if(s&&bar==='sug'&&!show_){s.list=(({ar:['السلام','مرحبا','شكرا'],en:['hello','thanks','ok'],tr:['merhaba','selam','tamam']})[curLang()]||dict(curLang()).w.slice(0,3));show_=s.list.length}
   if(show_){
-    tl();const [a,b,c]=s.list,slot=s.typed?(a?[s.typed,a,b]:['',s.typed,'']):[b,a,c],em=s.typed?wordEmoji(s.typed):'';
-    slot.forEach((x,i)=>{if(i)el('i','sp','',B0);const o=el('button','sg'+(i===1&&a?' best':''),x||'',B0);o.dir='auto';
-      if(x){const mine=x===s.typed;tap(o,()=>choose(x,mine),()=>forget(x))}});
-    if(em){el('i','sp','',B0);tap(el('button','sg em',em,B0),()=>{type(' '+em+' ');recent(em)})}
+    const [a,b,c]=s.list,slot=s.typed?(a?[s.typed,a,b]:['',s.typed,'']):[b,a,c],em=s.typed?wordEmoji(s.typed):'';
+    /* نفس الأزرار تبقى ويتغير كلامها بس، بدل ما ننشئها من جديد مع كل حرف */
+    if(!SB){tl();SB={o:[0,1,2].map(i=>{if(i)el('i','sp','',B0);const o=el('button','sg','',B0);o.dir='auto';o._x='';return tap(o,()=>{if(o._x)choose(o._x,o._x===lastWord())},()=>{if(o._x)forget(o._x)})}),e:null}}
+    SB.o.forEach((o,i)=>{const x=slot[i]||'';if(o._x!==x){o._x=x;o.textContent=x}const k='sg'+(i===1&&a?' best':'');if(!o.classList.contains('dn')&&o.className!==k)o.className=k});
+    if(em&&!SB.e){const i=el('i','sp','',B0),b=el('button','sg em','',B0);SB.e={i,b};tap(b,()=>{const e=b.textContent;type(' '+e+' ');recent(e)})}
+    if(!em&&SB.e){SB.e.i.remove();SB.e.b.remove();SB.e=null}
+    if(em&&SB.e.b.textContent!==em)SB.e.b.textContent=em;
     return}
+  wipe();if(cfg.wk)return wkBar(B0);
   if(cfg.sug&&!priv)ib('text',T('الاقتراحات'),()=>{bar='sug';drawBar()},'tg');
   const l=toolsLayout().b;l.filter(usable).forEach(toolBtn);
   if(cfg.inc&&!l.includes('inc'))ib('mask',T('وضع التخفي'),()=>setInc(false),'on');
@@ -313,20 +348,44 @@ let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.ad
 
 /* ===== رسم الأزرار ===== */
 let keys=[],rects=null;
-function K(row,k){const b=el('button','key '+(k.cls||''),k.icon?'':k.label,row);if(k.icon){b.innerHTML=svg(k.icon);b.setAttribute('aria-label',k.name||'')}if(k.hint)b.dataset.h=k.hint;k.el=b;keys.push(k);
+function K(row,k){const b=el('button','key '+(k.cls||''),'',row);k.el=b;face(k);if(k.icon||k.html)b.setAttribute('aria-label',k.name||'');if(k.hint)b.dataset.h=k.hint;if(k.hint2)b.dataset.g=k.hint2;keys.push(k);
   b.onclick=e=>{if(e.detail===0)fire(k)} /* قارئ الشاشة */;return b}
+const face=k=>{if(k.icon||k.html)k.el.innerHTML=k.html||svg(k.icon);else k.el.textContent=k.label};
 const ch=(c,x={})=>({label:c,out:c,tip:1,...x});
 const DEL=cls=>({icon:'del',name:T('حذف'),rep:back,cls:'fn '+(cls||'w')});
-function charKey(c){const low=c.toLowerCase();let a=c==='ل'?['لا','لأ','لإ','لآ']:[...(ALTS[low]||'')];if(low!==c)a=a.map(x=>x==='ß'?x:x.toLocaleUpperCase(curLang()));
-  if(a.length===0)a=null;return ch(c,{alts:a,hint:c==='ا'?'أ':c==='ى'?'ئ':''})}
+/* الأرقام على الحروف: أول عشر حروف فوق، المطوّل يكتب الرقم، ومعه شكله الثاني (1 و ١) */
+const WH={'ا':'أ','ى':'ئ','ل':'لا','ك':'گ'};
+function letNum(j){if(!(cfg.nk||cfg.wk)||j<0)return null;if(j>9)return cfg.wk&&j===10?['@']:null;
+  const n=cfg.wk&&lastLetters==='ar'?ARN:digits(),o=n!==NUM?NUM:lastLetters==='fa'?FAN:lastLetters==='ar'||lastLetters==='ckb'?ARN:'';return o?[n[j],o[j]]:[n[j]]}
+function charKey(c,j=-1){const low=c.toLowerCase(),n=letNum(j);let a=c==='ل'?['لا','لأ','لإ','لآ']:[...(ALTS[low]||'')];if(low!==c)a=a.map(x=>x==='ß'?x:x.toLocaleUpperCase(curLang()));
+  if(n)a=[...n,...a];
+  if(a.length===0)a=null;return ch(c,{alts:a,hint:n?n[0]:cfg.wk?WH[c]||'':c==='ا'?'أ':c==='ى'?'ئ':'',cls:n?'dg':''})}
 const SITE=['.com','.net','.org','www.'],MAILS=['@gmail.com','@hotmail.com','@icloud.com','.com'];
 const dotKey=()=>kind==='email'?ch('.',{alts:MAILS,wide:1}):kind==='url'?ch('.',{alts:SITE,wide:1}):ch('.',{alts:DOT,grid:5,start:9,hint:'\u25CC\u0651'});
 const comma=c=>kind==='email'?ch('@'):kind==='url'?ch('/'):ch(c);
 const arrows=()=>({icon:'move',name:T('أسهم'),cls:'fn',out:'→',alts:['←','↑','↓','→'],start:3});
 const sendKey=()=>({icon:find?'done':act,name:T('إرسال'),cls:'fn w send',act:send});
 const toSym=()=>({label:'!#1',cls:'fn w',act:()=>go('s1')});
-const globe=()=>({icon:'globe',name:T('تغيير اللغة'),cls:'fn',act:()=>nextLang(1),hold:()=>Android.picker()});
+const openEmo=()=>{emoTab='emo';open_('emoji')};
+/* زر اللغة: المطوّل يفتح الإيموجي لو المستخدم شغّلها، وإلا قائمة الكيبوردات */
+const globe=()=>({icon:'globe',name:T('تغيير اللغة'),cls:'fn'+(cfg.emg?' ge':''),act:()=>nextLang(1),hold:()=>cfg.emg?openEmo():CMD('picker')});
+const emoKey=()=>({icon:'emoji',name:T('الإيموجي'),cls:'fn',act:openEmo});
 const space=t=>({label:t,cls:'space',out:' ',swipe:nextLang,cur:1});
+/* صف المسافة بالكيبورد الأبيض: رموز، أرقام (والمطوّل إيموجي)، فاصلة، مسافة (والمطوّل مايك)، نقطة، إرسال */
+function wkRow(d,c){const mic=cfg.micOn&&!priv;
+  K(d,{label:'@؟!',cls:'fn',act:()=>go('s1')});K(d,{label:'123',cls:'fn ge',act:()=>go('np',1),hold:openEmo});
+  K(d,ch(c,{alts:['-','_','ـ'],hint:'-'}));
+  K(d,{...space(name()),name:name(),html:`<i class="ar l"></i>${mic?svg('mic'):''}<b>${lastLetters==='ar'?'ع':lab2(lastLetters)}</b><i class="ar r"></i>`,hold:mic?()=>micOpen():null});
+  K(d,kind==='email'||kind==='url'?dotKey():ch('.',{alts:['؟','!',...DOT.slice(0,8)],grid:5,hint:'\u25CC\u0651',hint2:'؟!'}));K(d,{...sendKey(),cls:'fn send'})}
+const lab2=g=>g==='ar'?'ع':({fa:'ف',ckb:'ک',ru:'Ру',uk:'Ук'})[g]||g[0].toUpperCase()+g[1];
+/* شريط الكيبورد الأبيض: كل الأدوات قدامك، واللغتين آخر الشريط */
+function wkBar(B){
+  const c=(icon,label,fn,hold)=>{const b=el('button','ib','',B);b.innerHTML=svg(icon);b.setAttribute('aria-label',label);tap(b,fn,hold)};
+  c('hide',T('إخفاء الكيبورد'),()=>CMD('hide'));c('gear',T('إعدادات سريعة'),()=>open_('set'));
+  for(const id of ['phr','emoji','deco','tr','clip'])if(usable(id))c(TOOLS[id].i,T(TOOLS[id].n),TOOLS[id].run);
+  c('globe',T('تغيير اللغة'),()=>nextLang(1),()=>CMD('picker'));
+  const o=order(),x=lastLetters!=='ar'&&o.includes(lastLetters)?lastLetters:o.includes('en')?'en':o.find(g=>g!=='ar');
+  for(const g of [x,o.includes('ar')?'ar':o.find(y=>y!==x)])if(g){const on=lastLetters===g&&!isSym(page)&&page!=='np',b=el('button','lt'+(on?' on':''),lab2(g),B);b.setAttribute('aria-label',g==='ar'?'العربية':L[g][0]);b.setAttribute('aria-pressed',on);tap(b,()=>{go(g);trFollow()})}}
 function go(p,tmp){page=p;if(p==='ar'||L[p]){lastLetters=p;if(!tmp&&!PV)S.set('lastLang',p);dict(curLang())}shift=0;capped=false;draw()}
 const order=()=>cfg.ar||!cfg.langs.length?['ar',...cfg.langs]:cfg.langs;
 function nextLang(d=1){const o=order();if(o.length<2&&lastLetters===o[0])return;go(o[(Math.max(0,o.indexOf(lastLetters))+d+o.length)%o.length]);if(tm)tm.back='';trFollow()}
@@ -343,8 +402,12 @@ let snapT=0,snapped='',snapAsk='';
 const snapKey=()=>[JSON.stringify(cfg),S.get('bgimg','').length,page,UI,act,scr.w,scr.h,soft].join();
 function snapSoon(){clearTimeout(snapT);snapT=setTimeout(()=>{const k=$('k');if(!root.classList.contains('off')&&!k.hidden&&!panel&&!find&&!tm&&!mc&&!resizing&&!kind&&!priv&&!shift&&page===lastLetters&&!$('pop')){const s=snapKey();if(s!==snapped){snapAsk=s;Android.snap(k.getBoundingClientRect().top)}}},700)}
 function onSnap(){snapped=snapAsk}
+/* نفس الأزرار بالضبط؟ ما نبنيها من جديد (كل فتحة للكيبورد كانت تبنيها) */
+let drawn='';
+const drawSig=()=>[page,shift,kind,act,UI,find,lastLetters,cfg.layout,cfg.num,cfg.dig,cfg.emk,cfg.emg,cfg.nk,cfg.wk,cfg.micOn,priv,cfg.langs,cfg.ar,T('إرسال'),PV].join();
 function draw(){
-  snapSoon();const k=$('k');k.textContent='';keys=[];rects=null;closePop();k.className='';
+  snapSoon();const k=$('k'),sg=drawSig();if(sg===drawn&&keys.length&&k.firstChild){closePop();for(const q of k.querySelectorAll('.dn'))q.classList.remove('dn');k.classList.remove('cur');rects=null;paintSign();later();return}
+  drawn=sg;k.textContent='';keys=[];rects=null;closePop();k.className='';
   const row=()=>el('div','row','',k),num=()=>{const r=row(),N=digits();[...N].forEach((c,i)=>{const w=NUM[i],a=[...ALTS[w]];K(r,ch(c,c===w?{alts:a,hint:a[0]}:{alts:[w,a[0],a[1]],hint:w}))})};
   if(page==='np'){k.className='num';const P=kind==='phone'?['+','*','#']:['-','.',','],N=digits();
     [[0,1,2],[3,4,5],[6,7,8]].forEach((r,i)=>{const d=row();r.forEach(x=>K(d,ch(N[x],{tip:0,now:1})));K(d,i?ch(P[i-1],{tip:0,now:1,cls:'fn'}):DEL(' '))});
@@ -354,10 +417,10 @@ function draw(){
     P.forEach((r,i)=>{const d=row();if(i===2)K(d,{label:page==='s1'?'1/2':'2/2',cls:'fn w',act:()=>go(page==='s1'?'s2':'s1')});[...r].forEach(c=>K(d,ch(c)));if(i===2)K(d,DEL())});
     const d=row();K(d,{label:lastLetters==='ar'||CASELESS[lastLetters]?'أ ب ت':'abc',cls:'fn w',act:()=>go(lastLetters,1)});K(d,ch('،'));K(d,space(name()));K(d,dotKey());K(d,sendKey());
   }else{if(cfg.num)num();
-    if(page==='ar')AR[cfg.layout].forEach(r=>{const d=row();[...r].forEach(c=>K(d,c==='⌫'?DEL():charKey(c)))});
+    if(page==='ar')AR[cfg.layout].forEach((r,i)=>{const d=row();[...r].forEach((c,j)=>K(d,c==='⌫'?DEL():charKey(c,i?-1:j)))});
     else L[page][1].split(' ').forEach((r,i)=>{const d=row();if(i===2&&!CASELESS[page])K(d,{icon:shift===2?'caps':'shift',name:'Shift',cls:'fn w'+(shift?' on':''),act:setShift});
-      [...r].forEach(c=>K(d,charKey(shift?c.toLocaleUpperCase(page):c)));if(i===2)K(d,DEL())});
-    const d=row();K(d,toSym());K(d,globe());K(d,comma(page==='ar'||CASELESS[page]?'،':','));K(d,space(name()));K(d,dotKey());K(d,arrows());K(d,sendKey());
+      [...r].forEach((c,j)=>K(d,charKey(shift?c.toLocaleUpperCase(page):c,i?-1:j)));if(i===2)K(d,DEL())});
+    const d=row();if(cfg.wk)wkRow(d,page==='ar'||CASELESS[page]?'،':',');else{K(d,toSym());K(d,globe());if(cfg.emk)K(d,emoKey());K(d,comma(page==='ar'||CASELESS[page]?'،':','));K(d,space(name()));K(d,dotKey());K(d,arrows());K(d,sendKey())}
   }
   paintSign();later()}
 const isSym=p=>p==='s1'||p==='s2';
@@ -365,7 +428,9 @@ const name=()=>lastLetters==='ar'?'العربية':L[lastLetters][0];
 
 /* ===== اللمس: كل إصبع له حالته، وأقرب زر هو اللي ينضغط حتى لو لمست الفراغ ===== */
 const TCH=new Map();let popK=null,opts=[],sel=null;
-function nearest(x,y){if(!rects)rects=keys.map(k=>k.el.getBoundingClientRect());let m=null,d=1e9;rects.forEach((r,i)=>{const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),q=dx*dx+dy*dy;if(q<d){d=q;m=keys[i]}});return m}
+let kbTop=0,kbW=0;function measure(){if(!rects){kbW=innerWidth;rects=keys.map(k=>k.el.getBoundingClientRect());kbTop=$('kb').getBoundingClientRect().top}return rects}
+const rectOf=k=>measure()[keys.indexOf(k)]||k.el.getBoundingClientRect();
+function nearest(x,y){measure();let m=null,d=1e9;rects.forEach((r,i)=>{const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),q=dx*dx+dy*dy;if(q<d){d=q;m=keys[i]}});return m}
 function fire(k){if(k.act)k.act();else if(k.rep){wiped='';k.rep();wiped=''}else{type(k.out);if(shift===1&&/^\p{L}/u.test(k.out)){shift=0;capped=false;draw()}}}
 function done(t){if(t.fired)return;t.fired=true;fire(t.k)}
 function stopT(t){clearTimeout(t.tm);clearInterval(t.iv);if(t.k.el)t.k.el.classList.remove('dn');if(t.cur){t.cur=null;$('k').classList.remove('cur')}}
@@ -375,7 +440,7 @@ function openPop(t){const k=t.k,r=k.el.getBoundingClientRect(),n=k.grid||k.alts.
   const w=p.offsetWidth,h=p.offsetHeight,top=$('kb').getBoundingClientRect().top;
   p.style.left=clamp(r.left+r.width/2-w/2,2,Math.max(2,innerWidth-w-2))+'px';p.style.top=Math.max(top+2,r.top-h-6)+'px';popK=t;mark(opts[k.start||0])}
 function mark(o){sel=o;opts.forEach(x=>x.classList.toggle('on',x===o))}
-function tip(k){const t=$('tip');if(!k||!cfg.tip){t.style.display='none';return}const r=k.el.getBoundingClientRect(),top=$('kb').getBoundingClientRect().top;t.textContent=k.label;t.style.display='grid';t.style.left=clamp(r.left+r.width/2-26,2,innerWidth-54)+'px';t.style.top=Math.max(top+1,r.top-54)+'px'}
+let tipOn=false;function tip(k){const t=$('tip');if(!k||!cfg.tip){if(tipOn){tipOn=false;t.style.opacity=0}return}const r=rectOf(k);if(t.textContent!==k.label)t.textContent=k.label;t.style.transform=`translate(${clamp(r.left+r.width/2-26,2,kbW-54)}px,${Math.max(kbTop+1,r.top-54)}px)`;if(!tipOn){tipOn=true;t.style.opacity=1}}
 function initTouch(){const k=$('k');
   k.onpointerdown=e=>{e.preventDefault();
     for(const t of TCH.values()){if(popK!==t&&!t.k.rep&&!t.cur)done(t);if(popK!==t)stopT(t)}
@@ -384,11 +449,11 @@ function initTouch(){const k=$('k');
     if(key.tip)tip(key);
     if(key.rep){t.fired=true;wiped='';key.rep();let n=0;t.tm=setTimeout(()=>{t.iv=setInterval(()=>{n++;if(n>25){if(n%4===0)backWord()}else key.rep()},60)},380)}
     else if(key.alts||key.hold)t.tm=setTimeout(()=>{if(t.fired)return;t.fired=true;buzz(35);tip();if(key.alts)openPop(t);else key.hold()},cfg.delay);
-    else if(key.cur&&cfg.spc&&!cfg.fix&&!find&&!raw&&!tm)t.tm=setTimeout(()=>{if(t.fired)return;t.fired=true;buzz(30);t.cur={x:t.lx||t.x,y:t.ly||t.y};k.classList.add('cur');if(buf){Android.finish();learn();buf='';ctx='';stale=0}},cfg.delay+120);
+    else if(key.cur&&cfg.spc&&!cfg.fix&&!find&&!raw&&!tm)t.tm=setTimeout(()=>{if(t.fired)return;t.fired=true;buzz(30);t.cur={x:t.lx||t.x,y:t.ly||t.y};k.classList.add('cur');if(buf){CMD('finish');learn();buf='';ctx='';stale=0}},cfg.delay+120);
     else if(key.tip||key.now){done(t)}
   };
   k.onpointermove=e=>{const t=TCH.get(e.pointerId);if(!t)return;t.lx=e.clientX;t.ly=e.clientY;
-    if(t.cur){const dx=Math.trunc((e.clientX-t.cur.x)/10),dy=Math.trunc((e.clientY-t.cur.y)/26);if(dx||dy){t.cur.x+=dx*10;t.cur.y+=dy*26;Android.cursor(dx,dy);buzz(4)}return}
+    if(t.cur){const dx=Math.trunc((e.clientX-t.cur.x)/10),dy=Math.trunc((e.clientY-t.cur.y)/26);if(dx||dy){t.cur.x+=dx*10;t.cur.y+=dy*26;CMD('cursor',dx,dy);buzz(4)}return}
     if(popK!==t){if(t.k.swipe&&t.tm&&!t.fired&&Math.abs(e.clientX-t.x)>14){clearTimeout(t.tm);t.tm=0}return}
     if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<8)return;
     const at=o=>{const r=o.getBoundingClientRect();return Math.hypot(e.clientX-r.left-r.width/2,(e.clientY-r.top-r.height/2)*(t.k.grid?1:.05))};mark(opts.reduce((m,o)=>at(o)<at(m)?o:m))};
@@ -403,11 +468,14 @@ let ac=null;
 function sound(){if(!ac)try{ac=new AudioContext()}catch(e){}return ac}
 function buzz(n){
   if(cfg.vib&&navigator.vibrate)try{navigator.vibrate(Math.max(1,Math.round(n*cfg.vibs)))}catch(e){}
-  if(cfg.snd&&n>5&&sound())try{if(ac.state!=='running')ac.resume();playSnd(ac,cfg.sndt,cfg.vol)}catch(e){}}
+  if(cfg.snd&&n>5&&sound())try{if(ac.state!=='running')ac.resume();const b=clickBuf();if(b){const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start()}else playSnd(ac,cfg.sndt,cfg.vol)}catch(e){}}
+/* الصوت نجهزه مرة وحدة ونعيد تشغيله، بدل ما نولّده مع كل ضغطة */
+let CB={k:'',b:null};
+function clickBuf(){const k=cfg.sndt+'|'+cfg.vol;if(CB.k!==k){CB={k,b:null};try{const o=new OfflineAudioContext(1,Math.ceil(ac.sampleRate*.16),ac.sampleRate),me=CB;playSnd(o,cfg.sndt,cfg.vol);const p=o.startRendering();if(p&&p.then)p.then(b=>{me.b=b},()=>{})}catch(e){}}return CB.b}
 
 /* ===== الحافظة ===== */
 let clips=S.json('clips',[]),pins=S.json('pins',[]),shotN=0;
-const keepClips=()=>{let n=0;clips=clips.filter(y=>(n+=y.length)<500000).slice(0,30);while(!S.put('clips',clips)&&clips.length)clips=clips.slice(0,clips.length>>1)};
+const keepClips=()=>{let n=0;clips=clips.filter(y=>(n+=y.length)<500000).slice(0,30);while(!S.put('clips',clips)&&clips.length)clips=clips.slice(0,clips.length>>1);rawClips=''};
 function addClip(x){if(!x||!x.trim())return;clips=[x,...clips.filter(y=>y!==x)].filter(y=>!pins.includes(y));keepClips()}
 /* آخر شي نسخته: يطلع فوق الأزرار وينلصق بضغطة. يختفي لحاله بعد دقيقتين (أو المدة اللي تختارها) */
 let fresh=null;{const f=S.json('fresh',null);if(f&&typeof f.x==='string'&&f.t)fresh=f}
@@ -425,7 +493,7 @@ function pullShot(){if(!cfg.chip||quiet()||PV)return;let a=[];try{a=JSON.parse(A
   const s=a[0];if(s&&s.id!==S.get('shotSeen','')&&(!fresh||s.t>=fresh.t))setFresh({id:s.id,t:s.t,th:s.th})}
 function clipNow(){const o=fresh;pullClip();if(panel==='clip')drawPanel();else if(fresh&&fresh!==o&&!panel&&!resizing&&!find){bar='paste';later()}}
 function onShot(){const o=fresh;pullShot();if(panel==='clip')drawPanel();else if(fresh&&fresh!==o&&canImg&&!raw&&!panel&&!resizing&&!find){bar='paste';later()}}
-function pasteShot(id){S.set('shotSeen',id);if(fresh&&fresh.id===id)setFresh(null);if(panel)open_('');if(buf){Android.finish();ctx+=buf;buf=''}Android.shotPaste(id);later()}
+function pasteShot(id){S.set('shotSeen',id);if(fresh&&fresh.id===id)setFresh(null);if(panel)open_('');if(buf){CMD('finish');ctx+=buf;buf=''}CMD('shotPaste',id);later()}
 function onPasted(r){if(r==='copied')toast(T('الخانة هذي ما تقبل صور. انتسخت لك، الصقها بضغطة مطوّلة بأي مكان'));else if(r==='gone')toast(T('الصورة انحذفت'))}
 function open_(p){if(p==='clip'){pullClip();Android.shotScan();clipTab=''}if(find){find=false;layout()}endDrag();
   if(mc&&p!=='mic'&&p!=='micl'){micStop();mc=null}
@@ -442,19 +510,26 @@ function clipPanel(P){
     sh.forEach(s=>{const d=el('div','','',r),b=el('button','im','',d),i=el('img','','',b);i.src=s.th;i.alt='';b.setAttribute('aria-label',T('لصق السكرين'));b.onclick=()=>{buzz(8);pasteShot(s.id)};
       const a=(ic,l,c,fn)=>{const o=el('button','op '+c,'',d);o.innerHTML=svg(ic);o.setAttribute('aria-label',l);o.onclick=()=>{buzz(8);fn();const y=P.scrollTop;clipTab='s';drawPanel();P.scrollTop=y;drawBar()}};
       a('pin',s.p?T('إلغاء التثبيت'):T('تثبيت'),'p'+(s.p?' on':''),()=>Android.shotPin(s.id,!s.p));a('trash',T('حذف'),'d',()=>{Android.shotDel(s.id);if(fresh&&fresh.id===s.id)setFresh(null)})});return}
-  if(!sh.length&&S.get('shotsOn','')!=='1'&&S.get('shotHint','')!=='x'){const b=el('button','hintc','',P);b.innerHTML=svg('shot');el('b','',T('خلّ السكرينات تطلع هنا وتلصقها بضغطة'),b);el('span','',T('تفعيل'),b).style.color='var(--hi)';b.onclick=()=>Android.openApp('shots');b.style.marginBottom='8px'}
+  if(!sh.length&&S.get('shotsOn','')!=='1'&&S.get('shotHint','')!=='x'){const b=el('button','hintc','',P);b.innerHTML=svg('shot');el('b','',T('خلّ السكرينات تطلع هنا وتلصقها بضغطة'),b);el('span','',T('تفعيل'),b).style.color='var(--hi)';b.onclick=()=>CMD('openApp','shots');b.style.marginBottom='8px'}
   if(!clips.length&&!pins.length){el('div','empty',T('الحافظة فاضية. أي نص تنسخه يطلع هنا.'),P);return}
-  const grid=(items,pinned)=>{const g=el('div','clips','',P);items.forEach(x=>{const c=el('div','clip','',g),b=el('button','',x.length>240?x.slice(0,240)+'…':x,c);b.dir='auto';b.onclick=()=>{buzz(8);open_('');paste(x)};const d=el('div','','',c);
+  const W=P.clientWidth-12,N=clamp(Math.floor((W+8)/158),2,5),cw=(W-8*(N-1))/N;
+  const grid=(items,pinned)=>{const g=el('div','clips','',P),cards=items.map(x=>{
+    /* كلمة أو كلمتين: الأزرار جنبها والبطاقة سطر واحد. الطويل ياخذ طوله لين 7 أسطر */
+    const t=x.trim(),tiny=t.length<30&&!/\n/.test(t)&&wid(t)*.43<cw-26-(cfg.trOn&&!priv&&/\p{L}/u.test(x)?96:64);
+    const c=el('div','clip'+(tiny?' tiny':''),'',g),b=el('button','','',c);el('span','',x.length>420?x.slice(0,420)+'…':tiny?t:x,b).dir='auto';b.onclick=()=>{buzz(8);open_('');paste(x)};const d=el('div','','',c);
     if(cfg.trOn&&!priv&&/\p{L}/u.test(x)){const o=el('button','','',d);o.innerHTML=svg('tr');o.setAttribute('aria-label',T('ترجم'));o.onclick=()=>{buzz(8);rxOpen(x)}}
     const a=(i,l,fn,on)=>{const o=el('button',on?'on':'','',d);o.innerHTML=svg(i);o.setAttribute('aria-label',l);o.onclick=()=>{buzz(8);fn();keepClips();S.put('pins',pins);drawPanel();drawBar()}};
     a('trash',T('حذف'),()=>{if(pinned)pins=pins.filter(y=>y!==x);else clips=clips.filter(y=>y!==x);if(fresh&&fresh.x===x)setFresh(null)});
-    a('pin',pinned?T('إلغاء التثبيت'):T('تثبيت'),()=>{if(pinned){pins=pins.filter(y=>y!==x);clips=[x,...clips]}else{clips=clips.filter(y=>y!==x);pins=[x,...pins]}},pinned)})};
+    a('pin',pinned?T('إلغاء التثبيت'):T('تثبيت'),()=>{if(pinned){pins=pins.filter(y=>y!==x);clips=[x,...clips]}else{clips=clips.filter(y=>y!==x);pins=[x,...pins]}},pinned);return c});
+    /* نقيس كلها مرة وحدة، وكل بطاقة تروح للعمود الأقصر */
+    g.style.width=cw+'px';const hs=cards.map(c=>c.offsetHeight);g.style.width='';g.classList.add('ms');
+    const cols=Array.from({length:N},()=>({e:el('div','','',g),h:0}));cards.forEach((c,i)=>{const m=cols.reduce((a,o)=>o.h<a.h-4?o:a);m.e.append(c);m.h+=hs[i]+8})};
   if(pins.length){el('h3','',T('المثبتة'),P);grid(pins,true)}
   if(clips.length){el('h3','',T('الأخيرة'),P);grid(clips,false)}}
 function phrPanel(P){const list=S.json('phr',PHR),c=el('div','card','',P);
   if(!list.length)el('div','empty',T('ما عندك عبارات. أضف أول وحدة من التطبيق.'),c);
   list.forEach(x=>{const r=el('div','phc','',c),b=el('button','',x,r),s=el('button','snd','',r);b.dir='auto';b.onclick=()=>{buzz(8);open_('');type(x)};s.innerHTML=svg('send');s.setAttribute('aria-label',T('إرسال مباشر')+': '+x);s.onclick=()=>{buzz(8);open_('');type(x);send()}});
-  const b=el('button','li','',c);b.style.color='var(--mut)';b.innerHTML=svg('plus');el('b','',T('إضافة وتعديل العبارات'),b);b.onclick=()=>Android.openApp('phr')}
+  const b=el('button','li','',c);b.style.color='var(--mut)';b.innerHTML=svg('plus');el('b','',T('إضافة وتعديل العبارات'),b);b.onclick=()=>CMD('openApp','phr')}
 
 /* ===== الإعدادات السريعة ===== */
 const PRE={P:[['صغير',38],['وسط',46],['كبير',54]],L:[['صغير',28],['وسط',36],['كبير',42]]};
@@ -472,7 +547,7 @@ function setPanel(P){
   tile('theme','المظهر',null,()=>open_('theme'));
   tile('size','تعديل الحجم',null,startResize);
   tile('hand','يد واحدة',Math.max(sz().l,sz().r)>=14,()=>{oneHand();drawPanel()});
-  tile('gear','كل الإعدادات',null,()=>Android.openApp('kbd'));
+  tile('gear','كل الإعدادات',null,()=>CMD('openApp','kbd'));
   if(cfg.fix&&cfg.rev){const r=el('button','li','',el('div','card lines','',P));el('b','',T('ضبط أسطر اللعبة'),r);r.insertAdjacentHTML('beforeend',svg('tune'));r.onclick=()=>{buzz(8);open_('lines')}}
   const mk=el('div','maker',T('من صنع')+' ',P);el('b','',MN[0],mk)}
 /* ترتيب أسطر اللعبة (لو تلخبطت) */
@@ -520,6 +595,9 @@ const ACTS={2:'next',3:'search',4:'send',5:'next',6:'done',7:'prev'};
 const latin=()=>L[lastLetters]&&!CASELESS[lastLetters]&&!/^(ru|uk)$/.test(lastLetters)?lastLetters:cfg.langs.find(x=>!CASELESS[x]&&!/^(ru|uk)$/.test(x))||'en';
 function startPage(){const s=S.get('lastLang','ar');lastLetters=order().includes(s)?s:order()[0];
   if(kind==='num'||kind==='phone')return 'np';if(kind==='email'||kind==='url'||priv&&kind!=='num')return lastLetters=latin();return lastLetters}
+/* إعدادات تغيّرت وما انقرت للحين */
+let cfgDirty=false;const stale_=()=>{const d=cfgDirty;cfgDirty=false;return d};
+let rawClips='',rawPins='';function loadClips(){const a=S.get('clips','[]'),b=S.get('pins','[]');if(a!==rawClips){rawClips=a;clips=S.json('clips',[])||[]}if(b!==rawPins){rawPins=b;pins=S.json('pins',[])||[]}}
 function onOpen(o){ /* ينادى كل ما ينفتح الكيبورد أو تدور الشاشة، بدون إعادة تحميل */
   o=o||{};
   const was=app.pkg+'|'+kind+'|'+priv,look0=[act,raw,canImg,soft,scr.w,scr.h].join();
@@ -529,18 +607,17 @@ function onOpen(o){ /* ينادى كل ما ينفتح الكيبورد أو ت�
   if(!o.keep){act=ACTS[o.act]||'enter';priv=!!o.priv;kind=o.kind||'';raw=!!o.raw;canImg=!!o.img;one=!!o.one;sig=o.sg||'';if(!o.re)wide=own(S.json('wide',{}),wKey())===1}
   /* التطبيق أعاد تشغيل الخانة وأنت تكتب وما تغيّر شكلها: ما نعيد رسم الكيبورد، حتى ما يتهنج ولا تضيع ضغطتك */
   if(o.re&&!o.keep&&was===app.pkg+'|'+kind+'|'+priv&&look0===[act,raw,canImg,soft,scr.w,scr.h].join()&&!resizing&&!root.classList.contains('off')){
-    toolsReset(true);loadCfg();buf='';ctx='';stale=0;autoSp=false;bar='auto';undo=null;wiped='';drawTr();later();return}
+    toolsReset(true);if(stale_()){loadCfg();layout();draw()}buf='';ctx='';stale=0;autoSp=false;bar='auto';undo=null;wiped='';drawTr();later();return}
   root.classList.remove('off');
   if(resizing){resizing=false;$('rz').hidden=true}
   stopAll();closeVar();endDrag();
-  loadCfg();lastTotal=0;
+  loadCfg();cfgDirty=false;lastTotal=0;
   if(!o.keep){
     toolsReset(o.re&&was===app.pkg+'|'+kind+'|'+priv);
     buf='';ctx='';stale=0;autoSp=false;bar='auto';undo=null;wiped='';
     if(!(o.re&&was===app.pkg+'|'+kind+'|'+priv)){panel='';find=false;shift=0;capped=false;page=startPage();$('panel').hidden=true;$('res').hidden=true;$('k').hidden=false}
-    clips=S.json('clips',[]);pins=S.json('pins',[]);
-    if(!saveT){U=S.json('user',{});B=S.json('pairs',{});ST=S.json('stats',{t:0,s:0,d:{}})}
-    setTimeout(()=>{const f=fresh;pullClip();pullShot();if(fresh!==f)later();if(cfg.snd)sound()},0)
+    loadClips();if(!saveT)loadUser();
+    setTimeout(()=>{const f=fresh;pullClip();pullShot();if(fresh!==f)later();if(cfg.snd&&sound())try{clickBuf()}catch(e){}},0)
   }else if((page==='ar'||L[page])&&!order().includes(page)&&kind===''&&!priv)page=lastLetters=order()[0];
   layout();draw();if(panel)drawPanel();dict(curLang());if(!o.keep){sign();toolsBack()}else drawTr()}
 /* رجع من المعرض ومعه صورة: نترجمها على طول */
@@ -559,12 +636,14 @@ function onRestart(b){
 function onCleared(){if(tm){if(tm.shown)trClear();return}if(buf||ctx)clearLine()}
 /* توقيع الصانع: يطلع على زر المسافة أول مرة ينفتح الكيبورد كل يوم */
 let signT=0;
-function sign(){const d=dayKey();if(S.get('sign','')===d)return;S.set('sign',d);signT=Date.now()+2600;paintSign();setTimeout(()=>{signT=0;const k=keys.find(x=>x.cls==='space');if(k)k.el.textContent=k.label},2600)}
+function sign(){const d=dayKey();if(S.get('sign','')===d)return;S.set('sign',d);signT=Date.now()+2600;paintSign();setTimeout(()=>{signT=0;const k=keys.find(x=>x.cls==='space');if(k)face(k)},2600)}
 function paintSign(){const k=keys.find(x=>x.cls==='space');if(!k||Date.now()>signT)return;k.el.textContent='';const g=el('span','sig',T('من صنع')+' ',k.el);el('b','',MN[0],g)}
 function onHide(){sentBy();stopAll();toolsHide();saveUser(true);buf='';ctx='';stale=0;if(resizing)endResize();if(ac&&ac.state==='running')ac.suspend();root.classList.add('off')}
 addEventListener('blur',stopAll);addEventListener('resize',()=>{rects=null});
-function redraw(){loadCfg();if(tm&&!cfg.trOn)trClose();if(mc&&!cfg.micOn)micStop();layout();if(!panel)draw();else drawBar();drawTr()}
-let stT=0;addEventListener('storage',e=>{if(/^(user|pairs|stats|clips|pins|fresh|last|rec|ec_|acct|sign|lastLang|shotSeen)/.test(e.key||''))return;
+function redraw(){cfgDirty=false;loadCfg();if(tm&&!cfg.trOn)trClose();if(mc&&!cfg.micOn)micStop();layout();if(!panel)draw();else drawBar();drawTr()}
+/* صفحة التطبيق تحفظ أشياء كثيرة ما تخص الكيبورد (الشات، النقاط...)، وكانت كل وحدة تعيد رسمه كامل */
+const KBKEYS=new Set('ui layout ar theme hue szP szL h apps snd sndt vol vib vibs delay sug learn rev wrap wrapN wn wide brk nobr num tip bgdim bgimg keya rad fscale langs chip chipT emo caps calc spc dig inc lite fx ks kf trOn micOn tools abbr phr tones shotsOn trFrom trTo trMine trRec sttAr emk emg nk skin vip ask newHide ob'.split(' '));
+let stT=0;addEventListener('storage',e=>{if(e.key&&!KBKEYS.has(e.key))return;cfgDirty=true;
   if(e.key==='ui'&&own(UIS,e.newValue||'')){UI=e.newValue;setDir();if(UI!=='ar'){script('l/'+UI+'.js',redraw);return}}
   clearTimeout(stT);stT=setTimeout(redraw,PV?20:120)});
 function setDir(){root.lang=UI;root.dir=UIS[UI][1]}

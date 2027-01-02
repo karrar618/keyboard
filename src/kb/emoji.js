@@ -71,7 +71,7 @@ function emoTabD(w){const g=el('div','eg','',w),f=el('div','fc dc','',g),s=lineN
   el('h4','',T('اضغط على شكل ويتبدل مكان اللي كتبته'),f);
   const safe=decoSafe(s),fancy=decorate(s).filter(x=>!safe.includes(x));
   const put=l=>l.forEach(x=>{const b=el('button','',x,f);b.dir='auto';press(b,()=>{const old=lineNow(),inBuf=buf.length>=old.length;
-    if(inBuf){buf=buf.slice(0,buf.length-old.length)+x;stale=0;autoSp=false;Android.compose(convert(buf))}else{const n=old.length-buf.length;ctx=ctx.slice(0,-n);buf=x;Android.recompose(n,x)}
+    if(inBuf){buf=buf.slice(0,buf.length-old.length)+x;stale=0;autoSp=false;CMD('compose',convert(buf))}else{const n=old.length-buf.length;ctx=ctx.slice(0,-n);buf=x;CMD('recompose',n,x)}
     open_('');later()})});
   if(!app.game){put(fancy);el('h4','',T('تشتغل داخل الألعاب'),f);put(safe)}
   else{put(safe);if(emoAll)put(fancy);else{const b=el('button','oth',T('أشكال ثانية (أغلب الألعاب تطلعها مربعات)'),f);b.onclick=()=>{buzz(8);b.remove();emoAll=true;put(fancy)}}}}

@@ -885,7 +885,7 @@ RGB متحرك	Hareketli RGB
 اختياراتك	Tercihlerin
 اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.	İstediğin simgeyi istediğin yere sürükle. Üsttekiler çubukta görünür, alttakiler burada kalır. Açmak için dokun.
 اسمح	İzin ver
-اضغط المايك وتكلم	Mikrofona dokunup konuş
+اضغط المايك وتكلم	Mikrofona dokun ve konuş
 اضغط هنا، دقيقة وحدة	Buraya dokun, bir dakika sürer
 اضغط ⋯ بالكيبورد واسحبها	Klavyede ⋯ tuşuna bas ve sürükle
 اكتب هنا وتنترجم	Buraya yaz, çevrilsin
@@ -1247,3 +1247,130 @@ RGB متحرك	Hareketli RGB
 عرض الخانة	Kutu genişliği
 شات	Sohbet
 خانة عريضة	Geniş kutu
+وصلت حد الصور والصوت لليوم (40). جرّب بكرة	Bugünkü fotoğraf ve ses sınırına ulaştın (40). Yarın dene
+حدّث قواعد Firebase أول	Önce Firebase kurallarını güncelle
+رسالة صوتية. حدّث التطبيق حتى تسمعها	Sesli mesaj. Dinlemek için uygulamayı güncelle
+تحذف الرسالة؟	Bu mesaj silinsin mi?
+انحذفت	Silindi
+امسح الصور والفيديو والصوت	Fotoğraf, video ve sesleri sil
+تمسح الصور والفيديو والصوت؟	Fotoğraf, video ve sesler silinsin mi?
+رد على رسالة بعينها مع المطوّر	Geliştiriciyle belirli bir mesajı yanıtla
+اسحب الرسالة على جنب	Mesajı yana kaydır
+رسائل صوتية مع المطوّر	Geliştiriciyle sesli mesajlar
+زر إيموجي تحت	Altta emoji tuşu
+يطلع جنب زر اللغة	Dil tuşunun yanında görünür
+الإيموجي من زر اللغة	Dil tuşundan emoji
+اضغط مطوّل على زر اللغة ويفتح	Açmak için dil tuşuna uzun bas
+كيبورد أخف وأسرع	Daha hafif ve hızlı klavye
+الكتابة أسلس، ويفتح أسرع	Daha akıcı yazım, daha hızlı açılış
+الإيموجي جنب زر اللغة	Dil tuşunun yanında emoji
+زر لحاله، أو بالضغط المطوّل على زر اللغة	Ayrı tuş ya da dil tuşuna uzun basış
+{n} تعب اليوم، يرجع بكرة	{n} bugün yoruldu, yarın döner
+أرسله	Gönder
+أرسله لصاحبك. أول واحد يكتبه ينفتح له، وما يشتغل مع غيره.	Arkadaşına gönder. İlk giren kişide açılır, başkasında çalışmaz.
+أسئلتك وأجوبتها تنمسح من جوالك.	Soruların ve cevapları telefonundan silinir.
+أنت بس تقدر تغيّرها	Sadece sen değiştirebilirsin
+إخفاء الكيبورد	Klavyeyi gizle
+احذفه	Sil
+ادخل لحسابك أول، حتى يبقى لك للأبد	Önce giriş yap, sonsuza dek senin kalsın
+اسأل سويفت	Swift’e sor
+اسأله عن التطبيق	Uygulamayı sor
+استخدم الكيبورد الأبيض	Beyaz klavyeyi kullan
+اسمه	Adı
+اشتغل! ناده بالشات وجرّبه	Çalıştı! Sohbette çağır ve dene
+افتح SwiftType ← المظهر ← «عندك رمز خاص؟» واكتبه	SwiftType → Görünüm → “Özel kodun var mı?” bölümüne yaz
+افتحه	Aç
+اكتب @{n} بالشات، أو رد على أي رسالة له	Sohbette @{n} yaz ya da mesajlarından birini yanıtla
+اكتب له كيف يتكلم، مثل: كلامك عراقي، وتحب ألعاب القتال، ومزحك خفيف.	Nasıl konuşacağını yaz: samimi, dövüş oyunlarını sever, hafif esprili.
+اكتب وش تبي تسوي	Ne yapmak istediğini yaz
+اكتب، أو ناد @{n}	Yaz ya da @{n} çağır
+اكتبها بكلامك العادي، ولو تبي أرفق صورة للشاشة. أعلمك من وين وأفتحه لك.	Kendi cümlelerinle yaz, istersen ekran görüntüsü ekle. Yerini gösterir ve açarım.
+الأجوبة من دليل التطبيق اللي بجوالك.	Cevaplar telefonundaki uygulama kılavuzundan.
+الأرقام: اضغط مطوّل على حروف الصف الأول	Rakamlar: ilk sıradaki harflere uzun bas
+الإيموجي: اضغط مطوّل على 123	Emoji: 123’e uzun bas
+الرمز	Kod
+الرمز جاهز	Kod hazır
+الرموز	Kodlar
+الصق رابط السيرفر واضغط تشغيل. مرة وحدة بس.	Sunucu bağlantısını yapıştır ve Başlat’a bas. Bir kere yeter.
+الصورة تنرسل مع سؤالك	Resim sorunla birlikte gönderilir
+الكيبورد الأبيض	Beyaz klavye
+الكيبورد الأبيض شغّال	Beyaz klavye açık
+المايك: اضغط مطوّل على المسافة	Mikrofon: boşluğa uzun bas
+الناس تناديه بهذا الاسم بالشات.	Sohbette ona bu adla seslenilir.
+انفتح عند {n}	{n} açtı
+انفتح! صار كيبوردك من الحين	Açıldı! Artık senin klavyen
+تبديل اللغة: من آخر الشريط اللي فوق، أو اسحب على المسافة	Dil değiştirme: üst çubuğun sonu ya da boşlukta kaydır
+تحذف الرمز؟	Kod silinsin mi?
+تحكم المالك	Sahip kontrolleri
+تسحب الكيبورد منه؟	Klavye geri alınsın mı?
+تغيّرت صورته	Resmi değişti
+تمسح المحادثة؟	Sohbet temizlensin mi?
+جرّب كلمة ثانية، أو خلّ سويفت يعلّمك	Başka bir kelime dene ya da Swift göstersin
+جواب جاهز من دليل التطبيق	Uygulama kılavuzundan hazır cevap
+دليلك بالتطبيق	Uygulama rehberin
+ذكاء اصطناعي	Yapay zekâ
+ذكاء اصطناعي. نادني باسمي أو رد على رسالتي وأسولف معك	Ben yapay zekâyım. Adımı söyle ya da bana yanıt ver, sohbet edelim
+رابط السيرفر	Sunucu bağlantısı
+رجعت	Geri geldi
+رجّع صورته الأصلية	Orijinal resmi geri getir
+رد {n} بالشات، وجاوب {m} سؤال عن التطبيق	{n} sohbet yanıtı, {m} uygulama sorusu
+رمز الكيبورد الخاص: {c}	Özel klavye kodu: {c}
+سطر يطلع بصفحته.	Sayfasında görünen bir satır.
+سولف معه بالشات	Onunla sohbet et
+سولفت معه كثير اليوم، كمّلوا بكرة	Bugün çok konuştunuz, yarın devam edin
+سويفت	Swift
+سويفت ذكاء اصطناعي وممكن يغلط. سؤالك وصورتك يروحون للسيرفر حتى يجاوبك وما ينحفظون، فلا ترسل شي خاص.	Swift bir yapay zekâdır ve yanılabilir. Sorun ve resmin cevaplanmak için sunucuya gider, saklanmaz. Özel bir şey gönderme.
+سوّي رمز جديد	Yeni kod oluştur
+شخصيته	Kişiliği
+شغّال الحين	Şu an açık
+شغّال بالشات	Sohbette aktif
+شغّل سويفت	Swift’i başlat
+شلنا صف الأرقام حتى تكبر الأزرار، وتقدر ترجعه بأي وقت	Tuşlar büyüsün diye rakam sırasını kaldırdık, istediğinde geri getir
+شوف الصورة وساعدني	Resme bak ve yardım et
+طفّه وما يرد على أحد	Kapatırsan kimseye yanıt vermez
+طفّه ويرجع شكلك القديم مثل ما كان	Kapat, eski görünümün geri gelsin
+عندك رمز خاص؟	Özel kodun var mı?
+غيّر صورته	Resmini değiştir
+كل رمز يشتغل لشخص واحد بس.	Her kod yalnızca bir kişide çalışır.
+كيف تبيه يتكلم	Nasıl konuşsun
+كيف يشتغل	Nasıl çalışır
+لا تكتب له رقمك أو كلمة سرك، الشات يشوفه الكل	Numaranı ya da şifreni yazma, sohbeti herkes görür
+لسه محد استخدمه	Henüz kullanılmadı
+ما تعرف كيف تسوي شي؟ اكتبه ويعلّمك	Bir şeyi nasıl yapacağını bilmiyor musun? Yaz, göstersin
+ما عرفت قصدك بالضبط. اكتبها بكلمات ثانية، أو راسل خيال ويرد عليك.	Tam anlayamadım. Başka kelimelerle yaz ya da Khayal’a mesaj at.
+ما قدرت أفتح الصورة الحين، فجاوبتك على كلامك بس.	Resmi şimdi açamadım, sadece yazına cevap verdim.
+ما يشتغل بعدها مع أحد.	Artık kimsede çalışmaz.
+مسح المحادثة	Sohbeti temizle
+مو هذا؟ اسأل سويفت	Bu değil mi? Swift’e sor
+نبذته	Biyografisi
+نسخة خاصة فيك	Sana özel sürüm
+هذا أقرب شي للي تبيه:	Aradığına en yakın olan:
+هذا الحد المجاني لليوم. لو خلص يرتاح ويرجع بكرة لحاله.	Bu, bugünkü ücretsiz sınır. Bitince dinlenir, yarın kendisi döner.
+هذا الكيبورد ينفتح برمز يرسله لك خيال. الرمز لشخص واحد، وبعد ما تفتحه يبقى لك دايم.	Bu klavye Khayal’ın gönderdiği kodla açılır. Kod tek kişiliktir, açınca hep senin kalır.
+هذي الاختيارات تبان لما تطفيه. اضغط هنا	Bu seçenekler onu kapatınca görünür. Buraya bas
+هلا والله! قل لي وش تبي تسوي بالتطبيق وأعلمك من وين.	Selam! Uygulamada ne yapmak istediğini söyle, yerini göstereyim.
+وش تبي تسوي؟	Ne yapmak istiyorsun?
+يبدأ يسولف بالشات العام قريباً	Yakında genel sohbete katılıyor
+يجاوب بلهجتك، وممكن يغلط أحياناً	Senin dilinde cevap verir, bazen yanılabilir
+يكتب...	Yazıyor...
+ينشال من عنده أول ما يفتح التطبيق.	Uygulamayı açtığında kaldırılır.
+الرمز غلط، أو استخدمه شخص قبلك	Kod yanlış ya da başkası kullanmış
+الرابط مو صحيح. لازم يبدأ بـ https ويخلص بـ workers.dev	Bağlantı yanlış. https ile başlayıp workers.dev ile bitmeli
+ما وصلنا لسيرفر الذكاء الاصطناعي، جرّب بعد شوي	Yapay zekâ sunucusuna ulaşılamadı, birazdan dene
+الأرقام على الحروف	Harflerde rakamlar
+اضغط مطوّل على الحرف ويصير رقم، مثل ض يصير 1	Harfe uzun bas, rakam yazılsın: Q → 1
+كيبورد خاص	Özel klavye
+كيف أغيّر شكل الكيبورد؟	Klavyenin görünümünü nasıl değiştiririm?
+الكلام يطلع مقلوب باللعبة	Oyunda yazı ters çıkıyor
+كيف أترجم وأنا أكتب؟	Yazarken nasıl çeviririm?
+وين ألقى اللي نسخته؟	Kopyaladıklarım nerede?
+سويفت: ذكاء اصطناعي بالشات	Swift: sohbette yapay zekâ
+ناده باسمه أو رد على رسالته ويسولف معك	Adını söyle ya da yanıtla, seninle sohbet etsin
+اسأل عن أي شي بالتطبيق	Uygulama hakkında her şeyi sor
+اكتب وش تبي أو أرسل صورة، ويوديك لمكانه	İstediğini yaz ya da resim gönder, seni oraya götürsün
+حافظة أرتب	Daha düzenli pano
+القصير بطاقته صغيرة، والطويل يبان أكثره	Kısa metin küçük, uzun metin büyük kartta
+لما أحد يناديه بالشات، رسالته وآخر الكلام بالشات العام يروحون لخادم على Cloudflare حتى يفهم السالفة ويرد. وسؤالك وصورتك بصفحة «اسأل سويفت» نفس الشي. ما نحفظهم هناك، واللي تكتبه بالكيبورد ما يوصله.	Biri onu sohbette çağırınca mesajı ve genel sohbetin son mesajları, konuyu anlayıp yanıtlaması için Cloudflare’deki sunucuya gider. “Swift’e sor” sayfasındaki sorun ve resmin de öyle. Orada saklamıyoruz ve klavyede yazdıkların ona ulaşmaz.
+لو غيّرت السيرفر، الصق الرابط الجديد.	Sunucuyu değiştirirsen yeni bağlantıyı yapıştır.
+الكتابة أسلس، وما عاد يفتح وهو معلّق	Yazmak daha akıcı ve artık donmuş açılmıyor
+المالك	Kurucu

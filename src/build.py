@@ -26,6 +26,13 @@ if os.path.exists(S+'app/app.html'):
     js=''.join(num(open(f,encoding='utf-8').read()) for f in sorted(glob.glob(S+'app/*.js')))
     js=js.replace('/*FR*/{}',json.dumps(json.load(open(S+'art/fr.json')),separators=(',',':')).replace('null','""'))
     js=js.replace('/*SKIN*/',b64('app/skin.png','image/png')).replace('/*PFP*/',b64('app/pfp.webp','image/webp'))
+    # دليل التطبيق مشترك مع سيرفر الذكاء الاصطناعي (مجلد ai)
+    ai=lambda n:open(R+'/ai/'+n,encoding='utf-8').read()
+    js=js.replace('/*HELPJS*/',re.sub(r'(?m)^export ','',ai('help.js')+ai('talk.js'))+'return {HELP,rank,plain,named,forBot}')
+    url=ai('url.txt').strip() if os.path.exists(R+'/ai/url.txt') else ''
+    js=js.replace('/*AIURL*/',url).replace('/*BOTPIC*/',re.search(r"FACE = '([^']+)'",ai('face.js'))[1])
+    w=rd('app/8-w-mod.js');one=lambda n,a,b:re.search(re.escape(a)+r'([\s\S]*?)'+re.escape(b),w)[1]
+    open(R+'/ai/bad.js','w',encoding='utf-8').write('// ينولد من قائمة الشات (src/app/8-w-mod.js)\nexport const BADW = '+json.dumps(one('BADW',"new Set('","'.split").split(),ensure_ascii=False)+';\nexport const BADP = '+one('BADP','BADP=','.map(norm)')+';\n')
     if '/*RULES*/' in js:js=js.replace("'/*RULES*/'",json.dumps(open(R+'/firebase-rules.json',encoding='utf-8').read(),ensure_ascii=False))
     home=HEAD%(rd('app/app.css').replace('/*PFP*/',b64('app/pfp.webp','image/webp')).replace('/*SKIN*/',b64('app/skin.png','image/png')))+rd('app/app.html')+'<script>\n'+shared+decor+js+'</script>\n</body>\n</html>\n'
     open(R+'/home.html','w',encoding='utf-8').write(home)

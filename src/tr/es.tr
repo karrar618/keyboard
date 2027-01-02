@@ -885,7 +885,7 @@ RGB متحرك	RGB animado
 اختياراتك	Tus opciones
 اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.	Arrastra un icono adonde quieras. Los de arriba salen en la barra y los de abajo se quedan aquí. Tócalo para abrirlo.
 اسمح	Permitir
-اضغط المايك وتكلم	Toca el micrófono y habla
+اضغط المايك وتكلم	Toca el micro y habla
 اضغط هنا، دقيقة وحدة	Toca aquí, es un minuto
 اضغط ⋯ بالكيبورد واسحبها	Pulsa ⋯ en el teclado y arrástralos
 اكتب هنا وتنترجم	Escribe aquí para traducir
@@ -1247,3 +1247,130 @@ RGB متحرك	RGB animado
 عرض الخانة	Ancho del campo
 شات	Chat
 خانة عريضة	Campo ancho
+وصلت حد الصور والصوت لليوم (40). جرّب بكرة	Llegaste al límite de fotos y voz de hoy (40). Prueba mañana
+حدّث قواعد Firebase أول	Actualiza primero las reglas de Firebase
+رسالة صوتية. حدّث التطبيق حتى تسمعها	Mensaje de voz. Actualiza la app para oírlo
+تحذف الرسالة؟	¿Borrar este mensaje?
+انحذفت	Borrado
+امسح الصور والفيديو والصوت	Borrar fotos, vídeos y audios
+تمسح الصور والفيديو والصوت؟	¿Borrar fotos, vídeos y audios?
+رد على رسالة بعينها مع المطوّر	Responde a un mensaje concreto del desarrollador
+اسحب الرسالة على جنب	Desliza el mensaje a un lado
+رسائل صوتية مع المطوّر	Mensajes de voz con el desarrollador
+زر إيموجي تحت	Tecla de emoji abajo
+يطلع جنب زر اللغة	Junto a la tecla de idioma
+الإيموجي من زر اللغة	Emoji desde la tecla de idioma
+اضغط مطوّل على زر اللغة ويفتح	Mantén pulsada la tecla de idioma
+كيبورد أخف وأسرع	Teclado más ligero y rápido
+الكتابة أسلس، ويفتح أسرع	Escritura más fluida, abre antes
+الإيموجي جنب زر اللغة	Emoji junto a la tecla de idioma
+زر لحاله، أو بالضغط المطوّل على زر اللغة	Tecla propia o mantén pulsado el idioma
+{n} تعب اليوم، يرجع بكرة	{n} está cansado hoy, vuelve mañana
+أرسله	Enviar
+أرسله لصاحبك. أول واحد يكتبه ينفتح له، وما يشتغل مع غيره.	Envíaselo a tu amigo. Se abre para la primera persona que lo escriba y para nadie más.
+أسئلتك وأجوبتها تنمسح من جوالك.	Tus preguntas y respuestas se borran del teléfono.
+أنت بس تقدر تغيّرها	Solo tú puedes cambiarla
+إخفاء الكيبورد	Ocultar teclado
+احذفه	Eliminar
+ادخل لحسابك أول، حتى يبقى لك للأبد	Inicia sesión primero para que sea tuyo siempre
+اسأل سويفت	Pregunta a Swift
+اسأله عن التطبيق	Pregúntale por la app
+استخدم الكيبورد الأبيض	Usar el teclado blanco
+اسمه	Su nombre
+اشتغل! ناده بالشات وجرّبه	¡Funciona! Llámalo en el chat y prueba
+افتح SwiftType ← المظهر ← «عندك رمز خاص؟» واكتبه	Abre SwiftType → Apariencia → «¿Tienes un código privado?» y escríbelo
+افتحه	Abrir
+اكتب @{n} بالشات، أو رد على أي رسالة له	Escribe @{n} en el chat o responde a un mensaje suyo
+اكتب له كيف يتكلم، مثل: كلامك عراقي، وتحب ألعاب القتال، ومزحك خفيف.	Dile cómo hablar, p. ej.: amable, le gustan los juegos de lucha, bromas ligeras.
+اكتب وش تبي تسوي	Escribe qué quieres hacer
+اكتب، أو ناد @{n}	Escribe o llama a @{n}
+اكتبها بكلامك العادي، ولو تبي أرفق صورة للشاشة. أعلمك من وين وأفتحه لك.	Escríbelo con tus palabras y adjunta una captura si quieres. Te digo dónde está y te lo abro.
+الأجوبة من دليل التطبيق اللي بجوالك.	Las respuestas vienen de la guía de la app en tu teléfono.
+الأرقام: اضغط مطوّل على حروف الصف الأول	Números: mantén pulsadas las letras de la primera fila
+الإيموجي: اضغط مطوّل على 123	Emoji: mantén pulsado 123
+الرمز	Código
+الرمز جاهز	El código está listo
+الرموز	Códigos
+الصق رابط السيرفر واضغط تشغيل. مرة وحدة بس.	Pega el enlace del servidor y pulsa Iniciar. Solo una vez.
+الصورة تنرسل مع سؤالك	La imagen se envía con tu pregunta
+الكيبورد الأبيض	Teclado blanco
+الكيبورد الأبيض شغّال	El teclado blanco está activo
+المايك: اضغط مطوّل على المسافة	Micrófono: mantén pulsado el espacio
+الناس تناديه بهذا الاسم بالشات.	La gente lo llama así en el chat.
+انفتح عند {n}	Abierto por {n}
+انفتح! صار كيبوردك من الحين	¡Desbloqueado! Ya es tu teclado
+تبديل اللغة: من آخر الشريط اللي فوق، أو اسحب على المسافة	Cambiar idioma: al final de la barra o desliza el espacio
+تحذف الرمز؟	¿Eliminar el código?
+تحكم المالك	Controles del dueño
+تسحب الكيبورد منه؟	¿Quitarle el teclado?
+تغيّرت صورته	Foto cambiada
+تمسح المحادثة؟	¿Borrar la conversación?
+جرّب كلمة ثانية، أو خلّ سويفت يعلّمك	Prueba otra palabra o deja que Swift te ayude
+جواب جاهز من دليل التطبيق	Respuesta lista de la guía
+دليلك بالتطبيق	Tu guía en la app
+ذكاء اصطناعي	Inteligencia artificial
+ذكاء اصطناعي. نادني باسمي أو رد على رسالتي وأسولف معك	Soy una IA. Llámame o respóndeme y charlamos
+رابط السيرفر	Enlace del servidor
+رجعت	Restaurada
+رجّع صورته الأصلية	Restaurar su foto original
+رد {n} بالشات، وجاوب {m} سؤال عن التطبيق	{n} respuestas en el chat y {m} preguntas de la app
+رمز الكيبورد الخاص: {c}	Código del teclado privado: {c}
+سطر يطلع بصفحته.	Una línea que aparece en su página.
+سولف معه بالشات	Chatea con él
+سولفت معه كثير اليوم، كمّلوا بكرة	Hablasteis mucho hoy, seguid mañana
+سويفت	Swift
+سويفت ذكاء اصطناعي وممكن يغلط. سؤالك وصورتك يروحون للسيرفر حتى يجاوبك وما ينحفظون، فلا ترسل شي خاص.	Swift es una IA y puede equivocarse. Tu pregunta e imagen van a un servidor para responderte y no se guardan; no envíes nada privado.
+سوّي رمز جديد	Crear un código nuevo
+شخصيته	Su personalidad
+شغّال الحين	Activo ahora
+شغّال بالشات	Activo en el chat
+شغّل سويفت	Iniciar Swift
+شلنا صف الأرقام حتى تكبر الأزرار، وتقدر ترجعه بأي وقت	Quitamos la fila de números para agrandar las teclas; puedes recuperarla
+شوف الصورة وساعدني	Mira la imagen y ayúdame
+طفّه وما يرد على أحد	Apágalo y no responde a nadie
+طفّه ويرجع شكلك القديم مثل ما كان	Apágalo y vuelve tu aspecto anterior
+عندك رمز خاص؟	¿Tienes un código privado?
+غيّر صورته	Cambiar su foto
+كل رمز يشتغل لشخص واحد بس.	Cada código sirve para una sola persona.
+كيف تبيه يتكلم	Cómo debe hablar
+كيف يشتغل	Cómo funciona
+لا تكتب له رقمك أو كلمة سرك، الشات يشوفه الكل	No le des tu número ni tu contraseña, todos ven el chat
+لسه محد استخدمه	Aún sin usar
+ما تعرف كيف تسوي شي؟ اكتبه ويعلّمك	¿No sabes hacer algo? Escríbelo y te enseña
+ما عرفت قصدك بالضبط. اكتبها بكلمات ثانية، أو راسل خيال ويرد عليك.	No lo entendí bien. Dilo con otras palabras o escribe a Khayal.
+ما قدرت أفتح الصورة الحين، فجاوبتك على كلامك بس.	No pude abrir la imagen ahora, respondí solo a tu texto.
+ما يشتغل بعدها مع أحد.	Después no servirá para nadie.
+مسح المحادثة	Borrar conversación
+مو هذا؟ اسأل سويفت	¿No es esto? Pregunta a Swift
+نبذته	Su bio
+نسخة خاصة فيك	Una versión solo para ti
+هذا أقرب شي للي تبيه:	Esto es lo más parecido:
+هذا الحد المجاني لليوم. لو خلص يرتاح ويرجع بكرة لحاله.	Es el límite gratuito de hoy. Al agotarse descansa y vuelve mañana.
+هذا الكيبورد ينفتح برمز يرسله لك خيال. الرمز لشخص واحد، وبعد ما تفتحه يبقى لك دايم.	Este teclado se abre con un código de Khayal. Es para una persona y luego es tuyo siempre.
+هذي الاختيارات تبان لما تطفيه. اضغط هنا	Estas opciones se ven al apagarlo. Toca aquí
+هلا والله! قل لي وش تبي تسوي بالتطبيق وأعلمك من وين.	¡Hola! Dime qué quieres hacer en la app y te digo dónde.
+وش تبي تسوي؟	¿Qué quieres hacer?
+يبدأ يسولف بالشات العام قريباً	Pronto estará en el chat público
+يجاوب بلهجتك، وممكن يغلط أحياناً	Responde en tu idioma y a veces se equivoca
+يكتب...	Escribiendo...
+ينشال من عنده أول ما يفتح التطبيق.	Se quita la próxima vez que abra la app.
+الرمز غلط، أو استخدمه شخص قبلك	Código incorrecto o ya usado
+الرابط مو صحيح. لازم يبدأ بـ https ويخلص بـ workers.dev	Enlace incorrecto. Debe empezar por https y terminar en workers.dev
+ما وصلنا لسيرفر الذكاء الاصطناعي، جرّب بعد شوي	No se pudo conectar con la IA, prueba en un momento
+الأرقام على الحروف	Números en las letras
+اضغط مطوّل على الحرف ويصير رقم، مثل ض يصير 1	Mantén pulsada una letra para un número, p. ej. Q da 1
+كيبورد خاص	Teclado privado
+كيف أغيّر شكل الكيبورد؟	¿Cómo cambio el aspecto del teclado?
+الكلام يطلع مقلوب باللعبة	El texto sale invertido en el juego
+كيف أترجم وأنا أكتب؟	¿Cómo traduzco mientras escribo?
+وين ألقى اللي نسخته؟	¿Dónde está lo que copié?
+سويفت: ذكاء اصطناعي بالشات	Swift: una IA en el chat
+ناده باسمه أو رد على رسالته ويسولف معك	Llámalo o respóndele y charla contigo
+اسأل عن أي شي بالتطبيق	Pregunta lo que sea sobre la app
+اكتب وش تبي أو أرسل صورة، ويوديك لمكانه	Escribe qué quieres o envía una foto y te lleva
+حافظة أرتب	Portapapeles más ordenado
+القصير بطاقته صغيرة، والطويل يبان أكثره	Lo corto en tarjetas pequeñas, lo largo se ve más
+لما أحد يناديه بالشات، رسالته وآخر الكلام بالشات العام يروحون لخادم على Cloudflare حتى يفهم السالفة ويرد. وسؤالك وصورتك بصفحة «اسأل سويفت» نفس الشي. ما نحفظهم هناك، واللي تكتبه بالكيبورد ما يوصله.	Cuando alguien lo llama en el chat, su mensaje y los últimos mensajes públicos van a un servidor en Cloudflare para que siga la charla y responda. Lo mismo con tu pregunta e imagen en «Pregunta a Swift». No los guardamos allí y lo que escribes con el teclado nunca le llega.
+لو غيّرت السيرفر، الصق الرابط الجديد.	Si cambias de servidor, pega el enlace nuevo.
+الكتابة أسلس، وما عاد يفتح وهو معلّق	Escritura más fluida y ya no se abre congelado
+المالك	Dueño

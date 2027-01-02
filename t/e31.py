@@ -30,7 +30,7 @@ def shown():return 'mInputShown=true' in sh('dumpsys input_method | grep mInputS
 def kbup():
     """المحاكي أحياناً يسكّر الكيبورد (مثلاً بعد السكرين شوت)، نرجّعه بضغطة على الخانة"""
     for k in range(5):
-        if shown():return True
+        if shown() and K("!root.classList.contains('off')"):time.sleep(.5);return True
         if H("!!document.querySelector('main:not([hidden]) textarea')")!=True:H("go('home');shut()");time.sleep(1)
         tapjs("(e=>e&&!e.hidden?e:document.querySelector('main:not([hidden]) textarea'))(document.querySelector('main:not([hidden]) .spb'))");time.sleep(2)
     return shown()
@@ -48,7 +48,7 @@ sh('logcat -c');sh('settings put secure show_ime_with_hard_keyboard 1')
 sh('am start -n com.mykb/.Main');ok(wait(lambda:H("typeof begin==='function'&&!!FULL"),60),'التطبيق يفتح',pages())
 H("[...document.querySelectorAll('.full .btn')].pop().click()");ok(wait(lambda:H("document.querySelectorAll('.full .step').length===2")),'خطوات التشغيل')
 ime();sh('am start -n com.mykb/.Main');ok(wait(lambda:H("App.state()===2&&now().name==='auth'"),25),'مفعّل',H("App.state()+' '+now().name"))
-H("S.set('skip','1');S.set('seenV','3.1.1');goBack()");time.sleep(1.5);ok(wait(lambda:H("now().name==='home'"),10),'الرئيسية',H("now().name"));H("shut()")
+H("S.set('skip','1');S.set('seenV','3.2');goBack()");time.sleep(1.5);ok(wait(lambda:H("now().name==='home'"),10),'الرئيسية',H("now().name"));H("shut()")
 print('جوال ضعيف؟',H('App.weak()'))
 tapjs("(e=>e&&!e.hidden?e:document.querySelector('main:not([hidden]) textarea'))(document.querySelector('main:not([hidden]) .spb'))");ok(wait(lambda:K("keys.length>30&&!root.classList.contains('off')"),30),'الكيبورد طلع',K('keys.length'));time.sleep(2);shot('01_bar')
 ok(K("BARDEF.every(id=>[...document.querySelectorAll('#bar button')].some(b=>b.getAttribute('aria-label')===T(TOOLS[id].n)))"),'ستة أزرار فوق',K("JSON.stringify([...document.querySelectorAll('#bar button')].map(b=>b.getAttribute('aria-label')))"))
@@ -84,6 +84,34 @@ ktap("document.querySelectorAll('.ctabs button')[1]",1);ok(K("document.querySele
 print('ارتفاع اللوحة',K("[$('panel').scrollHeight,$('panel').clientHeight].join()"))
 K("open_('')");ok(K("!TOOLS.shot&&!('ocr' in Android&&/native/.test(Android.ocr))"),'ترجمة الصور انشالت')
 K("emoTab='face';open_('emoji')");time.sleep(1);shot('06_faces');K("open_('')");time.sleep(1)
+# القناة السريعة، وزر الإيموجي
+ok(K("!!PORT"),'أوامر الكتابة بدون انتظار')
+field('');K("[...'هلا والله كيف الحال'].forEach(type);back();back();type('ا');type('ل')");time.sleep(1.2);ok(val()=='هلا والله كيف الحال' or K('cfg.fix'),'الترتيب محفوظ',val())
+H("S.set('emk','1');S.set('emg','1')");time.sleep(1.2);ok(K("!!keys.find(k=>k.icon==='emoji')"),'زر الإيموجي يطلع من الإعدادات');shot('06_emk')
+ktap("keys.find(k=>k.icon==='emoji').el",1.5);ok(K("panel==='emoji'"),'ويفتح',K('panel'));K("open_('')");time.sleep(.6)
+x,y=scr("keys.find(k=>k.icon==='globe').el");sh(f'input swipe {x} {y} {x} {y} 900');time.sleep(1);ok(K("panel==='emoji'"),'المطوّل على زر اللغة',K('panel'));K("open_('')");H("S.del('emk');S.del('emg')");time.sleep(.8)
+# الأرقام على الحروف، والحافظة على قد الكلام، والكيبورد الأبيض
+H("setNk(1);S.set('nk','1')");time.sleep(1.2);field('');x,y=scr("keys.find(k=>k.label==='ض').el");sh(f'input swipe {x} {y} {x} {y} 700');time.sleep(.8);ok(val()=='1','المطوّل على ض يكتب 1',val());shot('06_nk');H("setNk(0);S.set('nk','0')");time.sleep(.8);ok(K('cfg.num===true'),'وصف الأرقام يرجع')
+K("clips=['GG','❤️','كلام طويل '.repeat(30),'هلا'];pins=[];keepClips();open_('clip');clipTab='t';drawPanel()");time.sleep(.8);ok(K("(()=>{const h=[...document.querySelectorAll('.clip')].map(c=>c.offsetHeight);return Math.max(...h)>Math.min(...h)*2.4})()"),'القصير صغير والطويل طويل',K("[...document.querySelectorAll('.clip')].map(c=>c.offsetHeight).join()"));shot('06_cards');K("open_('')")
+H("S.set('vip','x');S.set('skin','white')");time.sleep(1.5);ok(K("root.classList.contains('wk')&&keys.some(k=>k.label==='123')"),'الكيبورد الأبيض');field('');shot('06_white');ktap("keys.find(k=>k.label==='ض').el");x,y=scr("keys.find(k=>k.label==='ص').el");sh(f'input swipe {x} {y} {x} {y} 700');time.sleep(.8);ok(val()=='ض٢','يكتب حرف ورقم',val())
+field('');time.sleep(.6);ktap(btn('إخفاء الكيبورد'),1.5);ok(wait(lambda:K("root.classList.contains('off')"),8) and not shown(),'زر الإخفاء يسكّر الكيبورد',K("$('bar').innerText"));H("S.set('skin','');S.del('vip')");time.sleep(1);ok(kbup(),'ويرجع يطلع');ok(wait(lambda:K("!root.classList.contains('wk')"),6),'ويرجع شكله القديم')
+# سويفت بالشات: شبكة الجوال، والسيرفر، وقواعد Firebase الحقيقية
+from aikit import AI
+from fbx import db as fdb,up as fup,A as FA,D as FD,NS as FNS
+ai=AI(DB=FD,IDT=FA+'accounts:',STK='http://127.0.0.1:9099/securetoken.googleapis.com/v1/token',NS=FNS);O,ot=fup('aiown@x.com',ok=True);fdb('PUT','/owner',O)
+s_,r_=ai.req('/setup',{'t':ot,'key':'fake-key-for-local-tests-000123'});ok(r_.get('ok'),'سيرفر الذكاء يشتغل',r_);fdb('PUT','/bot',{'u':r_.get('uid'),'url':f'http://10.0.2.2:{ai.port}','on':True,'t':1})
+ok(H("new Promise(r=>{const o=onHttp;App.http('zz','GET','https://keyboard.nope-nope-123.workers.dev/health','');const t=setTimeout(()=>r('timeout'),15000);window.onHttp=(i,s,b)=>{if(i!=='zz')return o(i,s,b);clearTimeout(t);window.onHttp=o;r(String(b).slice(0,60))}})").find('blocked')<0,'الجوال يسمح بعنوان السيرفر')
+H("RV=null;A.quick('aiuser1','secret12').then(()=>A.join()).then(()=>{window.__ai='ok'},e=>{window.__ai='ERR '+(e.code||e.st||e)});1");ok(wait(lambda:H("window.__ai"),25)=='ok','حساب للفحص',H("window.__ai"))
+H("open_('chat')");time.sleep(4);SND="(t=>{const a=document.querySelector('main:not([hidden]) .cmp textarea');a.value=t;a.oninput();document.querySelector('main:not([hidden]) .cmp .snd:not(.recb)').click()})"
+H(SND+"('@سويفت شلونك')");ok(wait(lambda:H("!!document.querySelector('.m.bot .bub-ai:not(.typ)')"),25),'سويفت رد بالشات',(H("document.querySelector('.msgs').innerText"),H("JSON.stringify(BOT)"),ai.ctl()['mem'].get('day')));time.sleep(1);shot('06_ai')
+H("open_('ask')");time.sleep(1.5);H(SND+"('كيف اغير شكل الكيبورد')");ok(wait(lambda:H("!!document.querySelector('.askr')&&(S.json('askh',[]).pop()||{}).ai===1"),20),'«اسأل» جاوب من السيرفر',H("S.get('askh','')"));time.sleep(.8);shot('06_ask');fdb('DELETE','/bot');H("out();go('home');shut();BOT=null;S.del('bot')");time.sleep(1)
+# صفحة التطبيق تهدى لما تطلع منها وترجع عادي
+sh('input keyevent 3');time.sleep(3);sh('am start -n com.mykb/.Main');time.sleep(3);ok(H("new Promise(r=>{requestAnimationFrame(()=>r('ok'));setTimeout(()=>r('no'),3000)})")=='ok','التطبيق يرجع عادي بعد الخروج');ok(kbup(),'والكيبورد يرجع')
+# الكيبورد ما ينام بعد ما ينخفي ويرجع: كان يبقى معلّق لثواني
+AWAKE="new Promise(r=>{let n=0;const t=performance.now();(function f(){n++;if(performance.now()-t<500)requestAnimationFrame(f);else r(document.visibilityState+' '+n)})();setTimeout(()=>r('نايم '+document.visibilityState+' '+n),1500)})"
+ok(str(K(AWAKE)).startswith('visible'),'الكيبورد صاحي بعد زر الرئيسية',(K(AWAKE),sh('logcat -d -s SwiftType | tail -12')))
+H("open_('search')");time.sleep(1.2);tapjs("document.querySelector('main:not([hidden]) input')");time.sleep(1);ok(str(K(AWAKE)).startswith('visible'),'وبعد ما تنقل لخانة ثانية',(K(AWAKE),sh('logcat -d -s SwiftType | tail -12')))
+H("go('home');shut()");time.sleep(1);ok(kbup(),'والكيبورد يرجع');ok(str(K(AWAKE)).startswith('visible') and 'recover' not in sh('logcat -d -s SwiftType | tail -30'),'وصاحي',sh('logcat -d -s SwiftType | tail -12'))
 # خانة السطر الجديد فيها يرسل: الكيبورد يعرفها من أندرويد وما ينزّل سطر
 field('');ok(K("one===false"),'الخانة الكبيرة: أسطر',K('one'))
 H("open_('search')");time.sleep(1.5);tapjs("document.querySelector('main:not([hidden]) input')");time.sleep(2.5)

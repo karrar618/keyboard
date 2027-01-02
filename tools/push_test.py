@@ -7,6 +7,7 @@ sh('git fetch -q origin main; git checkout -q -f -B test-google origin/main; git
 for d in ['android','assets','tools']:
     shutil.rmtree(f'{R}/{d}',ignore_errors=True)
     shutil.copytree(f'{W}/{d}',f'{R}/{d}',ignore=shutil.ignore_patterns('key.p12','build','.gradle'))
+shutil.rmtree(f'{R}/ai',ignore_errors=True);shutil.copytree(f'{W}/ai',f'{R}/ai')
 for f in ['version.json','.gitignore','keyboard.html','home.html','index.html','firebase-rules.json']:
     if os.path.exists(f'{W}/{f}'):shutil.copy(f'{W}/{f}',R)
 b=open(f'{W}/.github/workflows/build.yml').read()
@@ -46,6 +47,7 @@ if mode=='e2e':
           cp firebase-rules.json t/rules.json
           (cd t && nohup firebase emulators:start --only auth,database --project swifttype-bd50e > fb.log 2>&1 &) ; sleep 25; tail -8 t/fb.log
           python3 t/rules_t.py || { tail -30 t/fb.log; tail -20 t/database-debug.log; exit 1; }
+          python3 t/ai_rules.py
           python3 t/rules_old.py
 '''
     if apis!='0':b+=f'''

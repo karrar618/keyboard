@@ -885,7 +885,7 @@ RGB متحرك	RGB bergerak
 اختياراتك	Pilihanmu
 اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.	Seret ikon ke mana saja. Yang di atas muncul di bilah, yang di bawah tetap di sini. Ketuk untuk membukanya.
 اسمح	Izinkan
-اضغط المايك وتكلم	Ketuk mikrofon lalu bicara
+اضغط المايك وتكلم	Ketuk mik dan bicara
 اضغط هنا، دقيقة وحدة	Ketuk di sini, cuma semenit
 اضغط ⋯ بالكيبورد واسحبها	Tekan ⋯ di keyboard lalu seret
 اكتب هنا وتنترجم	Ketik di sini untuk diterjemahkan
@@ -1247,3 +1247,130 @@ RGB متحرك	RGB bergerak
 عرض الخانة	Lebar kolom
 شات	Chat
 خانة عريضة	Kolom lebar
+وصلت حد الصور والصوت لليوم (40). جرّب بكرة	Batas foto dan suara hari ini tercapai (40). Coba besok
+حدّث قواعد Firebase أول	Perbarui aturan Firebase dulu
+رسالة صوتية. حدّث التطبيق حتى تسمعها	Pesan suara. Perbarui aplikasi untuk mendengarnya
+تحذف الرسالة؟	Hapus pesan ini?
+انحذفت	Dihapus
+امسح الصور والفيديو والصوت	Hapus foto, video, dan suara
+تمسح الصور والفيديو والصوت؟	Hapus foto, video, dan suara?
+رد على رسالة بعينها مع المطوّر	Balas pesan tertentu dari pengembang
+اسحب الرسالة على جنب	Geser pesan ke samping
+رسائل صوتية مع المطوّر	Pesan suara dengan pengembang
+زر إيموجي تحت	Tombol emoji di bawah
+يطلع جنب زر اللغة	Di samping tombol bahasa
+الإيموجي من زر اللغة	Emoji dari tombol bahasa
+اضغط مطوّل على زر اللغة ويفتح	Tekan lama tombol bahasa
+كيبورد أخف وأسرع	Keyboard lebih ringan dan cepat
+الكتابة أسلس، ويفتح أسرع	Mengetik lebih mulus, terbuka lebih cepat
+الإيموجي جنب زر اللغة	Emoji di samping tombol bahasa
+زر لحاله، أو بالضغط المطوّل على زر اللغة	Tombol sendiri atau tekan lama bahasa
+{n} تعب اليوم، يرجع بكرة	{n} lelah hari ini, kembali besok
+أرسله	Kirim
+أرسله لصاحبك. أول واحد يكتبه ينفتح له، وما يشتغل مع غيره.	Kirim ke temanmu. Terbuka untuk orang pertama yang memasukkannya saja.
+أسئلتك وأجوبتها تنمسح من جوالك.	Pertanyaan dan jawabanmu dihapus dari ponsel.
+أنت بس تقدر تغيّرها	Hanya kamu yang bisa mengubahnya
+إخفاء الكيبورد	Sembunyikan keyboard
+احذفه	Hapus
+ادخل لحسابك أول، حتى يبقى لك للأبد	Masuk dulu agar jadi milikmu selamanya
+اسأل سويفت	Tanya Swift
+اسأله عن التطبيق	Tanya soal aplikasi
+استخدم الكيبورد الأبيض	Pakai keyboard putih
+اسمه	Namanya
+اشتغل! ناده بالشات وجرّبه	Berhasil! Panggil di chat dan coba
+افتح SwiftType ← المظهر ← «عندك رمز خاص؟» واكتبه	Buka SwiftType → Tampilan → “Punya kode pribadi?” lalu masukkan
+افتحه	Buka
+اكتب @{n} بالشات، أو رد على أي رسالة له	Ketik @{n} di chat atau balas pesannya
+اكتب له كيف يتكلم، مثل: كلامك عراقي، وتحب ألعاب القتال، ومزحك خفيف.	Tulis cara bicaranya, mis. ramah, suka gim laga, bercanda ringan.
+اكتب وش تبي تسوي	Tulis yang ingin kamu lakukan
+اكتب، أو ناد @{n}	Ketik, atau panggil @{n}
+اكتبها بكلامك العادي، ولو تبي أرفق صورة للشاشة. أعلمك من وين وأفتحه لك.	Tulis dengan kata-katamu, boleh lampirkan tangkapan layar. Aku tunjukkan dan bukakan.
+الأجوبة من دليل التطبيق اللي بجوالك.	Jawaban dari panduan aplikasi di ponselmu.
+الأرقام: اضغط مطوّل على حروف الصف الأول	Angka: tekan lama huruf baris pertama
+الإيموجي: اضغط مطوّل على 123	Emoji: tekan lama 123
+الرمز	Kode
+الرمز جاهز	Kode siap
+الرموز	Kode
+الصق رابط السيرفر واضغط تشغيل. مرة وحدة بس.	Tempel tautan server lalu tekan Mulai. Sekali saja.
+الصورة تنرسل مع سؤالك	Gambar dikirim bersama pertanyaanmu
+الكيبورد الأبيض	Keyboard putih
+الكيبورد الأبيض شغّال	Keyboard putih aktif
+المايك: اضغط مطوّل على المسافة	Mikrofon: tekan lama spasi
+الناس تناديه بهذا الاسم بالشات.	Orang memanggilnya dengan nama ini di chat.
+انفتح عند {n}	Dibuka oleh {n}
+انفتح! صار كيبوردك من الحين	Terbuka! Sekarang ini keyboardmu
+تبديل اللغة: من آخر الشريط اللي فوق، أو اسحب على المسافة	Ganti bahasa: ujung bilah atas, atau geser spasi
+تحذف الرمز؟	Hapus kode?
+تحكم المالك	Kontrol pemilik
+تسحب الكيبورد منه؟	Ambil kembali keyboardnya?
+تغيّرت صورته	Fotonya diganti
+تمسح المحادثة؟	Hapus percakapan?
+جرّب كلمة ثانية، أو خلّ سويفت يعلّمك	Coba kata lain, atau biar Swift yang tunjukkan
+جواب جاهز من دليل التطبيق	Jawaban siap dari panduan
+دليلك بالتطبيق	Pemandumu di aplikasi
+ذكاء اصطناعي	Kecerdasan buatan
+ذكاء اصطناعي. نادني باسمي أو رد على رسالتي وأسولف معك	Aku AI. Panggil namaku atau balas pesanku, kita ngobrol
+رابط السيرفر	Tautan server
+رجعت	Dikembalikan
+رجّع صورته الأصلية	Kembalikan foto aslinya
+رد {n} بالشات، وجاوب {m} سؤال عن التطبيق	{n} balasan chat, {m} pertanyaan aplikasi
+رمز الكيبورد الخاص: {c}	Kode keyboard pribadi: {c}
+سطر يطلع بصفحته.	Satu baris di halamannya.
+سولف معه بالشات	Ngobrol di chat
+سولفت معه كثير اليوم، كمّلوا بكرة	Kalian banyak ngobrol hari ini, lanjut besok
+سويفت	Swift
+سويفت ذكاء اصطناعي وممكن يغلط. سؤالك وصورتك يروحون للسيرفر حتى يجاوبك وما ينحفظون، فلا ترسل شي خاص.	Swift adalah AI dan bisa salah. Pertanyaan dan gambarmu dikirim ke server untuk dijawab dan tidak disimpan, jangan kirim hal pribadi.
+سوّي رمز جديد	Buat kode baru
+شخصيته	Kepribadiannya
+شغّال الحين	Sedang aktif
+شغّال بالشات	Aktif di chat
+شغّل سويفت	Nyalakan Swift
+شلنا صف الأرقام حتى تكبر الأزرار، وتقدر ترجعه بأي وقت	Baris angka dihapus agar tombol lebih besar, bisa dikembalikan kapan saja
+شوف الصورة وساعدني	Lihat gambarnya dan bantu aku
+طفّه وما يرد على أحد	Matikan dan ia tak membalas siapa pun
+طفّه ويرجع شكلك القديم مثل ما كان	Matikan dan tampilan lamamu kembali
+عندك رمز خاص؟	Punya kode pribadi?
+غيّر صورته	Ganti fotonya
+كل رمز يشتغل لشخص واحد بس.	Setiap kode hanya untuk satu orang.
+كيف تبيه يتكلم	Cara dia bicara
+كيف يشتغل	Cara kerjanya
+لا تكتب له رقمك أو كلمة سرك، الشات يشوفه الكل	Jangan tulis nomor atau sandimu, semua melihat chat
+لسه محد استخدمه	Belum dipakai
+ما تعرف كيف تسوي شي؟ اكتبه ويعلّمك	Tak tahu caranya? Tulis saja, dia tunjukkan
+ما عرفت قصدك بالضبط. اكتبها بكلمات ثانية، أو راسل خيال ويرد عليك.	Aku kurang paham. Coba kata lain, atau kirim pesan ke Khayal.
+ما قدرت أفتح الصورة الحين، فجاوبتك على كلامك بس.	Gambar belum bisa dibuka, jadi aku jawab teksmu saja.
+ما يشتغل بعدها مع أحد.	Setelah itu tak berlaku untuk siapa pun.
+مسح المحادثة	Hapus percakapan
+مو هذا؟ اسأل سويفت	Bukan ini? Tanya Swift
+نبذته	Bionya
+نسخة خاصة فيك	Versi pribadi khusus untukmu
+هذا أقرب شي للي تبيه:	Ini yang paling mendekati:
+هذا الحد المجاني لليوم. لو خلص يرتاح ويرجع بكرة لحاله.	Ini batas gratis hari ini. Kalau habis, ia istirahat dan kembali besok.
+هذا الكيبورد ينفتح برمز يرسله لك خيال. الرمز لشخص واحد، وبعد ما تفتحه يبقى لك دايم.	Keyboard ini dibuka dengan kode dari Khayal. Satu kode satu orang, dan setelah dibuka jadi milikmu.
+هذي الاختيارات تبان لما تطفيه. اضغط هنا	Pilihan ini terlihat saat dimatikan. Ketuk di sini
+هلا والله! قل لي وش تبي تسوي بالتطبيق وأعلمك من وين.	Halo! Bilang mau apa di aplikasi, nanti kutunjukkan tempatnya.
+وش تبي تسوي؟	Mau melakukan apa?
+يبدأ يسولف بالشات العام قريباً	Segera hadir di chat umum
+يجاوب بلهجتك، وممكن يغلط أحياناً	Menjawab dalam bahasamu dan kadang bisa salah
+يكتب...	Mengetik...
+ينشال من عنده أول ما يفتح التطبيق.	Dihapus saat ia membuka aplikasi.
+الرمز غلط، أو استخدمه شخص قبلك	Kode salah atau sudah dipakai orang lain
+الرابط مو صحيح. لازم يبدأ بـ https ويخلص بـ workers.dev	Tautan salah. Harus diawali https dan diakhiri workers.dev
+ما وصلنا لسيرفر الذكاء الاصطناعي، جرّب بعد شوي	Server AI tak terjangkau, coba sebentar lagi
+الأرقام على الحروف	Angka di huruf
+اضغط مطوّل على الحرف ويصير رقم، مثل ض يصير 1	Tekan lama huruf jadi angka, mis. Q jadi 1
+كيبورد خاص	Keyboard pribadi
+كيف أغيّر شكل الكيبورد؟	Bagaimana mengubah tampilan keyboard?
+الكلام يطلع مقلوب باللعبة	Teks terbalik di dalam gim
+كيف أترجم وأنا أكتب؟	Bagaimana menerjemahkan sambil mengetik?
+وين ألقى اللي نسخته؟	Di mana yang sudah kusalin?
+سويفت: ذكاء اصطناعي بالشات	Swift: AI di chat
+ناده باسمه أو رد على رسالته ويسولف معك	Panggil atau balas pesannya, dia akan ngobrol
+اسأل عن أي شي بالتطبيق	Tanya apa saja soal aplikasi
+اكتب وش تبي أو أرسل صورة، ويوديك لمكانه	Tulis atau kirim gambar, kamu diantar ke tempatnya
+حافظة أرتب	Papan klip lebih rapi
+القصير بطاقته صغيرة، والطويل يبان أكثره	Teks pendek kartu kecil, teks panjang tampil lebih banyak
+لما أحد يناديه بالشات، رسالته وآخر الكلام بالشات العام يروحون لخادم على Cloudflare حتى يفهم السالفة ويرد. وسؤالك وصورتك بصفحة «اسأل سويفت» نفس الشي. ما نحفظهم هناك، واللي تكتبه بالكيبورد ما يوصله.	Saat seseorang memanggilnya di chat, pesannya dan pesan terakhir di chat umum dikirim ke server di Cloudflare agar ia paham obrolannya dan membalas. Begitu juga pertanyaan dan gambarmu di “Tanya Swift”. Kami tidak menyimpannya di sana, dan yang kamu ketik di keyboard tidak pernah sampai kepadanya.
+لو غيّرت السيرفر، الصق الرابط الجديد.	Jika ganti server, tempel tautan baru.
+الكتابة أسلس، وما عاد يفتح وهو معلّق	Mengetik lebih lancar dan tidak macet lagi saat dibuka
+المالك	Pemilik

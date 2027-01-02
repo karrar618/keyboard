@@ -38,6 +38,8 @@ import android.view.inputmethod.InputContentInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebMessage;
+import android.webkit.WebMessagePort;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
@@ -157,6 +159,28 @@ public class Kb extends InputMethodService {
     if (p != null) p.removeView(w);
     box.addView(w, 0, new FrameLayout.LayoutParams(-1, px(lastDp[side()])));
   }
+  /**
+   * أندرويد يبلّغ الصفحة إنها انخفت لما ينزل الكيبورد، وأحياناً ما يبلّغها إنها رجعت (زر الرئيسية ثم رجوع، أو إخفاء وإظهار سريع).
+   * فتبقى نايمة وما ترسم شي، والكيبورد يبان معلّق لثواني والضغطات ما تنكتب. نبلّغها بأنفسنا كل فتحة.
+   */
+  private void wake() {
+    if (w == null) return;
+    w.onResume();
+    w.setVisibility(View.VISIBLE);
+    w.dispatchWindowVisibilityChanged(View.VISIBLE);
+  }
+  /** لسه نايمة بعد التبليغ؟ نفصلها ونركّبها من جديد على طول، بدون ما ننتظر الفحص البطيء */
+  private void nudge(int id) {
+    WebView v = w;
+    if (v == null || !loaded || drawn || id != ping || !opened) return;
+    v.evaluateJavascript("document.visibilityState", r -> {
+      if (id != ping || !opened || drawn || v != w || r == null || !r.contains("hidden")) return;
+      Log.i("SwiftType", "asleep " + id);
+      attach();
+      wake();
+      v.invalidate();
+    });
+  }
   private void cover(String text) {
     if (cover == null) return;
     if (text != null) { cover.setText(text); hideStill(false); }
@@ -185,7 +209,7 @@ public class Kb extends InputMethodService {
     w.addJavascriptInterface(this, "Android");
     w.setWebViewClient(new WebViewClient() {
       @Override public void onPageFinished(WebView v, String u) {
-        if (v == w && !loaded) { loaded = true; if (opened) open(false); }
+        if (v == w && !loaded) { loaded = true; pipe(); if (opened) open(false); }
       }
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
         if (v == w) {
@@ -203,7 +227,41 @@ public class Kb extends InputMethodService {
     attach();
     w.loadUrl("file:///android_asset/keyboard.html");
   }
+  /** أوامر الكتابة توصل رسائل بالترتيب. الطريقة الثانية (JavascriptInterface) توقف الصفحة لين نرد، وهذا كان يثقل الكتابة */
+  private WebMessagePort port;
+  private void pipe() {
+    try {
+      WebMessagePort[] c = w.createWebMessageChannel();
+      port = c[0];
+      port.setWebMessageCallback(new WebMessagePort.WebMessageCallback() {
+        @Override public void onMessage(WebMessagePort p, WebMessage m) { if (p == port && m != null) run(m.getData()); }
+      }, main);
+      w.postWebMessage(new WebMessage("port", new WebMessagePort[]{c[1]}), Uri.EMPTY);
+    } catch (Throwable e) { port = null; }
+  }
+  private void run(String s) {
+    try {
+      JSONArray a = new JSONArray(s);
+      switch (a.getString(0)) {
+        case "compose": compose(a.getString(1)); break;
+        case "commit": commit(a.getString(1)); break;
+        case "finish": finish(); break;
+        case "recompose": recompose(a.getInt(1), a.getString(2)); break;
+        case "del": del(); break;
+        case "send": send(); break;
+        case "cursor": cursor(a.getInt(1), a.getInt(2)); break;
+        case "edit": edit(a.getString(1)); break;
+        case "picker": picker(); break;
+        case "hide": hide(); break;
+        case "openApp": openApp(a.getString(1)); break;
+        case "shotPaste": shotPaste(a.getString(1)); break;
+      }
+    } catch (JSONException e) { }
+  }
+  /** لو إحنا أصلاً بالخيط الرئيسي ننفذ على طول */
+  private void ui(Runnable r) { if (Looper.myLooper() == Looper.getMainLooper()) r.run(); else main.post(r); }
   private void drop() {
+    if (port != null) { try { port.close(); } catch (Throwable e) { } port = null; }
     ping++;
     WebView v = w;
     w = null;
@@ -220,23 +278,40 @@ public class Kb extends InputMethodService {
     if (w != null) watch(++ping, 6000);
   }
   private boolean extra;
-  /** الرسم بدون كرت الشاشة ينحفظ لهذي النسخة فقط، ومع كل تحديث نجرّب الطبيعي من جديد */
-  private boolean soft() { return prefs().getInt("softV", 0) == BuildConfig.VERSION_CODE; }
+  /** الرسم بدون كرت الشاشة أثقل بكثير، فما يشتغل إلا لو شفنا سواد فعلي، وبعد يوم نجرّب الطبيعي من جديد */
+  private boolean soft() { return prefs().getInt("softV", 0) == BuildConfig.VERSION_CODE && System.currentTimeMillis() - prefs().getLong("softT", 0) < 86_400_000L; }
   // الإصلاح بالتدريج: إنعاش، ثم بناء من جديد، ثم رسم بدون كرت الشاشة (الألعاب أحياناً تعطله). لو شفنا السواد بعيوننا نختصر الطريق
   private void recover(boolean black) {
     tries++;
+    alive = 0;
     Log.i("SwiftType", "recover " + tries + (black ? " black" : " slow"));
     if (tries == 1 && w != null && loaded) {
       w.onPause();
       attach();
-      w.onResume();
+      wake();
       drawn = false;
       w.invalidate();
       open(true);
     } else if (tries <= 4) {
-      if (tries == (black ? 2 : 3)) prefs().edit().putInt("softV", BuildConfig.VERSION_CODE).apply();
+      if (black && tries >= 2) prefs().edit().putInt("softV", BuildConfig.VERSION_CODE).putLong("softT", System.currentTimeMillis()).apply();
       rebuild();
     } else { drop(); cover(tapText()); }
+  }
+  /** كم مرة ردت الصفحة وهي متأخرة بالرسم: يعني الجوال مشغول (لعبة ثقيلة)، مو خربانة */
+  private int alive;
+  private void check(int id) {
+    WebView v = w;
+    if (v == null || !loaded || alive >= 4) { recover(false); return; }
+    boolean[] ok = {false};
+    v.evaluateJavascript("document.visibilityState", r -> {
+      if (ok[0] || id != ping || !opened) return;
+      ok[0] = true;
+      alive++;
+      if (r != null && r.contains("hidden")) { attach(); wake(); }
+      v.invalidate();
+      watch(id, 3000);
+    });
+    main.postDelayed(() -> { if (!ok[0] && id == ping && opened) { ok[0] = true; recover(false); } }, 2500);
   }
   private void watch(int id, int ms) {
     long t = SystemClock.uptimeMillis();
@@ -245,14 +320,16 @@ public class Kb extends InputMethodService {
       // الجوال كله كان مشغول: نعطي الصفحة وقتها كامل قبل ما نحكم عليها
       if (SystemClock.uptimeMillis() - t > ms + 350) watch(id, ms);
       else if (tries == 1 && loaded && !extra) { extra = true; watch(id, 2500); } // بطيئة بس عايشة: فرصة ثانية قبل ما نبنيها
-      else recover(false);
+      else check(id);
     }, ms);
   }
   // الصفحة تنادي هذا بعد ما ترسم فعلاً، وبعدها نتأكد من لون الشاشة نفسها
   @JavascriptInterface public void painted(int id) {
     main.post(() -> {
+      Log.i("SwiftType", "painted " + id + (id == ping && opened ? "" : " late, now " + ping));
       if (id != ping || !opened) return;
       int k = ++ping;
+      alive = 0;
       drawn = true;
       cover(null);
       main.postDelayed(() -> { if (ping == k) hideStill(true); }, 60);
@@ -273,9 +350,10 @@ public class Kb extends InputMethodService {
         int first = b.getPixel(0, 0), diff = 0;
         for (int x = 0; x < 60; x++) for (int q = 0; q < 40; q++) {
           int c = b.getPixel(x, q);
-          if (Math.abs(Color.red(c) - Color.red(first)) + Math.abs(Color.green(c) - Color.green(first)) + Math.abs(Color.blue(c) - Color.blue(first)) > 24) diff++;
+          // سمات غامقة بأزرار شفافة فرقها بسيط، وكانت تنحسب «سواد» فينبني الكيبورد من جديد وهو سليم
+          if (Math.abs(Color.red(c) - Color.red(first)) + Math.abs(Color.green(c) - Color.green(first)) + Math.abs(Color.blue(c) - Color.blue(first)) > 9) diff++;
         }
-        if (diff > 8) { tries = 0; needLook = false; }
+        if (diff > 3) { tries = 0; needLook = false; }
         else if (n < 2) main.postDelayed(() -> look(id, 2), 250);
         else recover(true);
       }, main);
@@ -314,6 +392,7 @@ public class Kb extends InputMethodService {
   private void hideStill(boolean type) {
     if (still == null || still.getVisibility() != View.VISIBLE) return;
     still.setVisibility(View.GONE);
+    Log.i("SwiftType", "still hidden");
     if (type) for (int n = 0; n < taps.size(); n++) { float[] t = taps.get(n); main.postDelayed(() -> poke(t[0], t[1]), 20 + n * 35L); }
     if (type && !taps.isEmpty()) Log.i("SwiftType", "still taps " + taps.size());
     taps.clear();
@@ -394,13 +473,15 @@ public class Kb extends InputMethodService {
   private void open(boolean keep) {
     if (w == null) { rebuild(); return; }
     int id = ++ping;
+    Log.i("SwiftType", "open " + id + (loaded ? "" : " loading") + (drawn ? "" : " undrawn") + (keep ? " keep" : "") + (again ? " re" : ""));
     if (keep) needLook = true;
     if (!loaded) showStill();
     // الصورة والغطاء بس للصفحة اللي لسه ما انرسمت. لو غطينا كيبورد شغال، يضغط وما يبان شي وبعدين تنكتب كلها مرة وحدة
     main.postDelayed(() -> { if (id == ping && opened && !drawn && !showStill()) cover(waitText()); }, 600);
     if (!loaded) { watch(id, 6000); return; }
-    w.onResume();
-    w.setVisibility(View.VISIBLE);
+    wake();
+    main.postDelayed(() -> nudge(id), 200);
+    main.postDelayed(() -> nudge(id), 500);
     EditorInfo i = getCurrentInputEditorInfo();
     String pkg = i == null || i.packageName == null ? "" : i.packageName, kind = "";
     int act = 0;
@@ -434,6 +515,7 @@ public class Kb extends InputMethodService {
 
   @Override public void onFinishInputView(boolean f) {
     super.onFinishInputView(f);
+    Log.i("SwiftType", "finish");
     opened = false;
     ping++;
     mic.stop();
@@ -442,8 +524,13 @@ public class Kb extends InputMethodService {
     taps.clear();
     cover(null);
   }
+  @Override public void onWindowShown() {
+    super.onWindowShown();
+    if (opened) wake();
+  }
   @Override public void onWindowHidden() {
     super.onWindowHidden();
+    Log.i("SwiftType", "window hidden");
     needLook = true;
     drawn = false;
   }
@@ -508,9 +595,9 @@ public class Kb extends InputMethodService {
     });
   }
   private void with(java.util.function.Consumer<InputConnection> f) {
-    main.post(() -> { InputConnection c = getCurrentInputConnection(); if (c != null) f.accept(c); });
+    ui(() -> { InputConnection c = getCurrentInputConnection(); if (c != null) f.accept(c); });
   }
-  @JavascriptInterface public void del() { main.post(() -> sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)); }
+  @JavascriptInterface public void del() { ui(() -> sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)); }
   @JavascriptInterface public void compose(String s) { with(c -> c.setComposingText(s, 1)); }
   @JavascriptInterface public void commit(String s) { with(c -> c.commitText(s, 1)); }
   @JavascriptInterface public void finish() { with(InputConnection::finishComposingText); }
@@ -531,7 +618,7 @@ public class Kb extends InputMethodService {
   }
   /** تحريك المؤشر: خطوات يمين/يسار وفوق/تحت. */
   @JavascriptInterface public void cursor(int dx, int dy) {
-    main.post(() -> {
+    ui(() -> {
       for (int k = 0; k < Math.min(30, Math.abs(dx)); k++) sendDownUpKeyEvents(dx < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
       for (int k = 0; k < Math.min(10, Math.abs(dy)); k++) sendDownUpKeyEvents(dy < 0 ? KeyEvent.KEYCODE_DPAD_UP : KeyEvent.KEYCODE_DPAD_DOWN);
     });
@@ -569,6 +656,7 @@ public class Kb extends InputMethodService {
       try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://translate.google.com")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
     });
   }
+  @JavascriptInterface public void hide() { ui(() -> requestHideSelf(0)); }
   @JavascriptInterface public void openApp(String page) {
     main.post(() -> {
       requestHideSelf(0);

@@ -6,7 +6,7 @@ sh('logcat -c');sh('settings put secure show_ime_with_hard_keyboard 1')
 sh('am start -n com.mykb/.Main');ok(wait(lambda:H("typeof begin==='function'&&!!FULL"),60),'التطبيق يفتح',pages())
 H("[...document.querySelectorAll('.full .btn')].pop().click()");ok(wait(lambda:H("document.querySelectorAll('.full .step').length===2")),'خطوات التشغيل')
 ime();sh('am start -n com.mykb/.Main');ok(wait(lambda:H("App.state()===2&&now().name==='auth'"),25),'مفعّل')
-H("S.set('skip','1');S.set('seenV','3.1.1');goBack()");time.sleep(1.5);ok(wait(lambda:H("now().name==='home'"),10),'الرئيسية');H("shut()")
+H("S.set('skip','1');S.set('seenV','3.2');goBack()");time.sleep(1.5);ok(wait(lambda:H("now().name==='home'"),10),'الرئيسية');H("shut()")
 tapjs("document.querySelector('main:not([hidden]) textarea')");ok(wait(lambda:K("keys.length>30&&!root.classList.contains('off')"),30),'الكيبورد طلع');time.sleep(3)
 ps=pages();print('PAGES',[(p['url'][-40:],p['id'][:6],p.get('description','')[:160]) for p in ps])
 kb=[p for p in ps if 'keyboard.html' in p['url']]

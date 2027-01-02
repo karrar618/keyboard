@@ -2,14 +2,14 @@
 import json,sys,os
 from kbt import *
 from fakefb import FB,serve as fbserve
-SRC=open(R+'/home.html',encoding='utf-8').read().replace("const FB={key:'',url:'',g:''}","const FB={key:'k',url:'https://fake-default-rtdb.europe-west1.firebasedatabase.app',g:'g'}")
-assert "key:'k'" in SRC
+SRC=open(R+'/home.html',encoding='utf-8').read().replace("const FB={key:'',url:'',g:''}","const FB={key:'kTestKeyTestKeyTestKey0',url:'https://fake-default-rtdb.europe-west1.firebasedatabase.app',g:'g'}")
+assert "key:'kTest" in SRC
 open(R+'/try/home_t.html','w',encoding='utf-8').write(SRC)
 class Phone:
-    def __init__(s,b,fb,port,w=390,h=844,scale=2,ls=None,st=None,reduced=True):
+    def __init__(s,b,fb,port,w=390,h=844,scale=2,ls=None,st=None,reduced=True,ai=None):
         s.c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=scale,has_touch=True,is_mobile=True,reduced_motion='reduce' if reduced else 'no-preference');s.p=s.c.new_page();s.errs=[]
         s.p.on('pageerror',lambda e:s.errs.append(str(e)+'\n'+(e.stack or '')[:700]));s.p.on('console',lambda m:m.type in('error','warning') and s.errs.append(m.text))
-        s.p.add_init_script(f'window.FBPORT={port};');s.p.add_init_script(path=R+'/t/app.js')
+        s.p.add_init_script(f'window.FBPORT={port};window.AIPORT={ai.port if ai else 0};');s.p.add_init_script(path=R+'/t/app.js')
         if st:s.p.add_init_script('Object.assign(window.__app,'+json.dumps(st)+')')
         s.p.goto(f'http://127.0.0.1:{PORT}/icon.png')
         base={'ui':'ar','ob':'x','skip':'1','seenV':json.load(open(R+'/version.json'))['v']};base.update(ls or {})

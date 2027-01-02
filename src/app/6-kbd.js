@@ -2,6 +2,8 @@
 const lname=g=>g==='ar'?'العربية':L[g][0];
 const TTL=[[60,'دقيقة'],[120,'دقيقتين'],[300,'5 دقايق'],[0,'ما تختفي']],ttlName=()=>T((TTL.find(x=>x[0]===+S.get('chipT',120))||TTL[1])[1]);
 const shotName=()=>({on:T('شغّال'),off:T('طافي'),ask:T('طافي'),part:T('ناقص إذن')})[App.shotsState()]||'';
+/* الأرقام على الحروف تغني عن صف الأرقام: نشيله حتى يكبر الكيبورد، ونرجعه لو طفاها */
+function setNk(v){if(v&&S.on('num')){S.set('num','0');S.set('numA','1');toast(T('شلنا صف الأرقام حتى تكبر الأزرار، وتقدر ترجعه بأي وقت'),4200)}else if(!v&&S.get('numA','')==='1'){S.set('num','1');S.del('numA')}else return;const e=now();if(e&&e.show)e.show()}
 const GROUPS=()=>[
 ['الأداء',[
   ['bolt','وضع الجوال الضعيف','يطفي الحركات والإضاءة حتى يخف التطبيق والكيبورد',{k:'lite',d:WEAK?'1':'0',then:setLite}]]],
@@ -35,6 +37,9 @@ const GROUPS=()=>[
 ['الحجم والضغط',[
   ['size','حجم الكيبورد','الطول والعرض واليد الواحدة',{go:'size'}],
   ['num','صف الأرقام','طفّه وتكسب مساحة',{k:'num'}],
+  ['abc','الأرقام على الحروف','اضغط مطوّل على الحرف ويصير رقم، مثل ض يصير 1',{k:'nk',d:'0',then:setNk}],
+  ['emoji','زر إيموجي تحت','يطلع جنب زر اللغة',{k:'emk',d:'0'}],
+  ['globe','الإيموجي من زر اللغة','اضغط مطوّل على زر اللغة ويفتح',{k:'emg',d:'0'}],
   ['sound','الصوت والهزاز','ثمان أصوات وثلاث قوى',{go:'press'}],
   ['up','تكبير الحرف عند الضغط','يطلع الحرف فوق إصبعك',{k:'tip'}]]],
 ['أدوات',[
@@ -51,14 +56,15 @@ const ACT={pick:()=>App.pick(),wrapN:()=>pickOne(T('طول السطر'),T('غي�
   ttl:()=>sheet(h('h2',T('تختفي بعد')),h('p.lead',T('آخر شي نسخته يطلع فوق الأزرار، ويروح لحاله لو ما لصقته. يبقى موجود في الحافظة.')),list(TTL.map(([v,n])=>{const on=+S.get('chipT',120)===v;return row({t:T(n),x:on?ic('done','red'):h('span'),go:()=>{S.set('chipT',v);shut();now().show()}})})))};
 const setRow=([i,t,s,o])=>o.k?keyTog(o.k,{i,t:T(t),s:T(s),then:o.then},o.d||'1'):row({i,t:T(t),s:T(s),v:o.v,go:()=>o.f?ACT[o.f]():open_(o.go)});
 /* ===== البحث: كل شي بالتطبيق، بالاسم أو بكلمات ثانية يدور فيها الناس ===== */
-const ALSO={'الترجمة':'ترجم translate translation','المايك':'ميكروفون تسجيل صوتي voice mic','إيموجي مع الكلمة':'ايموجي سمايل وجوه ضحك emoji','لغات الكيبورد':'لغه لغات language','حجم الكيبورد':'ارتفاع عرض طول يد size height','الصوت والهزاز':'اهتزاز رجه vibration sound','تصحيح العربي للألعاب':'مقلوب مقطع العاب لعبه game','رتّب الأسطر الطويلة':'سطر اسطر line','قلب اتجاه الكلام':'مقلوب معكوس reverse','السكرين شوت بالحافظة':'لقطه شاشه screenshot','آخر نسخة فوق الأزرار':'حافظه نسخ لصق clipboard paste','وضع الجوال الضعيف':'ثقيل يعلق بطيء لاق تهنيق lag slow lite','وضع التخفي':'خصوصيه سري incognito','نسخة احتياطية':'نقل حفظ backup','زخرفة الأسماء':'زخرفه اسم decor','اختبار السرعة':'سرعه speed wpm','قاموسي':'كلمات dictionary'};
+const ALSO={'الترجمة':'ترجم translate translation','المايك':'ميكروفون تسجيل صوتي voice mic','إيموجي مع الكلمة':'ايموجي سمايل وجوه ضحك emoji','لغات الكيبورد':'لغه لغات language','حجم الكيبورد':'ارتفاع عرض طول يد size height','الصوت والهزاز':'اهتزاز رجه vibration sound','تصحيح العربي للألعاب':'مقلوب مقطع العاب لعبه game','رتّب الأسطر الطويلة':'سطر اسطر line','قلب اتجاه الكلام':'مقلوب معكوس reverse','السكرين شوت بالحافظة':'لقطه شاشه screenshot','آخر نسخة فوق الأزرار':'حافظه نسخ لصق clipboard paste','وضع الجوال الضعيف':'ثقيل يعلق بطيء لاق تهنيق lag slow lite','وضع التخفي':'خصوصيه سري incognito','نسخة احتياطية':'نقل حفظ backup','زخرفة الأسماء':'زخرفه اسم decor','اختبار السرعة':'سرعه speed wpm','الأرقام على الحروف':'رقم ارقام ضغطه مطوله number long press','صف الأرقام':'رقم ارقام number row','قاموسي':'كلمات dictionary'};
 /* وين تأشر: بعد ما تنفتح الصفحة نوصل للسطر المطلوب ونحدده */
 function spot(t){setTimeout(()=>{const e=now(),w=T(t),x=e&&[...e.m.querySelectorAll('b,h2,span')].find(b=>b.textContent===w);if(!x)return;const r=x.closest('.row,.set,button,label')||x;r.scrollIntoView({block:'center'});r.classList.add('spot');setTimeout(()=>r.classList.remove('spot'),2400)},450)}
-const look_=t=>()=>{lookTab=t;go('look')},at_=(p,t)=>()=>{PAGE[p].sub?open_(p):go(p);if(t)spot(t)},mine_=p=>()=>open_(ME?p:'auth');
+/* من «اسأل» تنفتح المظهر فوق المحادثة، وزر الرجوع يرجعه لها */
+const look_=t=>()=>{lookTab=t;if(now()&&now().name==='ask')open_('lookin');else go('look')},at_=(p,t)=>()=>{PAGE[p].sub?open_(p):go(p);if(t)spot(t)},mine_=p=>()=>open_(ME?p:'auth');
 const FEATS=()=>[
   ['theme','سمات','ثيم سمه الوان theme themes',look_('th')],['theme','لون الكيبورد','لون الوان color colour',look_('col')],
   ['light','الإضاءة','rgb اضاءه لايت حركه light',look_('fx')],['kbd','شكل الأزرار','مفاتيح حواف حجم الاحرف keys',look_('key')],
-  ['text','خط الأزرار','خط فونت font',look_('font')],['img','صورة الخلفية','خلفيه صوره wallpaper background',look_('bg')],
+  ['key','كيبورد خاص','رمز باسورد ابيض خاص code white private',()=>open_('vip')],['text','خط الأزرار','خط فونت font',look_('font')],['img','صورة الخلفية','خلفيه صوره wallpaper background',look_('bg')],
   ['share','مشاركة السمة','ارسل ثيم share',look_('th')],
   ['sound','مستوى الصوت','صوت اصوات sound volume',at_('press','مستوى الصوت')],['vib','الهزاز','هزاز اهتزاز رجه قوه vibration',at_('press','الهزاز')],
   ['abc','ترتيب الأحرف العربية','حروف كيبورد عربي arabic layout',at_('langs','ترتيب الأحرف العربية')],
@@ -72,7 +78,7 @@ const FEATS=()=>[
   ['people','المتابعين','متابعه يتابع تابع followers follow',()=>ME&&ME.u?open_('fol',{u:ME.uid,k:'fr'}):open_(ME?'name':'auth')],
   ['crown','المطوّر','خيال كرار صاحب التطبيق developer owner',()=>open_('maker')],
   isOwner()?['people','المستخدمين','متصل متصلين عدد users online',()=>open_('crowd')]:['talk','مراسلة المطوّر','تواصل اقتراح دعم support contact',()=>open_('talk')],
-  ['bug','عندك مشكلة؟','خلل تعليق مشكله bug',()=>problem()],
+  ['bulb','اسأل سويفت','مساعده ذكاء اصطناعي ai سؤال استفسار كيف تعليم شرح help',()=>open_('ask')],['bug','عندك مشكلة؟','خلل تعليق مشكله bug',()=>problem()],
   ['lock','كلمة السر','باسورد رمز password',mine_('password')],['mail','الإيميل','ايميل بريد email',mine_('email')],
   ['bell','الإشعارات','اشعارات تنبيه notifications',ME?at_('settings',isOwner()?'إشعار بالرسائل الجديدة':'إشعار لما يرد المطوّر'):()=>open_('auth')],
   ...(ME?[['back_','تسجيل الخروج','خروج logout sign out',at_('settings','تسجيل الخروج')],['user','حذف حسابي','مسح الغاء حساب delete account',at_('settings','حذف حسابي')],
@@ -87,18 +93,18 @@ function findList(f){const words=f.split(/\s+/),out=[],seen=new Set();
   for(const x of GROUPS().flatMap(([,l])=>l)){const s=score(x[1],T(x[2])+' '+x[2]+' '+(ALSO[x[1]]||''));if(s){seen.add(x[1]);out.push([s,()=>setRow(x)])}}
   for(const [i,t,k,go_] of FEATS()){if(seen.has(t))continue;const s=score(t,k);if(s)out.push([s,()=>row({i,t:T(t),go:go_})])}
   return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]())}
-const noFind=()=>empty('search',T('ما لقيت هذا الإعداد'),T('جرّب كلمة ثانية، مثل: صوت، حجم، لغة'));
+const noFind=q=>empty('search',T('ما لقيت هذا الإعداد'),T('جرّب كلمة ثانية، أو خلّ سويفت يعلّمك'),btn(T('اسأل سويفت'),()=>open_('ask',q&&q.trim()?{q:q.trim()}:null),'s','bulb'));
 PAGE.search={sub:1,t:'بحث',r(m){const q=h('input.in',{type:'search',placeholder:T('دور على أي ميزة'),'aria-label':T('بحث'),dir:'auto'}),box=h('div',{style:'margin-top:14px'});
   m.append(h('div.srch',ic('search'),q),box);
   const draw=()=>{clear(box);const f=nrm(q.value.trim());
-    if(!f)return box.append(h('div.chips',['الترجمة','المايك','سمات','حجم الكيبورد','مستوى الصوت','المتابعين','الشات العام'].map(x=>h('button.ch',{onclick:()=>{q.value=T(x);draw()}},T(x)))));
-    const l=findList(f);box.append(l.length?list(l):noFind())};
+    if(!f)return box.append(list(askRow()),h('div.chips',{style:'margin-top:14px'},['الترجمة','المايك','سمات','حجم الكيبورد','مستوى الصوت','المتابعين','الشات العام'].map(x=>h('button.ch',{onclick:()=>{q.value=T(x);draw()}},T(x)))));
+    const l=findList(f);box.append(l.length?list(l):noFind(q.value),l.length?h('button.lk.q',{style:'margin-top:16px',onclick:()=>open_('ask',{q:q.value.trim()})},T('مو هذا؟ اسأل سويفت')):'')};
   q.oninput=draw;return {show(first){draw();if(first)setTimeout(()=>{if(!q.value)q.focus()},300)}}}};
 PAGE.kbd={r(m){const q=h('input.in',{type:'search',placeholder:T('دور على أي إعداد'),'aria-label':T('بحث'),dir:'auto'}),box=h('div');
   m.append(h('div.hd',h('h1',T('الكيبورد')),cap('kbd',52)),h('div.srch',ic('search'),q),box);
   const draw=()=>{clear(box);const f=nrm(q.value.trim());const G=GROUPS();
     if(!f)return G.forEach(([t,l])=>box.append(h('h2',cap(GCAP[t]||'kbd',36),T(t)),list(l.map(setRow))));
-    const l=findList(f);box.append(h('div',{style:'height:14px'}),l.length?list(l):noFind())};
+    const l=findList(f);box.append(h('div',{style:'height:14px'}),l.length?list(l):noFind(q.value))};
   q.oninput=draw;return {show:draw}}};
 
 /* ===== الترجمة والمايك ===== */
@@ -194,7 +200,7 @@ PAGE.decor={sub:1,t:'زخرفة الأسماء',r(m){const f=field({ph:T('اكت
   const draw=()=>{clear(box).append(list(decorate(f.i.value.trim()||(UI==='ar'?'خيال':'Shadow')).map(x=>h('div.row.ni',{style:'padding-block:5px'},h('span.tx',{dir:'auto',style:'font:19px/1.6 Roboto,sans-serif'},x),h('button.act',{'aria-label':T('أضف للعبارات'),html:svg('plus'),onclick:()=>{S.put('phr',[x,...S.json('phr',PHR).filter(y=>y!==x)]);toast(T('انضاف لعباراتك الجاهزة'))}}),h('button.act',{'aria-label':T('نسخ'),html:svg('copy'),onclick:()=>copy(x)})))),h('p.note',T('وأسرع: اكتب اسمك باللعبة، افتح الإيموجي من الكيبورد، واختر «زخرفة».')))};f.i.oninput=draw;draw()}};
 
 /* ===== النسخة الاحتياطية ===== */
-const BK='ui phr abbr user pairs langs layout ar theme hue hue2 szP szL apps pins snd sndt vol vib vibs delay sug learn rev wrap wrapN wn wide brk num tip bgdim keya rad fscale stats chip chipT emo caps calc spc dig fx ks kf lastLang spd cnt trOn micOn tools trFrom trTo trMine trRec sttAr lite pubst'.split(' '),RESET='layout ar theme hue hue2 szP szL h apps snd sndt vol vib vibs delay sug learn rev wrap wrapN wn wide brk num tip bgdim keya rad fscale langs bgimg chip chipT emo caps calc spc dig inc fx ks kf lastLang ask nobr trOn micOn tools trFrom trTo trMine trRec sttAr lite'.split(' ');
+const BK='ui phr abbr user pairs langs layout ar theme hue hue2 szP szL apps pins snd sndt vol vib vibs delay sug learn rev wrap wrapN wn wide brk num nk emk emg tip bgdim keya rad fscale stats chip chipT emo caps calc spc dig fx ks kf lastLang spd cnt trOn micOn tools trFrom trTo trMine trRec sttAr lite pubst'.split(' '),RESET='layout ar theme hue hue2 szP szL h apps snd sndt vol vib vibs delay sug learn rev wrap wrapN wn wide brk num nk numA skin emk emg tip bgdim keya rad fscale langs bgimg chip chipT emo caps calc spc dig inc fx ks kf lastLang ask nobr trOn micOn tools trFrom trTo trMine trRec sttAr lite'.split(' ');
 PAGE.backup={sub:1,t:'نسخة احتياطية',r(m){const f=field({t:T('استرجاع'),ph:T('الصق الرمز هنا'),rows:4,ltr:1,dir:'ltr'});
   m.append(h('p.lead',T('رمز واحد فيه إعداداتك وعباراتك وكلماتك. احفظه عندك، والصقه لو غيّرت جوالك. الصورة والحافظة والسكرينات ما تدخل فيه.')),
   btn(T('نسخ رمز الإعدادات'),()=>{const o={};BK.forEach(k=>{const v=S.get(k,null);if(v!==null)o[k]=v});let s='';new TextEncoder().encode(JSON.stringify(o)).forEach(c=>s+=String.fromCharCode(c));copy('ST1:'+btoa(s),T('انتسخ الرمز. الصقه بمكان ما يضيع'))},'','copy'),h('div',{style:'height:22px'}),f,

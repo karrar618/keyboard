@@ -5,7 +5,7 @@ items=re.findall(r"\['(\w+)','([fncb])',(\d+),'",s);tasks=re.findall(r"^\['(\w+)
 assert len(items)==22 and len(tasks)==14,(len(items),len(tasks))
 OW="(auth != null && auth.uid === root.child('owner').val())"
 REAL="auth.provider !== 'anonymous'"   # الهوية المجهولة لعدّ المستخدمين بس، ما تسوي حساب ولا تكتب بالشات
-CAN=f"({REAL} && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true))"
+CAN=f"({REAL} && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid))"
 ME=f"auth != null && {REAL} && auth.uid === $u"
 LK="/(https?:|www\\.|\\.com|\\.net|\\.org|\\.me|\\.gg|\\.io)/i"
 # المتابعة: fw/<أ>/<ب> يعني أ يتابع ب، و fr/<ب>/<أ> مرآتها. لازم ينكتبون وينمسحون مع بعض
@@ -59,13 +59,22 @@ rules={"rules":{
    "p":{".validate":"newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000 + 500 * (now / 86400000 - newData.parent().child('j').val() + 1)"},"j":{".validate":"newData.isNumber() && (data.exists() ? newData.val() === data.val() : (newData.val() <= now / 86400000 && newData.val() > now / 86400000 - 2))"},"$o":no}},
  "i":{".read":OW,".write":OW,".indexOn":["t"],"$u":{".read":ME,".write":ME+f" && (!newData.exists() || {CAN})","l":{".validate":st(80)},"v":{".validate":st(60)},"lf":{".validate":f"newData.val() === 'u' || {OW}"},"t":num,"su":num,"so":num,"s":num,"$o":no}},
  "m":{".write":OW,"$u":{".read":f"auth != null && (auth.uid === $u || {OW})",".write":ME+" && !newData.exists()","$m":{".write":ME+f" && {CAN} && !data.exists() && newData.child('f').val() === 'u'","f":{".validate":"newData.val() === 'u' || newData.val() === 'o'"},"x":{".validate":st(1000,1)},"t":{".validate":"newData.isNumber() && newData.val() < now + 600000"},"h":{".write":ME+" && data.parent().child('f').val() === 'o'",".validate":"newData.isNumber()"},
-   "k":{".validate":f"newData.val() === 'i' || (newData.val() === 'v' && {OW})"},"r":{".validate":"newData.isNumber() && newData.val() > 0 && newData.val() <= 20"},"s":{".validate":"newData.isNumber() && newData.val() >= 0 && newData.val() <= 8000000"},"$o":no}}},
- # صور وفيديو المراسلة: صاحب المحادثة والمالك بس يشوفونها. المستخدم يرسل صور، 20 باليوم بالكثير (العداد mc)
+   "k":{".validate":f"newData.val() === 'i' || newData.val() === 'a' || (newData.val() === 'v' && {OW})"},"d":{".validate":"newData.isNumber() && newData.val() > 0 && newData.val() <= 90"},"q":{".validate":st(24,1)},"qf":{".validate":"newData.val() === 'u' || newData.val() === 'o'"},"qx":{".validate":st(80)},"r":{".validate":"newData.isNumber() && newData.val() > 0 && newData.val() <= 20"},"s":{".validate":"newData.isNumber() && newData.val() >= 0 && newData.val() <= 8000000"},"$o":no}}},
+ # فاضي دايماً: لو انقرا يعني القواعد فيها ميزات 3.2
+ "rv":{".read":"auth != null"},
+ # الكيبورد الخاص: المالك يسوي رموز، وأول واحد يكتب الرمز يصير له وحده
+ "vc":{".read":OW,".write":OW,"$c":{".validate":"$c.matches(/^[A-Z0-9]{8}$/)","t":num,
+   "u":{".write":f"auth != null && {REAL} && newData.val() === auth.uid && data.parent().child('t').exists() && (!data.exists() || data.val() === auth.uid)",".validate":st(128,1)},
+   "n":{".write":f"auth != null && {REAL} && newData.parent().child('u').val() === auth.uid && data.parent().child('t').exists()",".validate":st(24)},"$o":no}},
+ "vip":{".read":OW,".write":OW,"$u":{".read":ME,".write":ME+" && (!newData.exists() || (newData.isString() && newData.parent().parent().child('vc/' + newData.val() + '/u').val() === auth.uid))",".validate":"newData.isString() && newData.val().matches(/^[A-Z0-9]{8}$/)"}},
+ # الذكاء الاصطناعي: منو حسابه ووين خادمه. المالك بس يكتبها
+ "bot":{".read":"auth != null",".write":OW,"u":{".validate":st(128,1)},"url":{".validate":st(200,8)+" && newData.val().beginsWith('https://')"},"on":{".validate":"newData.isBoolean()"},"t":num,"$o":no},
+ # صور وفيديو وصوت المراسلة: صاحب المحادثة والمالك بس يشوفونها. المستخدم يرسل صور وصوت، 40 باليوم بالكثير (العداد mc)
  "mm":{".write":OW,"$u":{".read":f"auth != null && (auth.uid === $u || {OW})",".write":ME+" && !newData.exists()","$m":{".write":ME+f" && {CAN} && !data.exists() && newData.parent().parent().parent().child('mc/' + $u + '/id').val() === $m && newData.parent().parent().parent().child('mc/' + $u + '/t').val() === now",
-   ".validate":f"newData.isString() && ((newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 400000) || ({OW} && newData.val().beginsWith('data:video/') && newData.val().length <= 7500000))"}}},
+   ".validate":f"newData.isString() && ((newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 400000) || (newData.val().beginsWith('data:audio/mp4;base64,') && newData.val().length <= 420000) || ({OW} && newData.val().beginsWith('data:video/') && newData.val().length <= 7500000))"}}},
  "mc":{"$u":{".read":ME,".write":ME+f" && {CAN} && newData.exists()",".validate":"newData.hasChildren(['d','n','t','id'])",
    "d":{".validate":"newData.isNumber() && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val()) && newData.val() <= now / 86400000 + 0.01 && newData.val() > now / 86400000 - 1.01"},
-   "n":{".validate":"newData.isNumber() && newData.val() === (data.parent().child('d').val() === newData.parent().child('d').val() ? data.val() + 1 : 1) && newData.val() <= 20"},"t":{".validate":"newData.val() === now"},"id":{".validate":st(20,1)},"$o":no}}
+   "n":{".validate":"newData.isNumber() && newData.val() === (data.parent().child('d').val() === newData.parent().child('d').val() ? data.val() + 1 : 1) && newData.val() <= 40"},"t":{".validate":"newData.val() === now"},"id":{".validate":st(20,1)},"$o":no}}
 }}
 open(R+'firebase-rules.json','w',encoding='utf-8').write(json.dumps(rules,ensure_ascii=False,indent=1)+'\n')
 print('rules',len(json.dumps(rules)),'كسب المهام',sum(int(p) for _,p in tasks))

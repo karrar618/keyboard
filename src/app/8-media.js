@@ -3,7 +3,7 @@
 const MEDIA=new Map();
 let RM=null; /* هل قواعد Firebase فيها مكان الصور؟ */
 const isMedia=x=>x&&(x.k==='i'||x.k==='v'),caption=x=>x.x!=='📷'&&x.x!=='🎬'?String(x.x):'';
-const mediaOk=d=>typeof d==='string'&&/^data:(image\/jpeg|video\/[\w.+-]+);base64,/.test(d);
+const mediaOk=d=>typeof d==='string'&&/^data:(image\/jpeg|audio\/mp4|video\/[\w.+-]+);base64,/.test(d);
 const megs=n=>T('{n} ميغا',{n:Math.max(.1,n/1048576).toFixed(1)});
 
 /* الصورة تنضغط قبل الإرسال حتى توصل بسرعة وما تاخذ مساحة */

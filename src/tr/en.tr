@@ -885,7 +885,7 @@ RGB متحرك	Animated RGB
 اختياراتك	Your choices
 اسحب أي أيقونة وحطها وين ما تبي. اللي فوق يطلع بالشريط، واللي تحت يبقى هنا. واضغط عليها حتى تفتحها.	Drag any icon wherever you like. The ones on top show in the bar, the ones below stay here. Tap one to open it.
 اسمح	Allow
-اضغط المايك وتكلم	Tap the mic and speak
+اضغط المايك وتكلم	Tap the mic and talk
 اضغط هنا، دقيقة وحدة	Tap here, it takes one minute
 اضغط ⋯ بالكيبورد واسحبها	Press ⋯ on the keyboard and drag them
 اكتب هنا وتنترجم	Type here to translate
@@ -1247,3 +1247,130 @@ RGB متحرك	Animated RGB
 عرض الخانة	Box width
 شات	Chat
 خانة عريضة	Wide box
+وصلت حد الصور والصوت لليوم (40). جرّب بكرة	You reached today's photo and voice limit (40). Try tomorrow
+حدّث قواعد Firebase أول	Update the Firebase rules first
+رسالة صوتية. حدّث التطبيق حتى تسمعها	Voice message. Update the app to hear it
+تحذف الرسالة؟	Delete this message?
+انحذفت	Deleted
+امسح الصور والفيديو والصوت	Delete photos, videos and voice
+تمسح الصور والفيديو والصوت؟	Delete photos, videos and voice?
+رد على رسالة بعينها مع المطوّر	Reply to a specific message with the developer
+اسحب الرسالة على جنب	Swipe the message sideways
+رسائل صوتية مع المطوّر	Voice messages with the developer
+زر إيموجي تحت	Emoji key at the bottom
+يطلع جنب زر اللغة	Shows next to the language key
+الإيموجي من زر اللغة	Emoji from the language key
+اضغط مطوّل على زر اللغة ويفتح	Long-press the language key to open
+كيبورد أخف وأسرع	Lighter, faster keyboard
+الكتابة أسلس، ويفتح أسرع	Smoother typing, opens faster
+الإيموجي جنب زر اللغة	Emoji next to the language key
+زر لحاله، أو بالضغط المطوّل على زر اللغة	Its own key, or long-press the language key
+{n} تعب اليوم، يرجع بكرة	{n} is tired today, back tomorrow
+أرسله	Send it
+أرسله لصاحبك. أول واحد يكتبه ينفتح له، وما يشتغل مع غيره.	Send it to your friend. It opens for the first person who enters it and no one else.
+أسئلتك وأجوبتها تنمسح من جوالك.	Your questions and answers are erased from your phone.
+أنت بس تقدر تغيّرها	Only you can change it
+إخفاء الكيبورد	Hide keyboard
+احذفه	Delete it
+ادخل لحسابك أول، حتى يبقى لك للأبد	Sign in first so it stays yours forever
+اسأل سويفت	Ask Swift
+اسأله عن التطبيق	Ask about the app
+استخدم الكيبورد الأبيض	Use the white keyboard
+اسمه	His name
+اشتغل! ناده بالشات وجرّبه	It works! Call him in chat and try
+افتح SwiftType ← المظهر ← «عندك رمز خاص؟» واكتبه	Open SwiftType → Look → “Have a private code?” and enter it
+افتحه	Open it
+اكتب @{n} بالشات، أو رد على أي رسالة له	Type @{n} in chat or reply to any of his messages
+اكتب له كيف يتكلم، مثل: كلامك عراقي، وتحب ألعاب القتال، ومزحك خفيف.	Tell him how to talk, e.g. friendly, loves fighting games, light jokes.
+اكتب وش تبي تسوي	Type what you want to do
+اكتب، أو ناد @{n}	Type, or call @{n}
+اكتبها بكلامك العادي، ولو تبي أرفق صورة للشاشة. أعلمك من وين وأفتحه لك.	Write it in your own words, and attach a screenshot if you like. I’ll show you where it is and open it.
+الأجوبة من دليل التطبيق اللي بجوالك.	Answers come from the app guide on your phone.
+الأرقام: اضغط مطوّل على حروف الصف الأول	Numbers: long-press the first-row letters
+الإيموجي: اضغط مطوّل على 123	Emoji: long-press 123
+الرمز	Code
+الرمز جاهز	The code is ready
+الرموز	Codes
+الصق رابط السيرفر واضغط تشغيل. مرة وحدة بس.	Paste the server link and press Start. Just once.
+الصورة تنرسل مع سؤالك	The image is sent with your question
+الكيبورد الأبيض	White keyboard
+الكيبورد الأبيض شغّال	The white keyboard is on
+المايك: اضغط مطوّل على المسافة	Mic: long-press the space bar
+الناس تناديه بهذا الاسم بالشات.	People call him by this name in chat.
+انفتح عند {n}	Opened by {n}
+انفتح! صار كيبوردك من الحين	Unlocked! It’s your keyboard now
+تبديل اللغة: من آخر الشريط اللي فوق، أو اسحب على المسافة	Switch language: end of the top bar, or swipe the space bar
+تحذف الرمز؟	Delete the code?
+تحكم المالك	Owner controls
+تسحب الكيبورد منه؟	Take the keyboard back?
+تغيّرت صورته	His picture changed
+تمسح المحادثة؟	Clear the conversation?
+جرّب كلمة ثانية، أو خلّ سويفت يعلّمك	Try another word, or let Swift show you
+جواب جاهز من دليل التطبيق	Ready answer from the app guide
+دليلك بالتطبيق	Your guide to the app
+ذكاء اصطناعي	Artificial intelligence
+ذكاء اصطناعي. نادني باسمي أو رد على رسالتي وأسولف معك	I’m an AI. Call my name or reply to me and we’ll chat
+رابط السيرفر	Server link
+رجعت	Restored
+رجّع صورته الأصلية	Restore his original picture
+رد {n} بالشات، وجاوب {m} سؤال عن التطبيق	{n} chat replies and {m} app questions answered
+رمز الكيبورد الخاص: {c}	Private keyboard code: {c}
+سطر يطلع بصفحته.	One line shown on his page.
+سولف معه بالشات	Chat with him
+سولفت معه كثير اليوم، كمّلوا بكرة	You two talked a lot today, continue tomorrow
+سويفت	Swift
+سويفت ذكاء اصطناعي وممكن يغلط. سؤالك وصورتك يروحون للسيرفر حتى يجاوبك وما ينحفظون، فلا ترسل شي خاص.	Swift is an AI and can be wrong. Your question and image go to a server to be answered and aren’t stored, so don’t send anything private.
+سوّي رمز جديد	Create a new code
+شخصيته	His personality
+شغّال الحين	On now
+شغّال بالشات	Active in chat
+شغّل سويفت	Start Swift
+شلنا صف الأرقام حتى تكبر الأزرار، وتقدر ترجعه بأي وقت	We removed the number row so the keys get bigger. Bring it back any time
+شوف الصورة وساعدني	Look at the image and help me
+طفّه وما يرد على أحد	Turn off and he won’t reply to anyone
+طفّه ويرجع شكلك القديم مثل ما كان	Turn it off and your old look comes back
+عندك رمز خاص؟	Have a private code?
+غيّر صورته	Change his picture
+كل رمز يشتغل لشخص واحد بس.	Each code works for one person only.
+كيف تبيه يتكلم	How he should talk
+كيف يشتغل	How it works
+لا تكتب له رقمك أو كلمة سرك، الشات يشوفه الكل	Never give him your number or password, everyone sees the chat
+لسه محد استخدمه	Not used yet
+ما تعرف كيف تسوي شي؟ اكتبه ويعلّمك	Not sure how to do something? Type it and he’ll show you
+ما عرفت قصدك بالضبط. اكتبها بكلمات ثانية، أو راسل خيال ويرد عليك.	I didn’t quite get that. Try other words, or message Khayal.
+ما قدرت أفتح الصورة الحين، فجاوبتك على كلامك بس.	I couldn’t open the image now, so I answered your text only.
+ما يشتغل بعدها مع أحد.	It won’t work for anyone after that.
+مسح المحادثة	Clear conversation
+مو هذا؟ اسأل سويفت	Not this? Ask Swift
+نبذته	His bio
+نسخة خاصة فيك	A private version, just for you
+هذا أقرب شي للي تبيه:	This is the closest match:
+هذا الحد المجاني لليوم. لو خلص يرتاح ويرجع بكرة لحاله.	This is today’s free limit. When it runs out he rests and returns tomorrow.
+هذا الكيبورد ينفتح برمز يرسله لك خيال. الرمز لشخص واحد، وبعد ما تفتحه يبقى لك دايم.	This keyboard opens with a code from Khayal. Each code is for one person, and once opened it stays yours.
+هذي الاختيارات تبان لما تطفيه. اضغط هنا	These choices show once you turn it off. Tap here
+هلا والله! قل لي وش تبي تسوي بالتطبيق وأعلمك من وين.	Hey! Tell me what you want to do in the app and I’ll show you where.
+وش تبي تسوي؟	What do you want to do?
+يبدأ يسولف بالشات العام قريباً	He’ll join the public chat soon
+يجاوب بلهجتك، وممكن يغلط أحياناً	He answers in your language and can be wrong sometimes
+يكتب...	Typing...
+ينشال من عنده أول ما يفتح التطبيق.	It’s removed the next time they open the app.
+الرمز غلط، أو استخدمه شخص قبلك	Wrong code, or someone already used it
+الرابط مو صحيح. لازم يبدأ بـ https ويخلص بـ workers.dev	Wrong link. It must start with https and end with workers.dev
+ما وصلنا لسيرفر الذكاء الاصطناعي، جرّب بعد شوي	Couldn’t reach the AI server, try again shortly
+الأرقام على الحروف	Numbers on letters
+اضغط مطوّل على الحرف ويصير رقم، مثل ض يصير 1	Long-press a letter to type a number, e.g. Q gives 1
+كيبورد خاص	Private keyboard
+كيف أغيّر شكل الكيبورد؟	How do I change the keyboard look?
+الكلام يطلع مقلوب باللعبة	Text shows reversed in my game
+كيف أترجم وأنا أكتب؟	How do I translate while typing?
+وين ألقى اللي نسخته؟	Where is what I copied?
+سويفت: ذكاء اصطناعي بالشات	Swift: an AI in the chat
+ناده باسمه أو رد على رسالته ويسولف معك	Call his name or reply to him and he’ll chat
+اسأل عن أي شي بالتطبيق	Ask anything about the app
+اكتب وش تبي أو أرسل صورة، ويوديك لمكانه	Type what you need or send a picture, and it takes you there
+حافظة أرتب	Tidier clipboard
+القصير بطاقته صغيرة، والطويل يبان أكثره	Short clips get small cards, long ones show more
+لما أحد يناديه بالشات، رسالته وآخر الكلام بالشات العام يروحون لخادم على Cloudflare حتى يفهم السالفة ويرد. وسؤالك وصورتك بصفحة «اسأل سويفت» نفس الشي. ما نحفظهم هناك، واللي تكتبه بالكيبورد ما يوصله.	When someone calls him in chat, their message and the latest public chat messages go to a server on Cloudflare so he can follow the conversation and reply. The same goes for your question and image in “Ask Swift”. We don’t keep them there, and what you type on the keyboard never reaches him.
+لو غيّرت السيرفر، الصق الرابط الجديد.	If you change the server, paste the new link.
+الكتابة أسلس، وما عاد يفتح وهو معلّق	Smoother typing, and it no longer opens frozen
+المالك	Owner

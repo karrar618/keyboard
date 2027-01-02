@@ -140,7 +140,10 @@ public class Main extends Activity {
     if (w != null) { w.destroy(); w = null; }
     super.onDestroy();
   }
-  @Override protected void onStop() { super.onStop(); Rec.cancel(); js("window.onAwayRec&&onAwayRec()"); js("window.onAway&&onAway()"); }
+  @Override protected void onStop() { super.onStop(); Rec.cancel(); js("window.onAwayRec&&onAwayRec()"); js("window.onAway&&onAway()"); if (w != null) w.postDelayed(rest, 400); }
+  // صفحة التطبيق والكيبورد يشتغلون بنفس المكان، فلازم تهدى أول ما تطلع منها حتى ما تثقل الكتابة
+  private final Runnable rest = () -> { if (w != null) w.onPause(); };
+  @Override protected void onStart() { super.onStart(); if (w != null) { w.removeCallbacks(rest); w.onResume(); } }
   @Override protected void onPause() { super.onPause(); if (Up.front == this) Up.front = null; }
   @Override protected void onResume() { super.onResume(); Up.front = this; js("window.onBack&&onBack()"); }
   @SuppressWarnings("deprecation")

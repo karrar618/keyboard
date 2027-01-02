@@ -63,8 +63,8 @@ function photoBubble(k,x){const w=Math.round(Math.min(240,innerWidth*.6)),r=clam
 
 /* ===== الرسائل الصوتية ===== */
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-let AUD=null;
-function voiceBubble(k,x){const dur=Math.max(1,Math.round(+x.d||1)),b=h('button.vp',{'aria-label':T('تشغيل')}),el=h('div.vc',{'data-au':k,'data-d':dur},b,h('div.vm',h('i.vbar',h('i')),h('small',{dir:'ltr'})));
+let AUD=null;const VSRC={}; /* من وين ينزل الصوت: الشات العام هو الأصل، والمراسلة لها مكانها */
+function voiceBubble(k,x,src){if(src)VSRC[k]=src;const dur=Math.max(1,Math.round(+x.d||1)),b=h('button.vp',{'aria-label':T('تشغيل')}),el=h('div.vc',{'data-au':k,'data-d':dur},b,h('div.vm',h('i.vbar',h('i')),h('small',{dir:'ltr'})));
   b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();playVoice(k)};vState(el);return el}
 function vState(el){const k=el.dataset.au,dur=+el.dataset.d,on=AUD&&AUD.k===k,a=on&&AUD.a,play=a&&!a.paused;
   el.classList.toggle('busy',!!(on&&!a));el.querySelector('.vp').innerHTML=svg(play?'stop':'play');
@@ -75,11 +75,11 @@ function stopVoice(){if(AUD&&AUD.a)AUD.a.pause();AUD=null;vPaint()}
 async function playVoice(k){
   if(AUD&&AUD.k===k){if(AUD.a){AUD.a.paused?AUD.a.play():AUD.a.pause()}return}
   stopVoice();const me_=AUD={k};vPaint();
-  try{const d=await pubMedia(k);if(AUD!==me_)return;const a=me_.a=new Audio(d);a.ontimeupdate=a.onplay=a.onpause=vPaint;a.onended=()=>{if(AUD===me_)AUD=null;vPaint()};await a.play();vPaint()}
+  try{const d=await (VSRC[k]||pubMedia)(k);if(AUD!==me_)return;const a=me_.a=new Audio(d);a.ontimeupdate=a.onplay=a.onpause=vPaint;a.onended=()=>{if(AUD===me_)AUD=null;vPaint()};await a.play();vPaint()}
   catch(e){if(AUD===me_)AUD=null;vPaint();oops(e)}}
 
 let RECS=null;
-function voiceRec(cmp,send){if(!App.recStart||RECS)return;if(!mediaAllowed())return mediaGate();stopVoice();RECS={cmp,send};App.recStart()}
+function voiceRec(cmp,send,priv){if(!App.recStart||RECS)return;if(!priv&&!mediaAllowed())return mediaGate();stopVoice();RECS={cmp,send};App.recStart()}
 window.onRec=(st,d,s)=>{const R=RECS;if(!R)return;
   if(st==='on'){R.st='on';R.t0=Date.now();return recBar(R)}
   if(st==='ok'){R.d=d;R.s=s;if(R.go){endRec();R.send(d,s).catch(oops)}else{R.st='ready';recBar(R)}return}

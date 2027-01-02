@@ -1,5 +1,5 @@
 # خادم Firebase وهمي للفحص المحلي: حسابات + قاعدة بيانات + قناة مباشرة. القواعد الحقيقية تنفحص في Actions
-import http.server,threading,json,time,re,urllib.parse,copy,queue
+import base64,http.server,threading,json,time,re,urllib.parse,copy,queue
 class FB:
     def __init__(s):
         s.db={};s.users={};s.subs=[];s.oob=[];s.lock=threading.RLock();s.n=0;s.old=False;s.deny=set();s.log=[];s.delay=0;s.down=False;s.last=0
@@ -111,7 +111,7 @@ def serve(fb):
                 if sub in fb.subs:fb.subs.remove(sub)
             s.close_connection=True
         def tokens(s,u,**x):
-            fb.n+=1;return {'idToken':f'tok:{u}:{fb.n}','refreshToken':'ref:'+u,'localId':u,'email':fb.users[u]['email'],**x}
+            fb.n+=1;return {'idToken':f'tok:{u}:{fb.n}.'+base64.urlsafe_b64encode(json.dumps({'user_id':u,'iat':int(time.time())}).encode()).decode().rstrip('=')+'.s','refreshToken':'ref:'+u,'localId':u,'email':fb.users[u]['email'],**x}
         def auth(s,a,b):
             E=lambda c,st=400:s.out(st,{'error':{'message':c}})
             by=lambda e:next((u for u,x in fb.users.items() if x['email'].lower()==e.lower()),None)
@@ -152,6 +152,7 @@ def serve(fb):
         def do_GET(s):s.go('STREAM' if 'event-stream' in (s.headers.get('Accept') or '') else 'GET')
         def do_POST(s):
             o=s.headers.get('X-HTTP-Method-Override');s.go(o or 'POST')
+        def do_PATCH(s):s.go('PATCH')
         def do_PUT(s):s.go('PUT')
         def do_DELETE(s):s.go('DELETE')
     class S(http.server.ThreadingHTTPServer):
