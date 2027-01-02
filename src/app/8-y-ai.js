@@ -9,7 +9,7 @@ const aiBadge=()=>h('i.aib','AI');
 const botAv=(s=48)=>{const a=avatar({n:'س',a:botP().a||BOTPIC,f:''},s);a.classList.add('aiv');return a};
 Object.assign(MSG,{AIURL:'الرابط مو صحيح. لازم يبدأ بـ https ويخلص بـ workers.dev',AIOFF:'ما وصلنا لسيرفر الذكاء الاصطناعي، جرّب بعد شوي'});
 async function botSync(){if(!LIVE||!ME)return;const b=await db('GET','/bot').catch(e=>{if(denied(e))return undefined;throw e});if(b===undefined)return;
-  BOT=b&&b.u&&(EMU||/^https:\/\//.test(b.url||''))?{u:b.u,url:b.url,on:b.on!==false}:null;S.put('bot',BOT);if(BOT)await profile(BOT.u,Date.now()-36e5).catch(()=>{})}
+  BOT=b&&b.u&&(EMU||/^https:\/\//.test(b.url||''))?{u:b.u,url:b.url,on:b.on!==false}:null;S.put('bot',BOT);if(BOT)await profile(BOT.u,Date.now()).catch(()=>{})}
 /* كلام الخادم: يرجع {ok} أو {no: السبب} */
 const aiCall=(p,b)=>{const u=aiUrl();return u?http('POST',u+p,b,55000):Promise.reject(err('AIOFF'))};
 /* أوامر المالك للخادم، والخادم يتأكد بنفسه إنه المالك */

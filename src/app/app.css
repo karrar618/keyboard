@@ -343,3 +343,4 @@ html[dir=rtl] .askc .m .bb.bub-ai{border-radius:20px 6px 20px 20px}
 .pfh.aih h1{line-height:1.75;margin-bottom:0}.qx{display:block}
 @media(max-width:370px){.askc .tb .aiv{--s:32px!important}.askc .tb small{display:none}}
 .cmp textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb.acc small{display:block;color:var(--dim);font-size:12px;text-align:start;unicode-bidi:plaintext}.lb.acc .tx{min-width:0;flex:1}

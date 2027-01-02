@@ -47,7 +47,7 @@ async function crowd(){await beat(); /* حتى ينعدّ جوال المالك 
     db('GET','/o',undefined,'&orderBy=%22%24value%22&startAt='+from(near)),db('GET','/p',undefined,'&shallow=true'),
     http('GET',DLS).then(l=>l.reduce((a,r)=>a+(r.assets||[]).reduce((b,x)=>b+(/\.apk$/.test(x.name)?x.download_count:0),0),0)).catch(()=>null)]);
   const R=Object.values(rec||{}),ids=Object.keys(o||{}),on=Math.max(ids.length,R.filter(x=>x.s>=near).length),
-    D={total:Math.max(Object.keys(all||{}).length,on),today:Math.max(R.filter(x=>x.s>=day).length,on),online:on,guests:on-ids.length,ids,accounts:Object.keys(acc||{}).length,dl};
+    D={total:Math.max(Object.keys(all||{}).length,on),today:Math.max(R.filter(x=>x.s>=day).length,on),online:on,guests:on-ids.length,ids,accounts:Object.keys(acc||{}).filter(u=>!isBot(u)).length,dl};
   S.put('crowdN',{t:D.total,o:D.online});return D}
 const PN={}; /* أسماء اللي ما عندهم صفحة عامة: المالك يقرأها من حسابهم */
 PAGE.crowd={sub:1,t:'المستخدمين',r(m){const box=h('div');m.append(box);let iv=0,run=0;
@@ -57,7 +57,7 @@ PAGE.crowd={sub:1,t:'المستخدمين',r(m){const box=h('div');m.append(box)
   const draw=D=>{const y=h('div.list'),names=()=>clear(y).append(...D.ids.map(u=>h('button.lb',{onclick:()=>open_('user',u)},face(P(u),u,42),h('span.tx',{style:'display:flex;align-items:center;gap:4px'},...who(P(u),u)))));
     clear(box).append(...[S.get('dvOff',null)?anon():null,h('div.sts',sq(D.online,'متصلين هسة'),sq(D.today,'دخلوا اليوم'),sq(D.total,'كل المستخدمين')),
       h('h2',T('المتصلين هسة')),D.ids.length?y:null,D.guests?h('p.note',T('زوار بدون حساب: {n}',{n:num(D.guests)})):null,D.online?null:h('p.note',T('ما فيه أحد متصل هسة')),
-      h('h2',T('أرقام ثانية')),list(row({i:'user',t:T('الحسابات المسجلة'),v:String(num(D.accounts))}),D.dl===null?null:row({i:'load',t:T('مرات تحميل التطبيق'),s:T('من صفحة التحميل، وتشمل التحديثات'),v:String(num(D.dl))})),
+      h('h2',T('أرقام ثانية')),list(row({i:'user',t:T('الحسابات المسجلة'),s:T('اضغط تشوفهم كلهم'),v:String(num(D.accounts)),go:()=>open_('accounts')}),D.dl===null?null:row({i:'load',t:T('مرات تحميل التطبيق'),s:T('من صفحة التحميل، وتشمل التحديثات'),v:String(num(D.dl))})),
       h('p.note',T('«كل المستخدمين» تنحسب من اللي حدّثوا لنسخة 3.1 وفتحوا التطبيق. «متصل» يعني فاتح التطبيق بآخر 3 دقايق.'))].filter(Boolean));
     names();D.ids.forEach(u=>{if(!PRF[u]&&!PN[u])profile(u).then(p=>p||db('GET','/p/'+u).then(x=>{if(x)PN[u]=x})).then(()=>{if(y.isConnected)names()}).catch(()=>{})})};
   const load=async()=>{const my=++run;try{const D=await crowd();if(my===run)draw(D)}catch(e){if(my!==run)return;
@@ -159,6 +159,22 @@ PAGE.user={sub:1,t:'',r(m,u){if(isBot(u))return PAGE.bot.r(m);const box=h('div')
   const c=PRF[u];if(c||isDev(u))draw(c||{n:MN[0]},null);else box.append(h('div.sk',{style:'height:138px;border-radius:16px'}),h('div.sk',{style:'height:108px;width:108px;border-radius:50%;margin:-54px auto 20px;position:relative'}),h('div.sk',{style:'height:60px'}));
   const mineQ=ME&&u===ME.uid?pubStats().catch(()=>{}):Promise.resolve();
   Promise.all([profile(u,Date.now()-6e5).catch(()=>c||null),db('GET','/s/'+u).catch(()=>null),mineQ.then(()=>db('GET','/q/'+u)).catch(()=>null)]).then(([p,s,q_])=>{Q=q_&&typeof q_.n==='number'?q_:null;if(p||isDev(u))draw(p||{n:MN[0]},s);else clear(box).append(empty('user',T('ما لقيت هذا الحساب'),T('يمكن صاحبه حذفه')))})}};
+
+/* للمالك بس: كل من سوّى حساب. من /p (اسم ويوزر وصورة) و /o (آخر ظهور). الإيميلات ما تنحفظ بقاعدة البيانات، تنشاف بـ Firebase بس */
+PAGE.accounts={sub:1,t:'الحسابات المسجلة',r(m){if(!isOwner())return;const head=h('p.note'),list_=h('div.list'),more=h('button.lk',{hidden:true,onclick:()=>{n+=40;draw()}},T('عرض المزيد'));
+  let all=[],n=40,q='';const got={};
+  const find=h('input.in',{type:'search',placeholder:T('ابحث بالاسم أو اليوزر'),'aria-label':T('ابحث بالاسم أو اليوزر'),oninput:e=>{q=e.target.value.trim().toLowerCase().replace(/^@/,'');n=40;draw()}});
+  m.append(find,head,list_,more,h('div',{style:'height:12px'}),btn(T('الإيميلات بـ Firebase'),()=>App.open('https://console.firebase.google.com/project/swifttype-bd50e/authentication/users'),'s','share'),
+    h('p.note',T('اللي حمّل التطبيق وما سوّى حساب ما نعرف اسمه، ينعدّ بالأرقام بس.')));
+  const line=a=>{const o=[];if(a.o)o.push(srv()-a.o<3*6e4?T('متصل هسة'):T('آخر ظهور: {t}',{t:ago(a.o-OFF)}));const j=(PRF[a.u]||{}).j;if(j)o.push(T('انضم {d}',{d:when(j,{day:'numeric',month:'long',year:'numeric'})}));return o.join(' · ')};
+  const draw=()=>{const f=q?all.filter(a=>((a.n||'')+' '+(a.id||'')).toLowerCase().includes(q)):all,show=f.slice(0,n);
+    head.textContent=T('العدد: {n}',{n:num(f.length)});more.hidden=f.length<=n;
+    clear(list_).append(...show.map(a=>{const p={n:a.n,u:a.id,a:a.a,...(PRF[a.u]||{})};return h('button.lb.acc',{onclick:()=>PRF[a.u]?open_('user',a.u):toast(T('ما عنده صفحة عامة'))},face(p,a.u,42),
+      h('span.tx',h('span',{style:'display:flex;align-items:center;gap:4px'},...who(p.n?p:{...p,n:a.id},a.u)),h('small',h('bdi',{dir:'ltr'},'@'+(a.id||''))),h('small',line(a))))}),f.length?'':h('p.note',T('ما لقيت أحد')));
+    const need=show.filter(a=>!PRF[a.u]&&!got[a.u]);if(need.length){need.forEach(a=>got[a.u]=1);Promise.all(need.map(a=>profile(a.u).catch(()=>{}))).then(()=>{if(list_.isConnected)draw()})}};
+  list_.append(h('div.sk',{style:'height:64px'}),h('div.sk',{style:'height:64px'}));
+  Promise.all([db('GET','/p'),db('GET','/o').catch(()=>null)]).then(([p,o])=>{all=Object.entries(p||{}).filter(([u])=>!isBot(u)).map(([u,x])=>({u,id:x.u||'',n:x.n||'',a:x.a||'',o:+((o||{})[u])||0}))
+      .sort((x,y)=>y.o-x.o||x.id.localeCompare(y.id));draw()}).catch(()=>clear(list_).append(h('p.note',T('ما قدرت أجيب القائمة، تأكد من النت وجرب مرة ثانية.'))))}};
 
 /* ===== المتابعة =====
    fw/<أ>/<ب> يعني أ يتابع ب، و fr/<ب>/<أ> مرآتها. ينكتبون وينمسحون مع بعض، والقواعد ما تقبل واحد بدون الثاني */
