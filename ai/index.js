@@ -5,7 +5,7 @@ import { chatMessages, helpMessages, tidy, rude, opens } from './brain.js';
 import { forBot } from './talk.js';
 import { FACE } from './face.js';
 
-const V = 3, TS = { '.sv': 'timestamp' };
+const FACE_V = 2, V = 4, TS = { '.sv': 'timestamp' };
 // الحد المجاني 10000 وحدة باليوم. نوقف قبله، ولكل قسم نصيبه حتى ما ياكل واحد حصة الثاني
 const CAP = { chat: 5600, ask: 3900 }, PER = { chat: 60, ask: 40 };
 // الموديلات بالترتيب: لو واحد تعطل نجرّب اللي بعده. الأرقام سعر المليون كلمة داخل وخارج بالوحدات
@@ -83,9 +83,18 @@ export class Bot extends DurableObject {
       if (!u) throw fail('name', 409);
       await d('PUT', '/p/' + w.uid, { u, n: i.name, a: '' });
       await d('PATCH', '/u/' + w.uid, { u, n: i.name, a: FACE, b: 'ذكاء اصطناعي. نادني باسمي أو رد على رسالتي وأسولف معك', c: '', f: '', nc: '', v: TS, j: TS, k: false });
-      await this.S.put('set', { ...(await this.S.get('set') || {}), n: i.name, v: Date.now() });
+      await this.S.put('set', { ...(await this.S.get('set') || {}), n: i.name, v: Date.now(), face: FACE_V });
     }
     return this.info();
+  }
+  // لو تغيّرت صورة «سويفت» الأصلية بالكود، نبدلها بحسابه مرة وحدة. اللي يختاره المالك بعدها من التطبيق يبقى
+  async face() {
+    const w = await this.S.get('who'); if (!w || this.faced) return; const c = await this.S.get('set') || {};
+    if (c.face !== FACE_V) {
+      const d = db(this.env, await this.token()); await d('PATCH', '/u/' + w.uid, { a: FACE, v: TS });
+      await this.S.put('set', { ...c, face: FACE_V, v: Date.now() });
+    }
+    this.faced = true;
   }
   async conf(o) {
     const w = await this.S.get('who'); if (!w) throw fail('setup', 409); const c = await this.S.get('set') || {}, up = {};
@@ -157,6 +166,7 @@ async function chat(B, b, ip) {
 }
 // كل دقيقة: لو أحد ناداه ورسالته ما وصلت للسيرفر (نت ضعيف أو نسخة قديمة) يرد عليه
 async function sweep(B) {
+  await B.face().catch(() => { });
   const i = await B.info(); if (!i.uid || !i.on) return 0;
   const all = await db(B.env, await B.token())('GET', '/g', undefined, '&orderBy=%22t%22&limitToLast=40') || {}; let n = 0;
   for (const [k, m] of Object.entries(all).sort((a, b) => a[1].t - b[1].t)) {
@@ -173,9 +183,9 @@ async function ask(B, b, ip) {
   const h = (Array.isArray(b.h) ? b.h : []).slice(-3).filter(x => x && typeof x.q === 'string' && typeof x.a === 'string'), ui = /^[a-z]{2,3}$/.test(b.ui) ? b.ui : 'ar';
   const c = await B.take(ip); if (!c.ok) return c;
   const M = helpMessages({ name: c.name, q, img, h, ui });
-  let r; try { r = await think(B.env.AI, M.messages, { see: !!img, max: 420, temp: .3 }) } catch (e) { return { no: e.code === 'day' ? 'day' : 'ai' } }
+  let r; try { r = await think(B.env.AI, M.messages, { see: !!img, max: img ? 900 : 520, temp: .3 }) } catch (e) { return { no: e.code === 'day' ? 'day' : 'ai' } }
   await B.spend('na', r.cost);
-  const o = opens(tidy(r.text, { max: 800, name: c.name, lines: true }), M.sure);
+  const o = opens(tidy(r.text, { max: img ? 1800 : 900, name: c.name, lines: true }), M.sure);
   return rude(o.text) || !o.text ? { no: 'ai' } : { ok: true, a: o.text, open: o.open };
 }
 
