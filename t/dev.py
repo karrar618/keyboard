@@ -6,12 +6,21 @@ def sh(c,t=60):
     except Exception as e:return 'ERR '+str(e)
 def pid():return sh('pidof com.mykb').strip().split(' ')[0]
 def pages():
-    subprocess.run(['adb','forward','tcp:9222','localabstract:webview_devtools_remote_'+pid()],capture_output=True)
-    return json.load(urllib.request.urlopen('http://127.0.0.1:9222/json',timeout=15))
+    for k in range(4): # المحاكي أحياناً يقطع الاتصال لحظة
+        try:
+            subprocess.run(['adb','forward','tcp:9222','localabstract:webview_devtools_remote_'+pid()],capture_output=True)
+            return json.load(urllib.request.urlopen('http://127.0.0.1:9222/json',timeout=15))
+        except Exception:
+            if k==3:raise
+            time.sleep(1.5)
 def ev(which,js,timeout=30):
-    p=[x for x in pages() if which in x.get('url','')]
-    if not p:return 'NO PAGE '+which
-    w=websocket.create_connection(p[0]['webSocketDebuggerUrl'],suppress_origin=True,timeout=timeout)
+    for k in range(3):
+        p=[x for x in pages() if which in x.get('url','')]
+        if not p:return 'NO PAGE '+which
+        try:w=websocket.create_connection(p[0]['webSocketDebuggerUrl'],suppress_origin=True,timeout=timeout);break
+        except Exception:
+            if k==2:raise
+            time.sleep(1.5)
     w.send(json.dumps({'id':1,'method':'Runtime.evaluate','params':{'expression':js,'returnByValue':True,'awaitPromise':True}}))
     while True:
         r=json.loads(w.recv())

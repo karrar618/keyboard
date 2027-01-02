@@ -24,7 +24,7 @@ def wait_for(ph,js,t=8000):
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     fb=FB();port=fbserve(fb);seed(fb)
-    a=Phone(b,fb,port,ls={'acct':ACCT('me1'),'noteNo':'1','seenV':'3.1.1'});o=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.1.1'})
+    a=Phone(b,fb,port,ls={'acct':ACCT('me1'),'noteNo':'1','seenV':'3.2'});o=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.2'})
     a.wait(900);a.js("open_('talk')");a.wait(900)
     ok(a.js("!!document.querySelector('.cmp .att')"),'زر الإرفاق عند المستخدم')
     a.p.locator('.cmp textarea').fill('عندي مشكلة بالكيبورد');a.js("document.querySelector('.snd').click()");a.wait(700)
@@ -90,15 +90,15 @@ with sync_playwright() as pw:
     # المعرض انسكّر بدون اختيار
     start();o.js("onVideo({st:'cancel'})");o.wait(300);ok(not o.js('!!SH') and o.js("now().name")=='talk','إلغاء الاختيار بدون إزعاج')
     # حد اليوم
-    fb.db['mc']['me1']['n']=20;n0=len(fb.db['m']['me1'])
+    fb.db['mc']['me1']['n']=40;n0=len(fb.db['m']['me1'])
     choose(a,lambda:a.js("document.querySelector('.cmp .att').click()"),PHOTO);a.wait(900);a.btn('أرسل');a.wait(900)
     ok(len(fb.db['m']['me1'])==n0 and 'وصلت حد الصور' in a.text(),'حد 20 باليوم',a.text()[-200:]);a.js("shut()");a.wait(300)
-    fb.db['mc']['me1']={'d':int(time.time()/86400)-1,'n':20,'t':1,'id':'x'*20}
+    fb.db['mc']['me1']={'d':int(time.time()/86400)-1,'n':40,'t':1,'id':'x'*20}
     choose(a,lambda:a.js("document.querySelector('.cmp .att').click()"),PHOTO);a.wait(900);a.btn('أرسل');a.wait(1200)
     ok(len(fb.db['m']['me1'])==n0+1 and fb.db['mc']['me1']['n']==1,'يوم جديد يبدأ من 1',fb.db['mc']['me1'])
     # المالك يمسح الصور ويبقي الكلام
     o.js("shut()");o.wait(300);o.js("document.querySelector('.tb .kc:last-child').click()");o.wait(300)
-    ok('امسح الصور والفيديو' in o.text(),'خيار مسح الملفات');o.tap('امسح الصور والفيديو');o.btn('امسحها');o.wait(900)
+    ok('امسح الصور والفيديو والصوت' in o.text(),'خيار مسح الملفات');o.tap('امسح الصور والفيديو والصوت');o.btn('امسحها');o.wait(900)
     left=fb.db['m'].get('me1',{})
     ok('mm' not in fb.db or 'me1' not in fb.db['mm'],'انمسحت الملفات',list(fb.db.get('mm',{}).keys()))
     ok(left and not any(v.get('k') for v in left.values()),'الكلام العادي يبقى',left)
@@ -106,7 +106,7 @@ with sync_playwright() as pw:
     fb.deny.add('mm');n0=len(fb.db['m']['me1'])
     choose(a,lambda:a.js("document.querySelector('.cmp .att').click()"),PHOTO);a.wait(900);a.btn('أرسل');a.wait(1200)
     ok(len(fb.db['m']['me1'])==n0 and 'الصور لسه ما تشتغل' in a.text(),'قواعد قديمة: رسالة للمستخدم',a.text()[-200:]);a.js("shut()")
-    o2=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.1.1'});o2.wait(2500)
+    o2=Phone(b,fb,port,ls={'acct':ACCT('own1',1,n='خيال',u='khayal'),'own':'own1','noteNo':'1','seenV':'3.2'});o2.wait(2500)
     ok('حدّث قواعد Firebase' in o2.text() or 'قواعد Firebase' in o2.text(),'تنبيه القواعد للمالك',o2.text()[:300])
     er=[e for p in (a,o,o2) for e in p.errs if '404' not in e and '401' not in e and '400' not in e];ok(not er,'بدون أخطاء بالصفحة',er[:4])
     b.close()

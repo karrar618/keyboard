@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     for W in (390,340):
         fb=FB();port=fbserve(fb);seed(fb)
         fb.db['u']['me1']={'u':'karrar_l','n':'Karrar','a':'','b':'','v':1,'j':1}
-        a=Phone(b,fb,port,w=W,ls={'acct':ACCT('me1',pub=1),'noteNo':'1','seenV':'3.1.1'});a.wait(2500)
+        a=Phone(b,fb,port,w=W,ls={'acct':ACCT('me1',pub=1),'noteNo':'1','seenV':'3.2'});a.wait(2500)
         ok(f'{W} زر البحث بالرئيسية',a.js("!!document.querySelector('main:not([hidden]) .find')"));a.shot(f'find_home{W}')
         a.js("document.querySelector('main:not([hidden]) .find').click()");a.wait(600)
         ok(f'{W} تنفتح صفحة البحث',a.js("now().name")=='search')

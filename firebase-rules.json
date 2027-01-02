@@ -101,7 +101,7 @@
     "t"
    ],
    "$m": {
-    ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true)) && (root.child('cfg/lock').val() !== true || (auth != null && auth.uid === root.child('owner').val())) && root.child('u/' + auth.uid).exists() && newData.parent().parent().child('gl/' + auth.uid).val() === now && (!root.child('mu/' + auth.uid + '/till').exists() || root.child('mu/' + auth.uid + '/till').val() < now)) || (data.exists() && !newData.exists() && (data.child('u').val() === auth.uid || (auth != null && auth.uid === root.child('owner').val()))))",
+    ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid)) && (root.child('cfg/lock').val() !== true || (auth != null && auth.uid === root.child('owner').val())) && root.child('u/' + auth.uid).exists() && newData.parent().parent().child('gl/' + auth.uid).val() === now && (!root.child('mu/' + auth.uid + '/till').exists() || root.child('mu/' + auth.uid + '/till').val() < now)) || (data.exists() && !newData.exists() && (data.child('u').val() === auth.uid || (auth != null && auth.uid === root.child('owner').val()))))",
     ".validate": "newData.hasChildren(['u','n','x','t'])",
     "u": {
      ".validate": "newData.val() === auth.uid"
@@ -135,7 +135,7 @@
     },
     "h": {
      "$u": {
-      ".write": "auth != null && auth.uid === $u && (!newData.exists() || (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true))) && root.child('g/' + $m).exists()",
+      ".write": "auth != null && auth.uid === $u && (!newData.exists() || (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid))) && root.child('g/' + $m).exists()",
       ".validate": "newData.val() === '❤️' || newData.val() === '😂' || newData.val() === '🔥' || newData.val() === '👍' || newData.val() === '😮' || newData.val() === '😢'"
      }
     },
@@ -198,14 +198,14 @@
    ".write": "(auth != null && auth.uid === root.child('owner').val())",
    "$m": {
     ".read": "auth != null",
-    ".write": "auth != null && auth.provider !== 'anonymous' && ((!data.exists() && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true)) && (auth.token.email_verified === true || root.child('cfg/mediaAll').val() === true || (auth != null && auth.uid === root.child('owner').val())) && !root.child('g/' + $m).exists() && newData.parent().parent().child('g/' + $m + '/u').val() === auth.uid && newData.parent().parent().child('gc/' + auth.uid + '/id').val() === $m && newData.parent().parent().child('gc/' + auth.uid + '/t').val() === now) || (data.exists() && !newData.exists() && root.child('g/' + $m + '/u').val() === auth.uid))",
+    ".write": "auth != null && auth.provider !== 'anonymous' && ((!data.exists() && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid)) && (auth.token.email_verified === true || root.child('cfg/mediaAll').val() === true || (auth != null && auth.uid === root.child('owner').val())) && !root.child('g/' + $m).exists() && newData.parent().parent().child('g/' + $m + '/u').val() === auth.uid && newData.parent().parent().child('gc/' + auth.uid + '/id').val() === $m && newData.parent().parent().child('gc/' + auth.uid + '/t').val() === now) || (data.exists() && !newData.exists() && root.child('g/' + $m + '/u').val() === auth.uid))",
     ".validate": "newData.isString() && ((newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 230000) || (newData.val().beginsWith('data:audio/mp4;base64,') && newData.val().length <= 420000))"
    }
   },
   "gc": {
    "$u": {
     ".read": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u",
-    ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true)) && newData.exists()",
+    ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid)) && newData.exists()",
     ".validate": "newData.hasChildren(['d','n','t','id'])",
     "d": {
      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val()) && newData.val() <= now / 86400000 + 0.01 && newData.val() > now / 86400000 - 1.01"
@@ -395,7 +395,7 @@
    ],
    "$u": {
     ".read": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u",
-    ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (!newData.exists() || (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true)))",
+    ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (!newData.exists() || (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid)))",
     "l": {
      ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 80"
     },
@@ -428,7 +428,7 @@
     ".read": "auth != null && (auth.uid === $u || (auth != null && auth.uid === root.child('owner').val()))",
     ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && !newData.exists()",
     "$m": {
-     ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true)) && !data.exists() && newData.child('f').val() === 'u'",
+     ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid)) && !data.exists() && newData.child('f').val() === 'u'",
      "f": {
       ".validate": "newData.val() === 'u' || newData.val() === 'o'"
      },
@@ -443,7 +443,19 @@
       ".validate": "newData.isNumber()"
      },
      "k": {
-      ".validate": "newData.val() === 'i' || (newData.val() === 'v' && (auth != null && auth.uid === root.child('owner').val()))"
+      ".validate": "newData.val() === 'i' || newData.val() === 'a' || (newData.val() === 'v' && (auth != null && auth.uid === root.child('owner').val()))"
+     },
+     "d": {
+      ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 90"
+     },
+     "q": {
+      ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24"
+     },
+     "qf": {
+      ".validate": "newData.val() === 'u' || newData.val() === 'o'"
+     },
+     "qx": {
+      ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 80"
      },
      "r": {
       ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 20"
@@ -457,27 +469,79 @@
     }
    }
   },
+  "rv": {
+   ".read": "auth != null"
+  },
+  "vc": {
+   ".read": "(auth != null && auth.uid === root.child('owner').val())",
+   ".write": "(auth != null && auth.uid === root.child('owner').val())",
+   "$c": {
+    ".validate": "$c.matches(/^[A-Z0-9]{8}$/)",
+    "t": {
+     ".validate": "newData.isNumber()"
+    },
+    "u": {
+     ".write": "auth != null && auth.provider !== 'anonymous' && newData.val() === auth.uid && data.parent().child('t').exists() && (!data.exists() || data.val() === auth.uid)",
+     ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128"
+    },
+    "n": {
+     ".write": "auth != null && auth.provider !== 'anonymous' && newData.parent().child('u').val() === auth.uid && data.parent().child('t').exists()",
+     ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 24"
+    },
+    "$o": {
+     ".validate": false
+    }
+   }
+  },
+  "vip": {
+   ".read": "(auth != null && auth.uid === root.child('owner').val())",
+   ".write": "(auth != null && auth.uid === root.child('owner').val())",
+   "$u": {
+    ".read": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u",
+    ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (!newData.exists() || (newData.isString() && newData.parent().parent().child('vc/' + newData.val() + '/u').val() === auth.uid))",
+    ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{8}$/)"
+   }
+  },
+  "bot": {
+   ".read": "auth != null",
+   ".write": "(auth != null && auth.uid === root.child('owner').val())",
+   "u": {
+    ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128"
+   },
+   "url": {
+    ".validate": "newData.isString() && newData.val().length >= 8 && newData.val().length <= 200 && newData.val().beginsWith('https://')"
+   },
+   "on": {
+    ".validate": "newData.isBoolean()"
+   },
+   "t": {
+    ".validate": "newData.isNumber()"
+   },
+   "$o": {
+    ".validate": false
+   }
+  },
   "mm": {
    ".write": "(auth != null && auth.uid === root.child('owner').val())",
    "$u": {
     ".read": "auth != null && (auth.uid === $u || (auth != null && auth.uid === root.child('owner').val()))",
     ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && !newData.exists()",
     "$m": {
-     ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true)) && !data.exists() && newData.parent().parent().parent().child('mc/' + $u + '/id').val() === $m && newData.parent().parent().parent().child('mc/' + $u + '/t').val() === now",
-     ".validate": "newData.isString() && ((newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 400000) || ((auth != null && auth.uid === root.child('owner').val()) && newData.val().beginsWith('data:video/') && newData.val().length <= 7500000))"
+     ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid)) && !data.exists() && newData.parent().parent().parent().child('mc/' + $u + '/id').val() === $m && newData.parent().parent().parent().child('mc/' + $u + '/t').val() === now",
+     ".validate": "newData.isString() && ((newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 400000) || (newData.val().beginsWith('data:audio/mp4;base64,') && newData.val().length <= 420000) || ((auth != null && auth.uid === root.child('owner').val()) && newData.val().beginsWith('data:video/') && newData.val().length <= 7500000))"
     }
    }
   },
   "mc": {
    "$u": {
     ".read": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u",
-    ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true)) && newData.exists()",
+    ".write": "auth != null && auth.provider !== 'anonymous' && auth.uid === $u && (auth.provider !== 'anonymous' && !root.child('b/' + auth.uid).exists() && (auth.token.email_verified === true || root.child('cfg/strict').val() !== true || root.child('bot/u').val() === auth.uid)) && newData.exists()",
     ".validate": "newData.hasChildren(['d','n','t','id'])",
     "d": {
      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val()) && newData.val() <= now / 86400000 + 0.01 && newData.val() > now / 86400000 - 1.01"
     },
     "n": {
-     ".validate": "newData.isNumber() && newData.val() === (data.parent().child('d').val() === newData.parent().child('d').val() ? data.val() + 1 : 1) && newData.val() <= 20"
+     ".validate": "newData.isNumber() && newData.val() === (data.parent().child('d').val() === newData.parent().child('d').val() ? data.val() + 1 : 1) && newData.val() <= 40"
     },
     "t": {
      ".validate": "newData.val() === now"

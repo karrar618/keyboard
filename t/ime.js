@@ -11,7 +11,7 @@ window.Android={
   del(){const I=IME;I.calls.push(['del']);if(I.a>=0&&I.b>I.a){const g=[...I.t.slice(0,I.c)];g.pop();const r=g.join('');I.t=r+I.t.slice(I.c);I.c=r.length;I.b=I.c;return}const g=[...I.t.slice(0,I.c)];g.pop();const r=g.join('');I.t=r+I.t.slice(I.c);I.c=r.length},
   send(){const I=IME;I.calls.push(['send']);I.sent=I.t;I.t='';I.c=0;I.a=I.b=-1},
   cursor(x,y){IME.calls.push(['cursor',x,y]);IME.c=Math.max(0,Math.min(IME.t.length,IME.c+x))},
-  edit(k){IME.calls.push(['edit',k])},picker(){IME.calls.push(['picker'])},openApp(p){IME.calls.push(['openApp',p])},
+  edit(k){IME.calls.push(['edit',k])},picker(){IME.calls.push(['picker'])},hide(){IME.calls.push(['hide'])},openApp(p){IME.calls.push(['openApp',p])},
   clips(){const r=JSON.stringify(IME.clips);IME.clips=[];return r},clip(){return IME.clip},
   shots(m,s){return JSON.stringify(IME.shots.filter(x=>x.t>=s).slice(0,m))},shotPin(i,o){IME.shots.forEach(x=>{if(x.id===i)x.p=o?1:0})},shotDel(i){IME.shots=IME.shots.filter(x=>i?x.id!==i:x.p)},
   shotPaste(i){IME.calls.push(['shot',i]);setTimeout(()=>onPasted(IME.img===false?'copied':'ok'),10)},painted(){},

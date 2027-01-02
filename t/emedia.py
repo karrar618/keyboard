@@ -39,7 +39,7 @@ H("[...document.querySelectorAll('.full .btn')].pop().click()");ok(wait(lambda:H
 ime();sh('am start -n com.mykb/.Main');ok(wait(lambda:H("App.state()===2&&now().name==='auth'"),25),'صفحة الحساب',H("App.state()+' '+now().name"))
 H("[...document.querySelectorAll('.full .btn')].find(b=>b.textContent.includes('سريع')).click()");time.sleep(.6)
 H("(()=>{const i=document.querySelectorAll('.full input.in');i[0].value='media_one';i[1].value='secret1';document.querySelector('.full .btn').click()})()")
-ok(wait(lambda:H("!!ME&&ME.u==='media_one'"),30),'حساب سريع',H("$('toast').textContent"));u=H('ME.uid');H("S.set('noteNo','1');S.set('seenV','3.1.1')");H(PICK)
+ok(wait(lambda:H("!!ME&&ME.u==='media_one'"),30),'حساب سريع',H("$('toast').textContent"));u=H('ME.uid');H("S.set('noteNo','1');S.set('seenV','3.2')");H(PICK)
 
 # ===== صورة من المستخدم =====
 H("while(FULL||ST_.length>1)goBack();shut();open_('talk')");ok(wait(lambda:H("!!document.querySelector('.cmp .att')"),30),'زر الإرفاق',H("now().name+' '+document.body.innerText.slice(0,300)"))

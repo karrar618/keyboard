@@ -19,16 +19,18 @@ final class Net {
   interface Event { void on(String type, String data); }
 
   static final String RELEASES = "https://github.com/karrar618/keyboard/releases/";
+  /** سيرفر الذكاء الاصطناعي (مجلد ai) */
+  private static final String AI = ".workers.dev";
   static final String COUNTS = "https://api.github.com/repos/karrar618/keyboard/releases?";
   private static final ExecutorService pool = Executors.newFixedThreadPool(6);
   private static final Map<String, Stream> streams = new ConcurrentHashMap<>();
 
-  /** خوادم Firebase وصفحة التحديثات وعدد التحميلات فقط. */
+  /** خوادم Firebase والذكاء الاصطناعي وصفحة التحديثات وعدد التحميلات فقط. */
   static boolean allowed(URL u) {
     String h = u.getHost();
     if (!BuildConfig.TEST_HOST.isEmpty() && h.equals(BuildConfig.TEST_HOST)) return true;
     if (!"https".equals(u.getProtocol())) return false;
-    return h.equals("identitytoolkit.googleapis.com") || h.equals("securetoken.googleapis.com") || h.endsWith(".firebaseio.com") || h.endsWith(".firebasedatabase.app") || u.toString().startsWith(RELEASES) || u.toString().startsWith(COUNTS);
+    return h.equals("identitytoolkit.googleapis.com") || h.equals("securetoken.googleapis.com") || h.endsWith(".firebaseio.com") || h.endsWith(".firebasedatabase.app") || h.endsWith(AI) || u.toString().startsWith(RELEASES) || u.toString().startsWith(COUNTS);
   }
 
   /** آخر نسخة منشورة. الفحص الآلي يعطيها من خادم على نفس الجهاز */
@@ -48,7 +50,7 @@ final class Net {
       c = open(url);
       // صور وفيديو المراسلة أكبر من باقي الطلبات
       boolean media = url.contains("/mm/") || body.length() > 500_000;
-      c.setReadTimeout(media ? 90000 : 15000);
+      c.setReadTimeout(media ? 90000 : new URL(url).getHost().endsWith(AI) ? 50000 : 15000);
       c.setRequestProperty("X-Firebase-Locale", Boot.prefs(x).getString("ui", "ar"));
       if (!"GET".equals(method)) {
         boolean patch = "PATCH".equals(method);
